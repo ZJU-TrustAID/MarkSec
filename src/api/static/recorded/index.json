@@ -715,6 +715,28 @@
     "sha256": "1a30a17a3fce1535f5c70f6535601f4b7420c76060e96609fb8ea4de09e2d977"
   },
   {
+    "id": "watermark-zh-KGW-LLMP",
+    "example_id": "watermark",
+    "language": "zh",
+    "title": "水印与内容溯源",
+    "watermark": "KGW",
+    "attack": "LLMP",
+    "model": "/data3/trustllm/models/Qwen2.5-7B-Instruct",
+    "captured_at": "2026-12-10T15:23:36.554879+00:00",
+    "sha256": "0edec01de9f5e4c96d0789aeb074559bd4619e8b094313efd7b433eb94672779"
+  },
+  {
+    "id": "watermark-zh-KGW-SA",
+    "example_id": "watermark",
+    "language": "zh",
+    "title": "水印与内容溯源",
+    "watermark": "KGW",
+    "attack": "SA",
+    "model": "/data3/trustllm/models/Qwen2.5-7B-Instruct",
+    "captured_at": "2026-12-10T15:27:07.663998+00:00",
+    "sha256": "57171f75ef6534f0a3f0d94b313b6dac2760ca6935784a5c2bd1f66c55a61dd9"
+  },
+  {
     "id": "watermark-zh-KGW-SIRA",
     "example_id": "watermark",
     "language": "zh",
