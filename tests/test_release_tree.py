@@ -59,6 +59,7 @@ def test_no_runtime_references_to_removed_markllm_or_project_manager():
     ]
     allowlist = {
         'README.md',
+        'docs/legacy-readme.md',
         'NOTICE',
     }
     offenders = []
@@ -78,4 +79,4 @@ def test_tests_are_excluded_from_distribution_manifest():
     assert 'prune tests' in manifest
 
     pyproject = (REPO_ROOT / 'pyproject.toml').read_text(encoding='utf-8')
-    assert 'include = ["src*"]' in pyproject
+    assert 'include = ["src*", "marksec*"]' in pyproject

@@ -8,7 +8,7 @@ from src.api import app as update_app
 
 def test_update_assets_and_version():
     client = TestClient(update_app.create_app())
-    versions = json.loads((Path(__file__).resolve().parents[2] / 'versions.json').read_text(encoding='utf-8'))
+    versions = json.loads((Path(__file__).resolve().parents[1] / 'src/api/component_version.json').read_text(encoding='utf-8'))
     assert client.get('/health').json()['version'] == versions['marksec']
     assert 'assets/update.js' in client.get('/').text
     assert client.get('/assets/update.js').status_code == 200

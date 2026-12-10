@@ -2,6 +2,9 @@
   :root { --paper:#f5f6f0; --panel:#fdfdfa; --ink:#17211f; --muted:#65736e; --line:#d8dfd9; --deep:#10201d; --deep-2:#18312c; --green:#245b43; --green-hover:#1c4835; --green-soft:#e7f0e3; --green-light:#e7f0e3; --teal:#48bfb1; --blue:#246b90; --red:#a64c49; --red-light:#faeae7; }
   * { box-sizing:border-box; } [hidden] { display:none !important; }
   body { margin:0; background:var(--paper); color:var(--ink); font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif; }
+  .standalone-header { display:flex; align-items:center; justify-content:space-between; gap:16px; max-width:1480px; margin:auto; padding:16px 44px 0; }
+  .standalone-header strong { font-size:18px; }
+  .standalone-header button { padding:5px 12px; border:1px solid var(--line); border-radius:6px; color:var(--ink); background:var(--panel); }
   button,textarea,input { font:inherit; } button { cursor:pointer; } button:disabled { cursor:not-allowed; opacity:.5; }
   button:focus-visible,textarea:focus-visible,input:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
   .shell { max-width:1480px; margin:auto; padding:16px 44px 24px; }

@@ -42,9 +42,8 @@ def test_light_routes_do_not_start_worker(monkeypatch):
     assert capabilities['model_loaded'] is False
     assert 'UW' in capabilities['watermarks']
     presets = client.get('/v1/presets').json()
-    assert {item['id'] for item in presets} == {
-        'kgw-rw', 'kgw-llmp', 'unigram-rw', 'unigram-llmp',
-        'uw-rw', 'uw-llmp', 'synthid-rw', 'synthid-llmp',
+    assert {(item['watermark']['type'], item['attack']['type']) for item in presets} == {
+        (method, attack) for method in ('KGW', 'Unigram', 'UW', 'SynthID') for attack in ('RW', 'LLMP')
     }
     assert all(item['mode'] == 'preset' for item in presets)
 

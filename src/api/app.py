@@ -37,7 +37,10 @@ _UPDATE_SCRIPT = _REPO_ROOT / 'scripts' / 'one_click_update.py'
 try:
     _COMPONENT_VERSION = json.loads((_REPO_ROOT / 'versions.json').read_text(encoding='utf-8'))['marksec']
 except (OSError, ValueError, KeyError):
-    _COMPONENT_VERSION = ''
+    try:
+        _COMPONENT_VERSION = json.loads((Path(__file__).parent / 'component_version.json').read_text(encoding='utf-8'))['marksec']
+    except (OSError, ValueError, KeyError):
+        _COMPONENT_VERSION = ''
 STARTED_AT = time.time()
 _LANGUAGES = {'zh', 'en'}
 _CHECK_NAMES = {

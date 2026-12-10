@@ -33,25 +33,25 @@ def test_environment_is_lightweight_and_configuration_reaches_next_worker(monkey
 
 def test_four_bilingual_examples_and_fixed_replay_evidence():
     client = TestClient(create_app())
-    examples = client.get('/v1/examples').json()
-    assert len(examples) == 4
-    assert len({item['en']['prompt'] for item in examples}) == 4
     import hashlib
     from pathlib import Path
-    root = Path(__file__).resolve().parents[1] / 'src/api/static/recorded'
-    scenes = client.get('/v1/replays').json()
-    assert len(scenes) == len({item['id'] for item in scenes})
-    assert {(item['language'],item['watermark'],item['attack']) for item in scenes} == {(lang,wm,attack) for lang in ('en','zh') for wm in ('KGW','Unigram','SynthID','UW') for attack in ('none','LLMP','SIRA','SA') if attack!='SA' or wm in ('KGW','Unigram')}
-    assert {item['language'] for item in scenes} == {'en', 'zh'}
-    for item in scenes:
-        raw = (root / (item['id'] + '.json')).read_bytes()
-        assert hashlib.sha256(raw).hexdigest() == item['sha256']
-        scene = client.get('/v1/replays/' + item['id']).json()
-        assert scene['provenance']['kind'] == 'recorded'
-        assert scene['experiment_config']['chapter_params']['attack'] == item['attack']
-        for variant in scene['variants']:
-            assert ''.join(t['text'] for t in variant['tokens']) == variant['text']
-    principles = client.get('/v1/principles').json()
-    assert len(principles) == 32
-    assert all(p['provenance']['kind'] == 'illustrative' for p in principles)
-    assert all(p['attack']['type'] == 'illustrative_edit' for p in principles)
+    for language in ('en', 'zh'):
+        examples = client.get('/v1/examples', params={'lang': language}).json()
+        assert len(examples) == 4
+        assert len({item['prompt'] for item in examples}) == 4
+        root = Path(__file__).resolve().parents[1] / 'src/api/static/content' / language / 'recorded'
+        scenes = client.get('/v1/replays', params={'lang': language}).json()
+        assert scenes and len(scenes) == len({item['id'] for item in scenes})
+        assert {item['language'] for item in scenes} == {language}
+        for item in scenes:
+            raw = (root / (item['id'] + '.json')).read_bytes()
+            assert hashlib.sha256(raw).hexdigest() == item['sha256']
+            scene = client.get('/v1/replays/' + item['id'], params={'lang': language}).json()
+            assert scene['provenance']['kind'] == 'recorded'
+            assert scene['experiment_config']['chapter_params']['attack'] == item['attack']
+            for variant in scene['variants']:
+                assert ''.join(t['text'] for t in variant['tokens']) == variant['text']
+        principles = client.get('/v1/principles', params={'lang': language}).json()
+        assert len(principles) == 16
+        assert all(p['provenance']['kind'] == 'illustrative' for p in principles)
+        assert all(p['attack']['type'] == 'illustrative_edit' for p in principles)

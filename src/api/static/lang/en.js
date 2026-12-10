@@ -1,6 +1,7 @@
 window.UI_TEXT = window.UI_TEXT || {};
 window.UI_TEXT.en = Object.assign(window.UI_TEXT.en || {}, {
   "page.title": "MarkSec · Text Watermarking Workbench",
+  "standalone.reset": "Reset",
   "mode.group": "Experiment Mode",
   "mode.label": "Mode Selection",
   "mode.preset": "Preset Replay",

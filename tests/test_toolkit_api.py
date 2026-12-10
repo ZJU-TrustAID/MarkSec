@@ -1,4 +1,5 @@
 from dataclasses import replace
+import json
 from pathlib import Path
 
 import pytest
@@ -13,11 +14,15 @@ from src.api.app import create_app
 from src.api.engine import Settings, ToolkitEngine
 
 
-def test_packaged_llmp_config_matches_benchmark_config():
+def test_packaged_llmp_config_preserves_original_language():
     root = Path(__file__).resolve().parents[1]
     packaged = root / 'src' / 'api' / 'static' / 'LLMP.json'
     benchmark = root / 'configs' / 'attack' / 'LLMP.json'
-    assert packaged.read_bytes() == benchmark.read_bytes()
+    interactive = json.loads(packaged.read_text())
+    batch = json.loads(benchmark.read_text())
+    assert interactive.keys() == batch.keys()
+    assert '{text}' in interactive['prompt_template']
+    assert 'same language' in interactive['prompt_template']
 
 
 @pytest.fixture
@@ -50,7 +55,8 @@ def test_run_uses_model_and_detector_with_shared_frontend_contract(engine, water
     assert result['mode'] == 'live'
     assert result['prompt'] == request['prompt']
     assert result['provenance']['backend'] == 'transformers'
-    assert len(result['variants']) == 2
+    assert result['attack']['type'] == 'none'
+    assert len(result['variants']) == 1
     for variant in result['variants']:
         assert variant['text']
         assert ''.join(t['text'] for t in variant['tokens']) == variant['text']

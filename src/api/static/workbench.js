@@ -2,7 +2,17 @@
   'use strict';
   const byId = id => document.getElementById(id);
   const IDLE_KEY = 'envcard.marksec.idle.v1';
-  if (/[?&]reset=1(?:&|$)/.test(location.search)) { try { localStorage.removeItem(IDLE_KEY); } catch {} }
+  if (/[?&]reset=1(?:&|$)/.test(location.search)) {
+    try { localStorage.removeItem(IDLE_KEY); localStorage.removeItem('marksec.draft.v1'); } catch {}
+    const url = new URL(location.href); url.searchParams.delete('reset');
+    history.replaceState(null, '', url);
+  }
+  if (window.parent === window) {
+    byId('standalone-header').hidden = false;
+    byId('standalone-reset').addEventListener('click', () => {
+      const url = new URL(location.href); url.searchParams.set('reset', '1'); location.assign(url);
+    });
+  }
   function idleMinutes() {
     try { const raw=localStorage.getItem(IDLE_KEY);const value=raw===null?0:Number(raw);return Number.isFinite(value)&&value>=0&&value<=525600?value:0; } catch { return 0; }
   }

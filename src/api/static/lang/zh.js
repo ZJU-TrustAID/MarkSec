@@ -1,6 +1,7 @@
 window.UI_TEXT = window.UI_TEXT || {};
 window.UI_TEXT.zh = Object.assign(window.UI_TEXT.zh || {}, {
   "page.title": "MarkSec · 文本水印工作台",
+  "standalone.reset": "重置",
   "mode.group": "实验模式",
   "mode.label": "模式选择",
   "mode.preset": "预设回放",
