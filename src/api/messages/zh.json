@@ -1,0 +1,5 @@
+{
+  "error.idle_invalid": "空闲释放时间必须是 0–525600 之间的分钟数（0 表示调用结束立即释放）",
+  "error.unload_busy": "有请求正在运行，结束后才能释放显存",
+  "error.warm_mismatch": "常驻 worker 的模型配置或界面语言与当前请求不一致，请重新运行"
+}

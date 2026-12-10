@@ -1,0 +1,5 @@
+{
+  "error.idle_invalid": "The idle release time must be a number of minutes between 0 and 525600 (0 releases the model as soon as a call ends)",
+  "error.unload_busy": "A request is running; GPU memory can be released after it finishes",
+  "error.warm_mismatch": "The resident worker configuration or interface language does not match this request; run again"
+}
