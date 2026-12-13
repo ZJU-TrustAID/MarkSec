@@ -10,6 +10,11 @@
 - 增加双语 idle-release 错误文案、镜像默认配置和 HuggingFace 下载进度提示。
 
 
+## 1.0.0 (2026-12-13)
+
+- 版本号统一为 `1.0.0`：`pyproject.toml` 与 API 标题版本同步 `chapter.yaml`、`versions.json`。
+- 内置工作台接入独立仓库更新：新增 `scripts/one_click_update.py` 和仓库根 `versions.json`，`/api/update` 在仓库根定位更新脚本；`update.js` 的 CHANGELOG 与 Releases 链接指向本仓库，版本检查只走 TrustLLM 官网中转，官网不可达时提示检查失败。
+
 ## 教材集成版更新（2026-11-11）
 
 - 实时问答接入真实 NDJSON 流式生成：首字前显示动态点阵，输出时逐段更新气泡并显示光标，随后显示擦除 / 检测阶段；停止或失败保留已生成文字。四种水印共用原生成路径；断连、超时及取消均终止并回收 worker。验证：30 项相关测试通过，GPU HTTP 实测首段约 4.3 秒、57 段增量、总耗时约 7.2 秒；浏览器停止后保留部分文本。

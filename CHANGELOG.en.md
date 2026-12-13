@@ -12,3 +12,8 @@
 - Add zh/en switching for the MarkSec workbench, environment card, recorded replays, examples, presets, and detection explanations.
 - Add English chapter metadata for the TrustLLM Hub.
 - Fill missing English recorded replay combinations.
+
+## 1.0.0 (2026-12-13)
+
+- Unify the version at `1.0.0`: `pyproject.toml` and the API title now match `chapter.yaml` and `versions.json`.
+- Wire the built-in workbench to the standalone repository update: add `scripts/one_click_update.py` and the repository-root `versions.json`, resolve the updater from the repository root in `/api/update`, and point the CHANGELOG and Releases links at this repository. Version checks go only through the TrustLLM website and report a failed check when it is unreachable.

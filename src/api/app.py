@@ -32,7 +32,7 @@ if TYPE_CHECKING:
 _WORKBENCH_HTML = Path(__file__).resolve().parent / 'static' / 'workbench.html'
 _PRESET_DIR = Path(__file__).resolve().parent / 'static' / 'presets'
 _CONTENT_DIR = Path(__file__).resolve().parent / 'static' / 'content'
-_REPO_ROOT = Path(__file__).resolve().parents[3]
+_REPO_ROOT = Path(__file__).resolve().parents[2]
 _UPDATE_SCRIPT = _REPO_ROOT / 'scripts' / 'one_click_update.py'
 try:
     _COMPONENT_VERSION = json.loads((_REPO_ROOT / 'versions.json').read_text(encoding='utf-8'))['marksec']
@@ -225,7 +225,7 @@ class DetectRequest(BaseModel):
 
 def create_app(engine: ToolkitEngine | None = None):
     runner = engine if engine is not None else WorkerManager(Settings.from_env())
-    app = FastAPI(title='MarkSec toolkit API', version='0.1.1')
+    app = FastAPI(title='MarkSec toolkit API', version='1.0.0')
     app.state.engine = runner
     records = RecordStore()
     app.state.records = records

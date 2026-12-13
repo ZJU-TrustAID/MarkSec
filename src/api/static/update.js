@@ -11,21 +11,21 @@
 (function () {
   // ↓ 本章差异点：组件键（versions.json 的键）、CHANGELOG 路径、本地版本接口。
   const COMPONENT = "marksec";
-  const CHANGELOG_PATH = "MarkSec/CHANGELOG.md";
+  const CHANGELOG_PATH = "CHANGELOG.md";
   const VERSION_API = "health";
   const VERSION_KEY = "version";
 
-  const REPO = "ZJU-TrustAID/trustllm-toolkit";
+  const REPO = "ZJU-TrustAID/MarkSec";
   const UPDATE_SITE = "https://trustllm.trustaid.net";
   const TIMEOUT_MS = 5000;
   const GITHUB_SOURCES = (path) => [
     `https://raw.githubusercontent.com/${REPO}/main/${path}`,
     `https://cdn.jsdelivr.net/gh/${REPO}@main/${path}`,
   ];
-  // 版本号优先走官网代理（官网按组件与本地版本统计拉取次数）；官网不可达时仍可直连 GitHub 检查。
+  // 版本号优先走官网代理（官网按组件与本地版本统计拉取次数）；官网不可达时检查失败，不绕过官网。
   const VERSION_SOURCES = () => [
-    `${UPDATE_SITE}/api/toolkit/versions/?c=${COMPONENT}&i=${encodeURIComponent(installId())}` + (localVersion ? `&v=${encodeURIComponent(localVersion)}` : ""),
-    ...GITHUB_SOURCES("versions.json"),
+    `${UPDATE_SITE}/api/toolkit/versions/?c=${COMPONENT}&i=${encodeURIComponent(installId())}` +
+      (localVersion ? `&v=${encodeURIComponent(localVersion)}` : ""),
   ];
 
   let localVersion = "";
@@ -316,7 +316,7 @@
     pill.type = "button";
     pill.addEventListener("click", onPillClick);
     renderPill();
-    document.body.append(pill);
+    (document.querySelector('.mode-tabs') || document.body).append(pill);
     checkUpdate();
   }
 
