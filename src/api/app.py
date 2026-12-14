@@ -73,7 +73,7 @@ def _run_one_click_update(install_id: str) -> dict:
     try:
         proc = subprocess.run(
             [sys.executable, str(_UPDATE_SCRIPT), '--component', 'marksec', '--install-id', install_id],
-            cwd=str(_REPO_ROOT), capture_output=True, text=True, timeout=180,
+            cwd=str(_REPO_ROOT), capture_output=True, text=True, timeout=2100,
         )
     except subprocess.TimeoutExpired:
         return {'ok': False, 'error': 'UPDATE_TIMEOUT', 'message': '一键更新超时，请检查网络后重试'}
