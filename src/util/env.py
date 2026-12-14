@@ -150,7 +150,7 @@ def resolve_model_path(
     if not model_name_or_path:
         return model_name_or_path
     _load_dotenv_if_needed()
-    resolved_root = str(models_root or os.environ.get('HF_MODELS_ROOT', '') or '').strip()
+    resolved_root = str(models_root or '').strip()
     from src.model_paths import resolve_model_path as resolve_snapshot
 
     return resolve_snapshot(

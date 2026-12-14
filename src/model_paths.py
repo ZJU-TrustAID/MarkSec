@@ -31,6 +31,9 @@ def package_root() -> Path:
 
 def default_models_root(root: Path | None = None) -> Path:
     """Use an explicit model root, then the integrated repository, then this package."""
+    override = os.environ.get("TRUSTLLM_MODELS_ROOT", "").strip()
+    if override:
+        return Path(override).expanduser().resolve()
     configured = os.environ.get("HF_MODELS_ROOT", "").strip()
     if root is None and configured:
         return Path(configured).expanduser()
