@@ -13,6 +13,10 @@
 - Add English chapter metadata for the TrustLLM Hub.
 - Fill missing English recorded replay combinations.
 
+## [1.0.2] - 2026-12-14
+
+- 测试一键更新
+
 ## [1.0.1] - 2026-12-14
 
 - Report environment creation, package installation and validation to the Hub progress panel.

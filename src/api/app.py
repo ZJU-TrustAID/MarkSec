@@ -226,7 +226,7 @@ class DetectRequest(BaseModel):
 
 def create_app(engine: ToolkitEngine | None = None):
     runner = engine if engine is not None else WorkerManager(Settings.from_env())
-    app = FastAPI(title='MarkSec toolkit API', version='1.0.1')
+    app = FastAPI(title='MarkSec toolkit API', version='1.0.2')
     app.state.engine = runner
     records = RecordStore()
     app.state.records = records
