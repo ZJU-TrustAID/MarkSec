@@ -16,11 +16,12 @@ from typing import TYPE_CHECKING, Any, Literal
 from urllib.parse import urlsplit
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
-from fastapi.responses import FileResponse, StreamingResponse, Response
+from fastapi.responses import JSONResponse, FileResponse, StreamingResponse, Response
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 import yaml
 
 from src.model_paths import local_models, repo_parts, snapshot_status
+from . import release_metadata
 from .settings import Settings
 from .worker_manager import WorkerManager
 from .experiment_records import RecordStore, active_params, config_hash
@@ -61,7 +62,7 @@ def check_label(check: dict, language: str) -> str:
 
 
 def _loopback_origin_ok(origin: str) -> bool:
-    if not origin:
+    if not origin or release_metadata.trusted_origin(origin):
         return True
     parsed = urlsplit(origin)
     return parsed.scheme in ('http', 'https') and parsed.hostname in ('127.0.0.1', 'localhost')
@@ -290,6 +291,12 @@ def create_app(engine: ToolkitEngine | None = None):
         return {'status': 'ok', 'mode': 'live', 'service_mode': 'worker' if engine is None else 'in_process',
                 'model_loaded': loaded, 'languages': ['zh', 'en'], 'default_lang': default_lang,
                 'version': _COMPONENT_VERSION, 'started_at': STARTED_AT}
+
+    @app.get("/api/check-update")
+    @app.get("/api/changelog")
+    def release_info(request: Request):
+        status, data = release_metadata.metadata(request.url.path, request.url.query)
+        return JSONResponse(data, status_code=status, headers={"Cache-Control": "no-store"})
 
     @app.post('/api/update', include_in_schema=False)
     async def one_click_update(request: Request):
