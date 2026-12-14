@@ -17,10 +17,13 @@ echo ">>> 目标环境: ${ENV_NAME} (Python ${PYTHON_VERSION})"
 if conda env list | awk '{print $1}' | grep -qx "${ENV_NAME}"; then
   echo ">>> 环境已存在，补装 MarkSec 依赖"
 else
+  echo "[hub-stage] 3"
   conda create -n "${ENV_NAME}" "python=${PYTHON_VERSION}" -y
 fi
 
+echo "[hub-stage] 4"
 conda run --no-capture-output -n "${ENV_NAME}" python -m pip install -e ".[${EXTRAS}]"
+echo "[hub-stage] 5"
 conda run --no-capture-output -n "${ENV_NAME}" python - <<'PY'
 import fastapi
 import torch

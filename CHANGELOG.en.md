@@ -13,6 +13,10 @@
 - Add English chapter metadata for the TrustLLM Hub.
 - Fill missing English recorded replay combinations.
 
+## [1.0.1] - 2026-12-14
+
+- Report environment creation, package installation and validation to the Hub progress panel.
+
 ## 1.0.0 (2026-12-13)
 
 - Unify the version at `1.0.0`: `pyproject.toml` and the API title now match `chapter.yaml` and `versions.json`.
