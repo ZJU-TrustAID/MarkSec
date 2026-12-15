@@ -10,19 +10,20 @@ from tokenizers.models import WordLevel
 from tokenizers.pre_tokenizers import Whitespace
 from transformers import GPT2Config, GPT2LMHeadModel, PreTrainedTokenizerFast
 
-from src.api.app import create_app
-from src.api.engine import Settings, ToolkitEngine
+from marksec.api.app import create_app
+from marksec.api.engine import Settings, ToolkitEngine
 
 
 def test_packaged_llmp_config_preserves_original_language():
     root = Path(__file__).resolve().parents[1]
-    packaged = root / 'src' / 'api' / 'static' / 'LLMP.json'
+    packaged = root / 'marksec' / 'api' / 'static' / 'LLMP.json'
     benchmark = root / 'configs' / 'attack' / 'LLMP.json'
     interactive = json.loads(packaged.read_text())
     batch = json.loads(benchmark.read_text())
-    assert interactive.keys() == batch.keys()
+    assert interactive.keys() >= batch.keys()
     assert '{text}' in interactive['prompt_template']
-    assert 'same language' in interactive['prompt_template']
+    assert set(interactive['language_prompt_templates']) == {'zh', 'en'}
+    assert all('{text}' in value for value in interactive['language_prompt_templates'].values())
 
 
 @pytest.fixture

@@ -5,9 +5,9 @@ import sys
 
 import pytest
 from fastapi.testclient import TestClient
-from src.api.app import create_app
-from src.api.settings import Settings
-from src.api.worker_manager import WorkerManager
+from marksec.api.app import create_app
+from marksec.api.settings import Settings
+from marksec.api.worker_manager import WorkerManager
 from test_toolkit_api import engine
 
 

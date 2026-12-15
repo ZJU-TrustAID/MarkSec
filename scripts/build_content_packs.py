@@ -6,7 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 
-STATIC = Path(__file__).resolve().parents[1] / 'src' / 'api' / 'static'
+STATIC = Path(__file__).resolve().parents[1] / 'marksec' / 'api' / 'static'
 TITLES = {
     'en': {
         'whales': 'Blue whale feeding',

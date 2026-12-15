@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "marksec"
-version = "1.0.2"
+version = "1.0.3"
 description = "An open-source toolkit for benchmarking attacks against LLM watermarking systems"
 requires-python = ">=3.11,<3.13"
 readme = "README.md"
@@ -41,16 +41,16 @@ dependencies = [
 ]
 
 [project.scripts]
-marksec = "src.main:main"
-marksec-api = "src.api.__main__:main"
+marksec = "marksec.main:main"
+marksec-api = "marksec.api.__main__:main"
 marksec-toolkit = "marksec.cli:main"
 
 [tool.setuptools]
-packages = { find = { include = ["src*", "marksec*"] } }
+packages = { find = { include = ["marksec*", "src"] } }
 py-modules = []
 
 [tool.setuptools.package-data]
-"src.api" = ["component_version.json", "messages/*.json", "static/*.html", "static/*.json", "static/recorded/*.json", "static/*.css", "static/*.js", "static/presets/*.json"]
+"marksec.api" = ["component_version.json", "messages/*.json", "static/*.html", "static/*.json", "static/recorded/*.json", "static/*.css", "static/*.js", "static/presets/*.json"]
 
 [project.optional-dependencies]
 api = [

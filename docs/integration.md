@@ -1,23 +1,22 @@
-# 接入真实 toolkit 和预设 demo
+# 接入 MarkSec 工作台
 
 ## 接线
 
 ```mermaid
 flowchart LR
-  A[共用 WatermarkWorkbench] --> B[预设模式 /demo 或 /toolkit]
-  B --> C[随仓库附带的示意 JSON]
-  A --> D[实时模式 /demo 或 /toolkit]
-  D --> E[Next.js 固定后端代理]
-  E --> F[Python /v1/run]
-  F --> G[独立 worker 加载真实模型与 MarkSec 水印和 LLMP]
-  G --> H[重新检测实际返回文本]
+  A[浏览器工作台] --> B[预设回放]
+  B --> C[随包附带的教学数据与实测记录]
+  A --> D[实时模型]
+  D --> E[MarkSec Python API]
+  E --> F[独立 worker 加载模型并生成或改写]
+  F --> G[检测生成或改写后的文本]
 ```
 
-前端固定使用 `/marksec` 路径前缀。可直接挂到现有站点该路径，或在集成时统一调整 Next.js `basePath` 与资源/API 前缀。预设模式不依赖 Python；真实模式不读取预设答案。
+当前工作台与 API 由同一个 Python 服务提供，独立运行使用 `marksec-api --host 127.0.0.1 --port 8000`，源码入口也可使用 `python -m web_demo.server --host 127.0.0.1 --port 8000`。Hub 通过 `web_demo.server --config` 启动并反向代理本章服务。预设回放通过 Python 服务读取随包数据，无需加载模型；实时模式调用真实模型。`webpage/` 是历史 Next.js 页面，详见 [旧版说明](legacy-readme.md)。
 
 ## 后端配置
 
-`python -m src.api` 从当前目录 `.env` 读取可选配置，环境变量优先。
+`python -m marksec.api` 从当前目录 `.env` 读取可选配置，环境变量优先。
 
 | 变量 | 默认值 | 用途 |
 | --- | --- | --- |
@@ -31,11 +30,11 @@ flowchart LR
 
 模型必须兼容 Transformers 4.46.1，包含 fast tokenizer 和 safetensors 权重；不运行自定义远程 Python 代码。可配置 `Qwen/Qwen2.5-7B-Instruct` 使用现有 GPU 资产，但本次没有完成 L40 上的 7B 实验验证。135M 小模型适合连通试用，不代替正式研究模型。
 
-前端 `.env.local` 设置 `MARKSEC_BACKEND_URL=http://127.0.0.1:8000` 及可选令牌。这两个变量均为服务端变量，不使用 `NEXT_PUBLIC_` 前缀。代理只转发 health、capabilities、status、run、detect 五种操作，并按 HTTP Host 拒绝显式跨来源写请求；反向代理需保留浏览器访问的 Host。部署方仍需控制真实接口的访问范围。
+独立服务默认监听本机地址。需要从其他机器访问时，应自行配置网络访问和可选的 `MARKSEC_API_TOKEN`。历史 Next.js 页面的代理配置不适用于当前 Python 工作台。
 
 交互服务进程不持有权重。空闲释放时长默认是 `0`，服务在写入请求后关闭 worker 的 stdin；worker 完成请求后退出并释放显存。设置为大于 `0` 后，只有成功完成的请求会让 worker 常驻，同一模型、设备、精度和界面语言的后续请求复用该进程；倒计时从 worker 首次保留时开始，后续请求不会延长。请求执行期间倒计时到期时，请求正常结束后再释放。配置变更或界面语言变更会停止不匹配的常驻 worker。手动释放不打断运行中的请求，停止、断连、超时、服务退出和 Hub 停止都会结束 worker 并释放显存。空闲时长通过 `POST /v1/config` 的顶层 `idle_unload_minutes` 设置，不写入 `common`。同一时刻至多一个请求，忙碌请求返回 `429` 和 `Retry-After: 5`；单次请求超时为 600 秒。预设、health、capabilities 和 status 不启动 worker。Hub 批量链路本身也是一次性进程。
 
-HuggingFace 仓库按 `models/<org>/<name>` 复用完整快照，并兼容读取早期的 `models/<name>` 平铺目录；未命中时只在真实模型加载前下载，完成后复查文件完整性。`chapter.yaml` 默认将 `HF_ENDPOINT` 设为 `https://hf-mirror.com`，服务进程已有设置时保留原值。健康检查、模型校验、模型列表、仓库解析和预设回放都不会下载或加载模型。
+Hugging Face 仓库按 `models/<org>/<name>` 复用完整快照，并兼容读取早期的 `models/<name>` 平铺目录；未命中时只在真实模型加载前下载，完成后复查文件完整性。模型目录优先取 `TRUSTLLM_MODELS_ROOT`，其次取 `HF_MODELS_ROOT`，未指定时按独立或 Hub 模式选择默认目录。默认下载端点为 `https://hf-mirror.com`，可在进程启动前通过 `HF_ENDPOINT` 覆盖。健康检查、模型校验、模型列表、仓库解析和预设回放都不会下载或加载模型。
 
 ## HTTP 契约
 
@@ -68,9 +67,9 @@ HuggingFace 仓库按 `models/<org>/<name>` 复用完整快照，并兼容读取
 }
 ```
 
-`watermark` 可选 `KGW`、`Unigram`、`SynthID`、`UW`；`attack` 可选 `none`（只生成与检测）或 `LLMP`。两者独立选择。KGW / Unigram 参数：`0 < gamma < 1`、`0 ≤ delta,z_threshold ≤ 10`；SynthID 参数：`2 ≤ ngram_len ≤ 8`、`0 ≤ z_threshold ≤ 10`，默认阈值 3；UW 参数：`1 ≤ context_length ≤ 32`、`0 < p_threshold < 1`，默认 5 与 0.0005。生成长度均为 16–256 token。LLMP 参数：温度 0.1–2、Top-p 0.1–1、改写长度 16–256 token；未给出改写长度时沿用防御生成长度。prompt 去除首尾空格后长度为 1–4096 字符；输入加输出受模型上下文窗口约束。模型路径不能通过请求覆盖。RW 仅在预设模式展示。
+`watermark` 可选 `KGW`、`Unigram`、`SynthID`、`UW`；`attack` 可选 `none`、`LLMP`、`SIRA`、`SA`。SA 仅支持 KGW 和 Unigram，SIRA 需要支持聊天模板的指令模型。KGW / Unigram 参数：`0 < gamma < 1`、`0 ≤ delta,z_threshold ≤ 10`；SynthID 参数：`2 ≤ ngram_len ≤ 8`、`0 ≤ z_threshold ≤ 10`，默认阈值 3；UW 参数：`1 ≤ context_length ≤ 32`、`0 < p_threshold < 1`，默认 5 与 0.0005。`/v1/run` 的生成和改写长度均为 16–512 token，未给出改写长度时沿用生成长度。LLMP 的温度范围为 0.1–2，Top-p 范围为 0.1–1。prompt 去除首尾空格后长度为 1–4096 字符，输入加输出受模型上下文窗口约束。`/v1/run` 请求不接收模型路径，环境配置可通过 `/v1/config` 更新。RW 仅在预设模式展示。
 
-实时工作台的示例语言默认 `English`，切换 `中文` 会将可编辑提示词替换为同一教材主题的中文示例；API 仍接收实际的 `prompt` 文本。Hub 批量配置使用 `chapter_params.example_language`（`English` / `中文`）和对应的 `prompt_en` / `prompt_zh`，旧 YAML 中的自定义 `prompt` 仍优先使用。预设回放保持中文示意数据。
+实时工作台按界面语言提供可编辑示例，API 接收实际的 `prompt` 文本。Hub 批量配置使用 `chapter_params.example_language`（`English` / `中文`）和对应的 `prompt_en` / `prompt_zh`，旧 YAML 中的自定义 `prompt` 仍优先使用。预设回放包含中英文教学示例和带来源标记的实测记录。
 
 UW 的 `/v1/detect` 请求还必须包含原始 `prompt`，并使用生成时相同的 `context_length`、模型权重和服务端密钥。若缺少提示词，接口返回 422。UW 的 `threshold` 是 `-ln(p_threshold)`，`score_value` 是累计证据 S，`p_value` 为 `min(1, exp(-S))`；它们不是 z 分数。
 
@@ -92,7 +91,7 @@ UW 的 `/v1/detect` 请求还必须包含原始 `prompt`，并使用生成时相
 | `detection.threshold` | 当前检测阈值 |
 | `detection.reason` | 无法评分时的原因 |
 
-生成使用 MarkSec 现有水印 backend；改写直接调用 `src/attack/llmp/llmp.py`；输出分数直接来自同一 tokenizer 和水印检测器。KGW 与 SynthID 使用 Transformers 实现，Unigram 使用仓库现有 greenlist 实现，UW 使用 `src/watermark/unbiased.py` 的 δ-reweight 与有界似然比检测。UW 在重复上下文时按原分布采样，检测中同样屏蔽该位置。SynthID 的 `tokens[].layers`、`mean_g` 和 `masked` 来自本次检测器使用的分层值和屏蔽规则，其 z 分数由多数层命中数计算，不是教材公式中的基础平均分。API 的 LLMP 与生成共享模型以降低部署负担；原批量实验的辅助模型选择逻辑保留在 CLI 中。
+生成和检测使用 MarkSec 水印后端；实时擦除支持 LLMP、SIRA 和 SA，并复用生成模型。KGW 与 SynthID 使用 Transformers 实现，Unigram 使用仓库现有 greenlist 实现，UW 使用 `marksec/watermark/unbiased.py` 的 δ-reweight 与有界似然比检测。UW 在重复上下文时按原分布采样，检测中同样屏蔽该位置。SynthID 的 `tokens[].layers`、`mean_g` 和 `masked` 来自本次检测器使用的分层值和屏蔽规则，其 z 分数由多数层命中数计算，不是教材公式中的基础平均分。原批量实验的辅助模型选择逻辑保留在 CLI 中。
 
 ## 错误处理
 
@@ -108,8 +107,8 @@ UW 的 `/v1/detect` 请求还必须包含原始 `prompt`，并使用生成时相
 
 ## 预设数据
 
-Python wheel 将这些示例同源打包到 `src/api/static/presets/`，因此安装后 `/v1/presets` 仍可独立使用。
+Python wheel 将这些示例同源打包到 `marksec/api/static/presets/`，因此安装后 `/v1/presets` 仍可独立使用。
 
-文件位于 `webpage/public/demo-data/`，包含 KGW / Unigram / UW / SynthID × RW / LLMP 八个组合。中文文本参照教材第七章的蓝鲸与磷虾示例；汉字逐字作示意分段，标点不计分，分数只统计生成文本中的示意词元。UW 概率区间采用教材的 0.5 / 0.3 / 0.2 与水印码 0.65 例子，逐词元贡献与 S 阈值为教学构造、未经校准；SynthID 分层 0/1 与屏蔽位置也仅为示意。所有预设着色和分数均非真实模型分词或水印检测；`mode=preset` 和 `provenance.kind=illustrative` 标明来源。选择组合时读取对应固定 JSON，参数只读，不根据未执行的配置修改检测数值。`Unbiased` 和 `UW` 现在均路由到真实 δ-reweight 后端，不能把旧预设数据误当成实时测量。
+教学示例位于 `marksec/api/static/presets/`，包含 KGW / Unigram / UW / SynthID × RW / LLMP 八个组合，来源标记为 `illustrative`。工作台还使用 `marksec/api/static/content/<语言>/recorded/` 中的实测回放记录，来源标记为 `recorded`。教学示例的着色和分数用于解释机制，实测回放对应记录中的单次运行；两者都不能代替系统评估。
 
 若要更新示意数据，可在仓库根目录运行 `python scripts/build_chinese_presets.py`，再运行 `python scripts/build_chinese_presets.py --check` 核对输出，无需模型。旧 `annotate_text.py`、`build_unigram_presets.py` 和 `generate_demo_data.py` 使用英文词级示例，不用于更新当前中文预设。若替换成实测数据，应保留实际 prompt、模型、参数、检测输出及生成记录，并同步修改来源字段。

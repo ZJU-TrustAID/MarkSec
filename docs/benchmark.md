@@ -11,7 +11,7 @@ generated experiment state, runtime logs, model caches, and local outputs.
 
 ## Included Benchmark Scope
 
-The public benchmark matrix is defined in `src/evaluation/benchmark_matrix.py`.
+The public benchmark matrix is defined in `marksec/evaluation/benchmark_matrix.py`.
 
 Datasets:
 
@@ -84,8 +84,8 @@ this exclusion in `EXCLUDED_PRIMARY_SETTINGS`.
 git clone https://github.com/ZJU-TrustAID/MarkSec.git MarkSec
 cd MarkSec
 
-conda create -n wm python=3.11 -y
-conda activate wm
+conda create -n marksec python=3.11 -y
+conda activate marksec
 pip install -r requirements.txt
 ```
 
@@ -130,7 +130,7 @@ python scripts/download_hf_models.py \
 To force local-only loading during a run:
 
 ```bash
-python src/main.py \
+python marksec/main.py \
   -g configs/general.yaml \
   -c configs/examples/c4_rw_kgw_qwen_generate.yaml \
   -o runner_settings.models_local_files_only=true
@@ -162,7 +162,7 @@ backends and must not be interpreted as full paper implementations.
 
 The release tree keeps only the pieces needed to use MarkSec as a toolkit:
 
-- `src/`: core attack, configuration, evaluation, logging, and data-loading code.
+- `marksec/`: core attack, configuration, evaluation, logging, and data-loading code.
 - `configs/`: default runtime settings, attack configs, database examples, and
   KGW watermark settings used by the benchmark matrix.
 - `libs/psp/`: PSP metric runtime code and SentencePiece asset.
@@ -183,7 +183,7 @@ The example config runs `RW + KGW + Qwen` on the shipped C4 slice.
 intended as an environment sanity check.
 
 ```bash
-python src/main.py \
+python marksec/main.py \
   -g configs/general.yaml \
   -c configs/examples/c4_rw_kgw_qwen_generate.yaml
 ```
@@ -194,9 +194,9 @@ tree.
 ## Reproduce The C4 Benchmark Matrix
 
 MarkSec no longer ships an experiment scheduler. Use
-`src/evaluation/benchmark_matrix.py` as the source of truth for supported
+`marksec/evaluation/benchmark_matrix.py` as the source of truth for supported
 dataset, attack, watermark, and base-model combinations, then run the generated
-or hand-written YAMLs with `src/main.py`.
+or hand-written YAMLs with `marksec/main.py`.
 
 Direct-removal scope:
 
@@ -221,7 +221,7 @@ models:     meta-llama/Llama-3.1-8B-Instruct
 ```
 
 For benchmark-scale sweeps, use your own orchestration layer to create YAMLs and
-call `python src/main.py -g configs/general.yaml -c <experiment.yaml>`.
+call `python marksec/main.py -g configs/general.yaml -c <experiment.yaml>`.
 
 ## Stealing Corpus Prep
 
@@ -269,7 +269,7 @@ MarkSec/
 ├── data/                     # shipped public dataset slices
 ├── libs/psp/                 # PSP metric runtime code and SentencePiece asset
 ├── scripts/                  # model download and stealing-corpus prep helpers
-├── src/                      # attack implementations and evaluation pipeline
+├── marksec/                      # attack implementations and evaluation pipeline
 └── output/                   # generated locally, ignored by git
 ```
 

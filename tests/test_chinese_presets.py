@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 DATA_DIR = Path(__file__).resolve().parents[1] / 'webpage' / 'public' / 'demo-data'
-PACKAGE_DATA_DIR = Path(__file__).resolve().parents[1] / 'src' / 'api' / 'static' / 'presets'
+PACKAGE_DATA_DIR = Path(__file__).resolve().parents[1] / 'marksec' / 'api' / 'static' / 'presets'
 
 
 def load(defense: str, attack: str) -> dict:

@@ -7,8 +7,8 @@ import pytest
 import torch
 from transformers import GPT2Config
 
-from src.watermark import GreenlistWatermark, TransformersWatermark, UnbiasedWatermark, load_watermark
-from src.watermark.unbiased import DeltaReweightProcessor, bounded_log_e_increment
+from marksec.watermark import GreenlistWatermark, TransformersWatermark, UnbiasedWatermark, load_watermark
+from marksec.watermark.unbiased import DeltaReweightProcessor, bounded_log_e_increment
 
 
 class DummyTokenizer:

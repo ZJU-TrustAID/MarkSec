@@ -14,7 +14,7 @@ DEFAULT_HF_MIRROR_ENDPOINT = 'https://hf-mirror.com'
 
 
 def _load_hf_download_helpers():
-    from src.util.hf_download import (
+    from marksec.util.hf_download import (
         build_download_plan,
         discover_project_model_references,
         download_repo_snapshot,

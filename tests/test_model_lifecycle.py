@@ -8,9 +8,9 @@ import sys
 import pytest
 from fastapi.testclient import TestClient
 
-from src.api.app import create_app
-from src.api.engine import Settings
-from src.api.worker_manager import WorkerManager
+from marksec.api.app import create_app
+from marksec.api.engine import Settings
+from marksec.api.worker_manager import WorkerManager
 
 
 def test_service_uw_key_is_private_and_stable(tmp_path, monkeypatch):
@@ -108,7 +108,7 @@ def test_worker_protocol_rejects_unknown_operation():
     payload = json.dumps({'operation': 'unknown', 'params': {},
                           'settings': {'model_id': 'offline-test'}})
     import subprocess
-    completed = subprocess.run([sys.executable, '-m', 'src.api.worker'], input=payload + '\n',
+    completed = subprocess.run([sys.executable, '-m', 'marksec.api.worker'], input=payload + '\n',
                                text=True, capture_output=True, check=True)
     lines = completed.stdout.splitlines()
     assert len(lines) == 1

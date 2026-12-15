@@ -3,7 +3,7 @@ import json
 import math
 
 from fastapi.testclient import TestClient
-from src.api.app import create_app
+from marksec.api.app import create_app
 
 
 def test_environment_is_lightweight_and_configuration_reaches_next_worker(monkeypatch, tmp_path):
@@ -39,7 +39,7 @@ def test_four_bilingual_examples_and_fixed_replay_evidence():
         examples = client.get('/v1/examples', params={'lang': language}).json()
         assert len(examples) == 4
         assert len({item['prompt'] for item in examples}) == 4
-        root = Path(__file__).resolve().parents[1] / 'src/api/static/content' / language / 'recorded'
+        root = Path(__file__).resolve().parents[1] / 'marksec/api/static/content' / language / 'recorded'
         scenes = client.get('/v1/replays', params={'lang': language}).json()
         assert scenes and len(scenes) == len({item['id'] for item in scenes})
         assert {item['language'] for item in scenes} == {language}

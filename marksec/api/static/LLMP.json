@@ -1,0 +1,19 @@
+{
+  "description": "LLM paraphrase attack using a threat-model surrogate (smaller model than victim/base when mapped).",
+  "model_requirements": {
+    "attack": "auto"
+  },
+  "generation_config": {
+    "max_new_tokens": 256,
+    "do_sample": true,
+    "temperature": 0.7
+  },
+  "operational_parameters": {
+    "device": "cuda"
+  },
+  "prompt_template": "Rewrite the following text using different words and sentence structures while preserving its meaning, logic, tone, and original language. Do not add new information or omit key details.\n\nOriginal Text:\n{text}\n\nRewritten Text:",
+  "language_prompt_templates": {
+    "zh": "请用中文改写以下文字，调整措辞和句式，严格保持原文的含义、逻辑和语气。不要翻译成其他语言，不要增加信息或遗漏要点。只输出改写后的文字。\n\n原文：\n{text}\n\n改写：",
+    "en": "Rewrite the following text in English, using different words and sentence structures while preserving the original meaning, logic, and tone. Do not translate it, add information, or omit key details. Output only the rewritten text.\n\nOriginal Text:\n{text}\n\nRewritten Text:"
+  }
+}

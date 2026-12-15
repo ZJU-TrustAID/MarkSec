@@ -30,7 +30,7 @@ project_root = os.path.abspath(os.path.join(current_dir, '../../'))
 if project_root not in sys.path:
     sys.path.append(project_root)
 
-from src.watermark import load_watermark
+from marksec.watermark import load_watermark
 
 
 # -----------------------------------------------------------------------------

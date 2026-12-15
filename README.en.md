@@ -15,25 +15,43 @@ git clone https://github.com/ZJU-TrustAID/MarkSec.git
 cd MarkSec
 conda create -n marksec python=3.11 -y
 conda activate marksec
+```
+
+For CPU-only use, you can first install the CPU build of PyTorch. For NVIDIA GPUs, choose a compatible build using the [official PyTorch instructions](https://pytorch.org/get-started/locally/). MarkSec supports PyTorch 2.4 and 2.5.
+
+```bash
+# Run this step for a CPU-only installation
+python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+```
+
+Then install the toolkit:
+
+```bash
 python -m pip install -e ".[api]"
 ```
 
-Install a PyTorch build compatible with your CUDA environment if using a GPU. Preset replay does not load a model. Real calls check the local model snapshot first and download missing Hugging Face models under the model directory as `<org>/<name>`. An editable standalone checkout defaults to its own `models/`; Hub integration uses the Hub's shared model directory. Set `HF_MODELS_ROOT` to use another directory.
+If PyTorch is not already installed, pip selects a version that satisfies the toolkit's dependencies; on Linux this can include large CUDA packages. The Qwen model below requires about 3 GB for its weights, so allow enough space for both dependencies and models.
+
+Preset replay does not load a model. Real calls check the local model snapshot first and download missing Hugging Face models under the model directory as `<org>/<name>`. A standalone checkout defaults to its own `models/`; Hub integration uses the Hub's shared directory. `TRUSTLLM_MODELS_ROOT` sets the model directory and takes precedence over the compatible `HF_MODELS_ROOT` variable. The default download endpoint is `https://hf-mirror.com`; set `HF_ENDPOINT` before starting to use another endpoint. The first download may take time. A local model directory also works as `--model`.
 
 ## Code Usage
 
 ### CLI
 
 ```bash
-marksec-toolkit generate --model Qwen/Qwen2.5-1.5B-Instruct --method KGW \
-  --prompt "What do blue whales eat?" --out generated.json
-marksec-toolkit detect --model Qwen/Qwen2.5-1.5B-Instruct --method KGW \
-  --text "Text to check" --out detection.json
-marksec-toolkit scrub --model Qwen/Qwen2.5-1.5B-Instruct --method KGW \
-  --attack LLMP --prompt "Original prompt" --text "Watermarked answer" --out scrubbed.json
+prompt="What do blue whales eat?"
+model="Qwen/Qwen2.5-1.5B-Instruct"
+marksec-toolkit generate --model "$model" --method KGW \
+  --prompt "$prompt" --max-new-tokens 128 --out generated.json
+
+text=$(python -c 'import json; print(json.load(open("generated.json", encoding="utf-8"))["variants"][0]["text"])')
+marksec-toolkit detect --model "$model" --method KGW --text "$text" --out detection.json
+
+marksec-toolkit scrub --model "$model" --method KGW --attack LLMP \
+  --prompt "$prompt" --text "$text" --max-new-tokens 128 --out scrubbed.json
 ```
 
-Omit `--out` to print JSON. Use `--device auto`, `cpu`, or `cuda:0`; see `marksec-toolkit --help` and each subcommand's help for options. UW detection requires the original prompt, model, key, and matching method parameters. The existing configuration-driven `marksec` command remains available for batch experiments.
+Run these commands in the same terminal. They read the generated answer from the report and use it for detection and rewriting; the scrub report includes detection of the rewritten text. A short text may not provide enough evidence for a reliable decision. Omit `--out` to print JSON. Use `--device auto`, `cpu`, or `cuda:0`; see `marksec-toolkit --help` and each subcommand's help for options. UW detection requires the original prompt, model, key, and matching method parameters. The existing configuration-driven `marksec` command remains available for batch experiments.
 
 ### Python
 

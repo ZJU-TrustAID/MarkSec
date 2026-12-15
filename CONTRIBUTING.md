@@ -9,8 +9,8 @@ contributions should keep experiments reproducible and easy to audit.
 Use Python 3.11 or newer:
 
 ```bash
-conda create -n wm python=3.11 -y
-conda activate wm
+conda create -n marksec python=3.11 -y
+conda activate marksec
 pip install -r requirements.txt
 ```
 
@@ -34,9 +34,9 @@ pip install -e .[db-postgres]
 ## Adding an Attack
 
 1. Add an attack config under `configs/attack/<ATTACK_KEY>.json`.
-2. Implement the attack under `src/attack/<module_name>/`.
+2. Implement the attack under `marksec/attack/<module_name>/`.
 3. Export public classes from that module's `__init__.py`.
-4. Register the attack in `src/attack/factory.py`.
+4. Register the attack in `marksec/attack/factory.py`.
 5. Add or update focused tests where practical.
 
 Attack classes should extend the existing base classes and receive models,

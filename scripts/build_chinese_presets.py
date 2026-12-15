@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / 'webpage' / 'public' / 'demo-data'
-PACKAGE_DATA_DIR = ROOT / 'src' / 'api' / 'static' / 'presets'
+PACKAGE_DATA_DIR = ROOT / 'marksec' / 'api' / 'static' / 'presets'
 PROMPT = '请用一段话介绍蓝鲸的食物和取食方式。'
 SOURCE_TEXT = (
     '蓝鲸主要以磷虾为食。它张开大口，吞入含有磷虾的海水，再用鲸须把海水滤出，留下猎物。'

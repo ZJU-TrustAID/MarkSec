@@ -8,8 +8,8 @@ from pathlib import Path
 import time
 from datetime import datetime, timezone
 import torch
-from src.api.engine import ToolkitEngine
-from src.api.settings import Settings
+from marksec.api.engine import ToolkitEngine
+from marksec.api.settings import Settings
 
 
 def digest(path):
@@ -26,11 +26,11 @@ def main():
     torch.set_num_threads(4)
     root=Path(__file__).resolve().parents[1]
     output=Path(args.output);output.mkdir(parents=True,exist_ok=True)
-    examples=json.loads((root/'src/api/static/examples.json').read_text())
+    examples=json.loads((root/'marksec/api/static/examples.json').read_text())
     original=Settings.from_env()
     settings=Settings(model_id=args.model,device=args.device,dtype='bfloat16',local_files_only=True,uw_key=original.uw_key)
-    source_files=[root/'src/api/engine.py',root/'src/api/settings.py',*sorted((root/'src/watermark').glob('*.py')),
-                  root/'src/attack/llmp/llmp.py',root/'src/attack/sira/sira.py',root/'src/attack/smoothing/smoothing.py']
+    source_files=[root/'marksec/api/engine.py',root/'marksec/api/settings.py',*sorted((root/'marksec/watermark').glob('*.py')),
+                  root/'marksec/attack/llmp/llmp.py',root/'marksec/attack/sira/sira.py',root/'marksec/attack/smoothing/smoothing.py']
     source_hashes={str(p.relative_to(root)):digest(p) for p in source_files}
     checkpoint=Path(args.model)
     model_hashes={p.name:digest(p) for p in [checkpoint/'config.json',checkpoint/'tokenizer_config.json',checkpoint/'model.safetensors.index.json'] if p.exists()}

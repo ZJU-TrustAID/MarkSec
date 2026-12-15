@@ -1,0 +1,1381 @@
+{
+  "id": "watermark-en-UW-SIRA",
+  "mode": "replay",
+  "title": "Watermarking and content provenance",
+  "description": "Computed by MarkSec for this request.",
+  "prompt": "In one short paragraph of four complete sentences, explain these points: adjusting token probabilities during generation can create a statistical watermark; detection provides evidence about provenance; detection can be wrong; detecting a watermark does not prove factual accuracy. Do not use a list.",
+  "model": "/data3/trustllm/models/Qwen2.5-7B-Instruct",
+  "watermark": {
+    "type": "UW",
+    "scheme": "δ-reweight",
+    "context_length": 4,
+    "p_threshold": 0.0005
+  },
+  "attack": {
+    "type": "SIRA",
+    "self_information_threshold": 10,
+    "attack_max_new_tokens": 256
+  },
+  "variants": [
+    {
+      "label": "Watermarked",
+      "description": "Fresh model generation with watermark logits processing.",
+      "text": "Adjusting token probabilities during text generation introduces subtle statistical patterns that act as a watermark, providing potential evidence of the source or method used. Detection algorithms can then identify these patterns to determine the probable origin or characteristics of the text, though such detection is not foolproof and may produce false positives or negatives. Importantly, the presence of a watermark in a generated text indicates the likelihood of its creation through specific means but does not verify the factual correctness of the content itself.",
+      "tokens": [
+        {
+          "text": "Adjust",
+          "label": "positive",
+          "token_id": 38616,
+          "position": 0,
+          "evidence": 0.0061243046317155485
+        },
+        {
+          "text": "ing",
+          "label": "neutral",
+          "token_id": 287,
+          "position": 1,
+          "evidence": -0.0
+        },
+        {
+          "text": " token",
+          "label": "positive",
+          "token_id": 3950,
+          "position": 2,
+          "evidence": 0.0004797180758744316
+        },
+        {
+          "text": " probabilities",
+          "label": "positive",
+          "token_id": 48216,
+          "position": 3,
+          "evidence": 8.246089958667217e-07
+        },
+        {
+          "text": " during",
+          "label": "positive",
+          "token_id": 2337,
+          "position": 4,
+          "evidence": 2.2470926384547987e-05
+        },
+        {
+          "text": " text",
+          "label": "positive",
+          "token_id": 1467,
+          "position": 5,
+          "evidence": 0.2620238030708134
+        },
+        {
+          "text": " generation",
+          "label": "positive",
+          "token_id": 9471,
+          "position": 6,
+          "evidence": 1.0513834071020056e-05
+        },
+        {
+          "text": " introduces",
+          "label": "negative",
+          "token_id": 38919,
+          "position": 7,
+          "evidence": -2.005428435509999
+        },
+        {
+          "text": " subtle",
+          "label": "negative",
+          "token_id": 26447,
+          "position": 8,
+          "evidence": -2.1116441791005474
+        },
+        {
+          "text": " statistical",
+          "label": "positive",
+          "token_id": 28464,
+          "position": 9,
+          "evidence": 0.30858618261459797
+        },
+        {
+          "text": " patterns",
+          "label": "positive",
+          "token_id": 12624,
+          "position": 10,
+          "evidence": 0.23643391031703803
+        },
+        {
+          "text": " that",
+          "label": "positive",
+          "token_id": 429,
+          "position": 11,
+          "evidence": 0.005708980579007039
+        },
+        {
+          "text": " act",
+          "label": "negative",
+          "token_id": 1160,
+          "position": 12,
+          "evidence": -2.011243371792483
+        },
+        {
+          "text": " as",
+          "label": "positive",
+          "token_id": 438,
+          "position": 13,
+          "evidence": 0.02019480965475917
+        },
+        {
+          "text": " a",
+          "label": "positive",
+          "token_id": 264,
+          "position": 14,
+          "evidence": 0.026155912151374465
+        },
+        {
+          "text": " watermark",
+          "label": "positive",
+          "token_id": 88006,
+          "position": 15,
+          "evidence": 0.021397061091457205
+        },
+        {
+          "text": ",",
+          "label": "positive",
+          "token_id": 11,
+          "position": 16,
+          "evidence": 0.003333973749404886
+        },
+        {
+          "text": " providing",
+          "label": "positive",
+          "token_id": 8241,
+          "position": 17,
+          "evidence": 1.1919398596835753
+        },
+        {
+          "text": " potential",
+          "label": "positive",
+          "token_id": 4650,
+          "position": 18,
+          "evidence": 2.366440398774296
+        },
+        {
+          "text": " evidence",
+          "label": "positive",
+          "token_id": 5904,
+          "position": 19,
+          "evidence": 0.24603286219302928
+        },
+        {
+          "text": " of",
+          "label": "positive",
+          "token_id": 315,
+          "position": 20,
+          "evidence": 1.6522276020214
+        },
+        {
+          "text": " the",
+          "label": "positive",
+          "token_id": 279,
+          "position": 21,
+          "evidence": 0.036958767980589446
+        },
+        {
+          "text": " source",
+          "label": "positive",
+          "token_id": 2530,
+          "position": 22,
+          "evidence": 0.7401120053696797
+        },
+        {
+          "text": " or",
+          "label": "positive",
+          "token_id": 476,
+          "position": 23,
+          "evidence": 0.03028660474614975
+        },
+        {
+          "text": " method",
+          "label": "positive",
+          "token_id": 1714,
+          "position": 24,
+          "evidence": 0.3358467502638037
+        },
+        {
+          "text": " used",
+          "label": "positive",
+          "token_id": 1483,
+          "position": 25,
+          "evidence": 0.2784970158411809
+        },
+        {
+          "text": ".",
+          "label": "positive",
+          "token_id": 13,
+          "position": 26,
+          "evidence": 0.8965844039733323
+        },
+        {
+          "text": " Detection",
+          "label": "positive",
+          "token_id": 57353,
+          "position": 27,
+          "evidence": 0.292498871297828
+        },
+        {
+          "text": " algorithms",
+          "label": "positive",
+          "token_id": 25185,
+          "position": 28,
+          "evidence": 2.845540935424526
+        },
+        {
+          "text": " can",
+          "label": "positive",
+          "token_id": 646,
+          "position": 29,
+          "evidence": 0.007626183877521954
+        },
+        {
+          "text": " then",
+          "label": "positive",
+          "token_id": 1221,
+          "position": 30,
+          "evidence": 1.8371146553206998
+        },
+        {
+          "text": " identify",
+          "label": "positive",
+          "token_id": 10542,
+          "position": 31,
+          "evidence": 0.6510370689478596
+        },
+        {
+          "text": " these",
+          "label": "positive",
+          "token_id": 1493,
+          "position": 32,
+          "evidence": 0.0016498836397839192
+        },
+        {
+          "text": " patterns",
+          "label": "positive",
+          "token_id": 12624,
+          "position": 33,
+          "evidence": 0.2007319892404983
+        },
+        {
+          "text": " to",
+          "label": "negative",
+          "token_id": 311,
+          "position": 34,
+          "evidence": -2.0206489247769026
+        },
+        {
+          "text": " determine",
+          "label": "positive",
+          "token_id": 8253,
+          "position": 35,
+          "evidence": 4.917095193272985
+        },
+        {
+          "text": " the",
+          "label": "positive",
+          "token_id": 279,
+          "position": 36,
+          "evidence": 0.07122217240567898
+        },
+        {
+          "text": " probable",
+          "label": "positive",
+          "token_id": 34877,
+          "position": 37,
+          "evidence": 3.792670493290265
+        },
+        {
+          "text": " origin",
+          "label": "positive",
+          "token_id": 6238,
+          "position": 38,
+          "evidence": 0.02745146731170607
+        },
+        {
+          "text": " or",
+          "label": "positive",
+          "token_id": 476,
+          "position": 39,
+          "evidence": 0.5412741015724533
+        },
+        {
+          "text": " characteristics",
+          "label": "negative",
+          "token_id": 17452,
+          "position": 40,
+          "evidence": -2.12338010901027
+        },
+        {
+          "text": " of",
+          "label": "positive",
+          "token_id": 315,
+          "position": 41,
+          "evidence": 3.09228264833144e-07
+        },
+        {
+          "text": " the",
+          "label": "positive",
+          "token_id": 279,
+          "position": 42,
+          "evidence": 0.012376969114792013
+        },
+        {
+          "text": " text",
+          "label": "positive",
+          "token_id": 1467,
+          "position": 43,
+          "evidence": 0.04179539069894897
+        },
+        {
+          "text": ",",
+          "label": "positive",
+          "token_id": 11,
+          "position": 44,
+          "evidence": 0.003930893079365805
+        },
+        {
+          "text": " though",
+          "label": "positive",
+          "token_id": 3498,
+          "position": 45,
+          "evidence": 0.12523197386375115
+        },
+        {
+          "text": " such",
+          "label": "negative",
+          "token_id": 1741,
+          "position": 46,
+          "evidence": -2.1130921538304444
+        },
+        {
+          "text": " detection",
+          "label": "positive",
+          "token_id": 17984,
+          "position": 47,
+          "evidence": 0.16236920162886512
+        },
+        {
+          "text": " is",
+          "label": "positive",
+          "token_id": 374,
+          "position": 48,
+          "evidence": 0.040307541215159864
+        },
+        {
+          "text": " not",
+          "label": "positive",
+          "token_id": 537,
+          "position": 49,
+          "evidence": 0.002729623882630376
+        },
+        {
+          "text": " fool",
+          "label": "positive",
+          "token_id": 23977,
+          "position": 50,
+          "evidence": 2.7307115192803058
+        },
+        {
+          "text": "proof",
+          "label": "positive",
+          "token_id": 15780,
+          "position": 51,
+          "evidence": 1.1235377224304495e-05
+        },
+        {
+          "text": " and",
+          "label": "positive",
+          "token_id": 323,
+          "position": 52,
+          "evidence": 0.0015675518795016893
+        },
+        {
+          "text": " may",
+          "label": "positive",
+          "token_id": 1231,
+          "position": 53,
+          "evidence": 2.576935166278735
+        },
+        {
+          "text": " produce",
+          "label": "positive",
+          "token_id": 8193,
+          "position": 54,
+          "evidence": 1.2128495731009707
+        },
+        {
+          "text": " false",
+          "label": "positive",
+          "token_id": 895,
+          "position": 55,
+          "evidence": 0.004599396013942977
+        },
+        {
+          "text": " positives",
+          "label": "positive",
+          "token_id": 63656,
+          "position": 56,
+          "evidence": 0.006290624632136492
+        },
+        {
+          "text": " or",
+          "label": "positive",
+          "token_id": 476,
+          "position": 57,
+          "evidence": 0.34442576181552187
+        },
+        {
+          "text": " negatives",
+          "label": "positive",
+          "token_id": 74085,
+          "position": 58,
+          "evidence": 0.0051903364919787245
+        },
+        {
+          "text": ".",
+          "label": "positive",
+          "token_id": 13,
+          "position": 59,
+          "evidence": 0.0007879237372748628
+        },
+        {
+          "text": " Import",
+          "label": "positive",
+          "token_id": 13213,
+          "position": 60,
+          "evidence": 0.9515400670610996
+        },
+        {
+          "text": "antly",
+          "label": "positive",
+          "token_id": 17548,
+          "position": 61,
+          "evidence": 3.09228264833144e-07
+        },
+        {
+          "text": ",",
+          "label": "neutral",
+          "token_id": 11,
+          "position": 62,
+          "evidence": -0.0
+        },
+        {
+          "text": " the",
+          "label": "positive",
+          "token_id": 279,
+          "position": 63,
+          "evidence": 1.2262507908132034
+        },
+        {
+          "text": " presence",
+          "label": "positive",
+          "token_id": 9362,
+          "position": 64,
+          "evidence": 0.07099584711685954
+        },
+        {
+          "text": " of",
+          "label": "positive",
+          "token_id": 315,
+          "position": 65,
+          "evidence": 3.154195390071334e-05
+        },
+        {
+          "text": " a",
+          "label": "positive",
+          "token_id": 264,
+          "position": 66,
+          "evidence": 0.005134231236319374
+        },
+        {
+          "text": " watermark",
+          "label": "positive",
+          "token_id": 88006,
+          "position": 67,
+          "evidence": 0.15299589936639166
+        },
+        {
+          "text": " in",
+          "label": "positive",
+          "token_id": 304,
+          "position": 68,
+          "evidence": 2.5395431641851185
+        },
+        {
+          "text": " a",
+          "label": "positive",
+          "token_id": 264,
+          "position": 69,
+          "evidence": 0.8283357033141733
+        },
+        {
+          "text": " generated",
+          "label": "positive",
+          "token_id": 7907,
+          "position": 70,
+          "evidence": 2.0828118927648913
+        },
+        {
+          "text": " text",
+          "label": "positive",
+          "token_id": 1467,
+          "position": 71,
+          "evidence": 0.002473398719626105
+        },
+        {
+          "text": " indicates",
+          "label": "negative",
+          "token_id": 14807,
+          "position": 72,
+          "evidence": -2.1268737589648232
+        },
+        {
+          "text": " the",
+          "label": "negative",
+          "token_id": 279,
+          "position": 73,
+          "evidence": -2.07673256025896
+        },
+        {
+          "text": " likelihood",
+          "label": "positive",
+          "token_id": 28636,
+          "position": 74,
+          "evidence": 2.013255740489433
+        },
+        {
+          "text": " of",
+          "label": "positive",
+          "token_id": 315,
+          "position": 75,
+          "evidence": 0.01851908260074862
+        },
+        {
+          "text": " its",
+          "label": "negative",
+          "token_id": 1181,
+          "position": 76,
+          "evidence": -2.069893624925664
+        },
+        {
+          "text": " creation",
+          "label": "negative",
+          "token_id": 9688,
+          "position": 77,
+          "evidence": -2.0887473809363564
+        },
+        {
+          "text": " through",
+          "label": "positive",
+          "token_id": 1526,
+          "position": 78,
+          "evidence": 0.2860259816254017
+        },
+        {
+          "text": " specific",
+          "label": "positive",
+          "token_id": 3151,
+          "position": 79,
+          "evidence": 0.3643446575338832
+        },
+        {
+          "text": " means",
+          "label": "positive",
+          "token_id": 3363,
+          "position": 80,
+          "evidence": 0.4632393053104049
+        },
+        {
+          "text": " but",
+          "label": "positive",
+          "token_id": 714,
+          "position": 81,
+          "evidence": 0.1029119181823968
+        },
+        {
+          "text": " does",
+          "label": "positive",
+          "token_id": 1558,
+          "position": 82,
+          "evidence": 0.005041908216241906
+        },
+        {
+          "text": " not",
+          "label": "positive",
+          "token_id": 537,
+          "position": 83,
+          "evidence": 6.1845900433143e-06
+        },
+        {
+          "text": " verify",
+          "label": "positive",
+          "token_id": 10146,
+          "position": 84,
+          "evidence": 1.8707722732430254
+        },
+        {
+          "text": " the",
+          "label": "positive",
+          "token_id": 279,
+          "position": 85,
+          "evidence": 0.004626157068981556
+        },
+        {
+          "text": " factual",
+          "label": "positive",
+          "token_id": 59901,
+          "position": 86,
+          "evidence": 0.05539928389846686
+        },
+        {
+          "text": " correctness",
+          "label": "negative",
+          "token_id": 57323,
+          "position": 87,
+          "evidence": -2.0463233080252112
+        },
+        {
+          "text": " of",
+          "label": "positive",
+          "token_id": 315,
+          "position": 88,
+          "evidence": 0.5184148319484146
+        },
+        {
+          "text": " the",
+          "label": "positive",
+          "token_id": 279,
+          "position": 89,
+          "evidence": 0.015727060296236
+        },
+        {
+          "text": " content",
+          "label": "positive",
+          "token_id": 2213,
+          "position": 90,
+          "evidence": 0.09449665712274533
+        },
+        {
+          "text": " itself",
+          "label": "positive",
+          "token_id": 5086,
+          "position": 91,
+          "evidence": 1.461861723865554
+        },
+        {
+          "text": ".",
+          "label": "positive",
+          "token_id": 13,
+          "position": 92,
+          "evidence": 0.0006362033306106626
+        }
+      ],
+      "token_spacing": "verbatim",
+      "detection": {
+        "z_score": null,
+        "score_value": 23.464806751024483,
+        "score_kind": "sum",
+        "green_fraction": null,
+        "positive_fraction": 0.8817204301075269,
+        "mean_g": null,
+        "p_value": 6.447092615569403e-11,
+        "p_threshold": 0.0005,
+        "num_scored_tokens": 93,
+        "is_watermarked": true,
+        "threshold": 7.600902459542082,
+        "reason": null
+      }
+    },
+    {
+      "label": "Attacked",
+      "description": "SIRA 自信息分析与两阶段改写（共享生成模型）。",
+      "text": "Modifying token frequencies in text creation can embed nuanced statistical markers that serve as watermarks for the original source or generation technique. These markers can be discerned by detection systems to infer the probable genesis or traits of the text, although their identification is imperfect and might lead to false positives. Notably, the existence of such markers suggests the text was likely produced using particular methods, without confirming the accuracy of the information presented.",
+      "tokens": [
+        {
+          "text": "Mod",
+          "label": "negative",
+          "token_id": 4459,
+          "position": 0,
+          "evidence": -2.000954123282633
+        },
+        {
+          "text": "ifying",
+          "label": "positive",
+          "token_id": 7766,
+          "position": 1,
+          "evidence": 6.153899069267303e-05
+        },
+        {
+          "text": " token",
+          "label": "positive",
+          "token_id": 3950,
+          "position": 2,
+          "evidence": 0.0011479272435591862
+        },
+        {
+          "text": " frequencies",
+          "label": "negative",
+          "token_id": 33773,
+          "position": 3,
+          "evidence": -2.000034887486088
+        },
+        {
+          "text": " in",
+          "label": "negative",
+          "token_id": 304,
+          "position": 4,
+          "evidence": -2.0001021664818697
+        },
+        {
+          "text": " text",
+          "label": "positive",
+          "token_id": 1467,
+          "position": 5,
+          "evidence": 0.19291767228721515
+        },
+        {
+          "text": " creation",
+          "label": "negative",
+          "token_id": 9688,
+          "position": 6,
+          "evidence": -2.0000286763926503
+        },
+        {
+          "text": " can",
+          "label": "positive",
+          "token_id": 646,
+          "position": 7,
+          "evidence": 0.14503874398757532
+        },
+        {
+          "text": " embed",
+          "label": "negative",
+          "token_id": 11579,
+          "position": 8,
+          "evidence": -2.060881202893537
+        },
+        {
+          "text": " nuanced",
+          "label": "negative",
+          "token_id": 81791,
+          "position": 9,
+          "evidence": -2.013239766890753
+        },
+        {
+          "text": " statistical",
+          "label": "positive",
+          "token_id": 28464,
+          "position": 10,
+          "evidence": 0.4964468141722886
+        },
+        {
+          "text": " markers",
+          "label": "negative",
+          "token_id": 23962,
+          "position": 11,
+          "evidence": -2.0668257647349115
+        },
+        {
+          "text": " that",
+          "label": "negative",
+          "token_id": 429,
+          "position": 12,
+          "evidence": -2.0537181519502283
+        },
+        {
+          "text": " serve",
+          "label": "negative",
+          "token_id": 8683,
+          "position": 13,
+          "evidence": -2.123714355505101
+        },
+        {
+          "text": " as",
+          "label": "positive",
+          "token_id": 438,
+          "position": 14,
+          "evidence": 0.0022634785835609923
+        },
+        {
+          "text": " water",
+          "label": "negative",
+          "token_id": 3015,
+          "position": 15,
+          "evidence": -2.072166027572936
+        },
+        {
+          "text": "marks",
+          "label": "positive",
+          "token_id": 15544,
+          "position": 16,
+          "evidence": 9.276851854425029e-07
+        },
+        {
+          "text": " for",
+          "label": "negative",
+          "token_id": 369,
+          "position": 17,
+          "evidence": -2.0052828727198837
+        },
+        {
+          "text": " the",
+          "label": "negative",
+          "token_id": 279,
+          "position": 18,
+          "evidence": -2.1108083992233095
+        },
+        {
+          "text": " original",
+          "label": "negative",
+          "token_id": 4024,
+          "position": 19,
+          "evidence": -2.1004290378070234
+        },
+        {
+          "text": " source",
+          "label": "positive",
+          "token_id": 2530,
+          "position": 20,
+          "evidence": 0.11203645481537244
+        },
+        {
+          "text": " or",
+          "label": "negative",
+          "token_id": 476,
+          "position": 21,
+          "evidence": -2.1008462783296444
+        },
+        {
+          "text": " generation",
+          "label": "negative",
+          "token_id": 9471,
+          "position": 22,
+          "evidence": -2.1157323914609427
+        },
+        {
+          "text": " technique",
+          "label": "negative",
+          "token_id": 14762,
+          "position": 23,
+          "evidence": -2.1064078416658836
+        },
+        {
+          "text": ".",
+          "label": "positive",
+          "token_id": 13,
+          "position": 24,
+          "evidence": 0.14001343723931664
+        },
+        {
+          "text": " These",
+          "label": "positive",
+          "token_id": 4220,
+          "position": 25,
+          "evidence": 0.2448557521383829
+        },
+        {
+          "text": " markers",
+          "label": "negative",
+          "token_id": 23962,
+          "position": 26,
+          "evidence": -2.0317387740120743
+        },
+        {
+          "text": " can",
+          "label": "negative",
+          "token_id": 646,
+          "position": 27,
+          "evidence": -2.097895099825931
+        },
+        {
+          "text": " be",
+          "label": "negative",
+          "token_id": 387,
+          "position": 28,
+          "evidence": -2.096917109846087
+        },
+        {
+          "text": " discern",
+          "label": "negative",
+          "token_id": 41545,
+          "position": 29,
+          "evidence": -2.01806102641472
+        },
+        {
+          "text": "ed",
+          "label": "positive",
+          "token_id": 291,
+          "position": 30,
+          "evidence": 0.009567237717646178
+        },
+        {
+          "text": " by",
+          "label": "negative",
+          "token_id": 553,
+          "position": 31,
+          "evidence": -2.023494701986274
+        },
+        {
+          "text": " detection",
+          "label": "positive",
+          "token_id": 17984,
+          "position": 32,
+          "evidence": 0.23779323222893523
+        },
+        {
+          "text": " systems",
+          "label": "negative",
+          "token_id": 5942,
+          "position": 33,
+          "evidence": -2.0110471883659162
+        },
+        {
+          "text": " to",
+          "label": "negative",
+          "token_id": 311,
+          "position": 34,
+          "evidence": -2.0086499234150086
+        },
+        {
+          "text": " infer",
+          "label": "negative",
+          "token_id": 23583,
+          "position": 35,
+          "evidence": -2.050851151506983
+        },
+        {
+          "text": " the",
+          "label": "positive",
+          "token_id": 279,
+          "position": 36,
+          "evidence": 0.051547417925261685
+        },
+        {
+          "text": " probable",
+          "label": "negative",
+          "token_id": 34877,
+          "position": 37,
+          "evidence": -2.1129227320830077
+        },
+        {
+          "text": " genesis",
+          "label": "negative",
+          "token_id": 59366,
+          "position": 38,
+          "evidence": -2.0058339290019043
+        },
+        {
+          "text": " or",
+          "label": "negative",
+          "token_id": 476,
+          "position": 39,
+          "evidence": -2.0161641682050937
+        },
+        {
+          "text": " traits",
+          "label": "negative",
+          "token_id": 24055,
+          "position": 40,
+          "evidence": -2.112390159694458
+        },
+        {
+          "text": " of",
+          "label": "positive",
+          "token_id": 315,
+          "position": 41,
+          "evidence": 0.00019231358630079803
+        },
+        {
+          "text": " the",
+          "label": "positive",
+          "token_id": 279,
+          "position": 42,
+          "evidence": 0.017606890362982238
+        },
+        {
+          "text": " text",
+          "label": "positive",
+          "token_id": 1467,
+          "position": 43,
+          "evidence": 0.2634534804109193
+        },
+        {
+          "text": ",",
+          "label": "positive",
+          "token_id": 11,
+          "position": 44,
+          "evidence": 0.05763777176737341
+        },
+        {
+          "text": " although",
+          "label": "negative",
+          "token_id": 7892,
+          "position": 45,
+          "evidence": -2.074419099504816
+        },
+        {
+          "text": " their",
+          "label": "negative",
+          "token_id": 862,
+          "position": 46,
+          "evidence": -2.1165607537443125
+        },
+        {
+          "text": " identification",
+          "label": "negative",
+          "token_id": 21892,
+          "position": 47,
+          "evidence": -2.1069163795306842
+        },
+        {
+          "text": " is",
+          "label": "positive",
+          "token_id": 374,
+          "position": 48,
+          "evidence": 0.04996263650660622
+        },
+        {
+          "text": " imperfect",
+          "label": "negative",
+          "token_id": 67963,
+          "position": 49,
+          "evidence": -2.001737505898718
+        },
+        {
+          "text": " and",
+          "label": "positive",
+          "token_id": 323,
+          "position": 50,
+          "evidence": 0.005672415854318335
+        },
+        {
+          "text": " might",
+          "label": "negative",
+          "token_id": 2578,
+          "position": 51,
+          "evidence": -2.1223301022540606
+        },
+        {
+          "text": " lead",
+          "label": "positive",
+          "token_id": 2990,
+          "position": 52,
+          "evidence": 0.8756531931212564
+        },
+        {
+          "text": " to",
+          "label": "positive",
+          "token_id": 311,
+          "position": 53,
+          "evidence": 1.0307607380657457e-07
+        },
+        {
+          "text": " false",
+          "label": "positive",
+          "token_id": 895,
+          "position": 54,
+          "evidence": 0.1240558675951186
+        },
+        {
+          "text": " positives",
+          "label": "negative",
+          "token_id": 63656,
+          "position": 55,
+          "evidence": -2.1214972856538687
+        },
+        {
+          "text": ".",
+          "label": "negative",
+          "token_id": 13,
+          "position": 56,
+          "evidence": -2.029715699574007
+        },
+        {
+          "text": " Not",
+          "label": "negative",
+          "token_id": 2806,
+          "position": 57,
+          "evidence": -2.0656052036964283
+        },
+        {
+          "text": "ably",
+          "label": "positive",
+          "token_id": 2845,
+          "position": 58,
+          "evidence": 0.0034904466473518886
+        },
+        {
+          "text": ",",
+          "label": "positive",
+          "token_id": 11,
+          "position": 59,
+          "evidence": 9.276851854425029e-07
+        },
+        {
+          "text": " the",
+          "label": "positive",
+          "token_id": 279,
+          "position": 60,
+          "evidence": 0.40562264192374164
+        },
+        {
+          "text": " existence",
+          "label": "negative",
+          "token_id": 13885,
+          "position": 61,
+          "evidence": -2.0131348417943733
+        },
+        {
+          "text": " of",
+          "label": "positive",
+          "token_id": 315,
+          "position": 62,
+          "evidence": 0.0016976134264823925
+        },
+        {
+          "text": " such",
+          "label": "negative",
+          "token_id": 1741,
+          "position": 63,
+          "evidence": -2.05804060143011
+        },
+        {
+          "text": " markers",
+          "label": "negative",
+          "token_id": 23962,
+          "position": 64,
+          "evidence": -2.001367065647962
+        },
+        {
+          "text": " suggests",
+          "label": "negative",
+          "token_id": 13230,
+          "position": 65,
+          "evidence": -2.0571049768438705
+        },
+        {
+          "text": " the",
+          "label": "negative",
+          "token_id": 279,
+          "position": 66,
+          "evidence": -2.037947281414411
+        },
+        {
+          "text": " text",
+          "label": "negative",
+          "token_id": 1467,
+          "position": 67,
+          "evidence": -2.124172831658294
+        },
+        {
+          "text": " was",
+          "label": "negative",
+          "token_id": 572,
+          "position": 68,
+          "evidence": -2.1232395223552656
+        },
+        {
+          "text": " likely",
+          "label": "negative",
+          "token_id": 4363,
+          "position": 69,
+          "evidence": -2.11842822432777
+        },
+        {
+          "text": " produced",
+          "label": "positive",
+          "token_id": 8947,
+          "position": 70,
+          "evidence": 0.9153511729386656
+        },
+        {
+          "text": " using",
+          "label": "positive",
+          "token_id": 1667,
+          "position": 71,
+          "evidence": 2.0068284460307595
+        },
+        {
+          "text": " particular",
+          "label": "negative",
+          "token_id": 3953,
+          "position": 72,
+          "evidence": -2.0343444938577906
+        },
+        {
+          "text": " methods",
+          "label": "negative",
+          "token_id": 5413,
+          "position": 73,
+          "evidence": -2.1055318600392496
+        },
+        {
+          "text": ",",
+          "label": "positive",
+          "token_id": 11,
+          "position": 74,
+          "evidence": 1.818486649798759
+        },
+        {
+          "text": " without",
+          "label": "negative",
+          "token_id": 2041,
+          "position": 75,
+          "evidence": -2.02724306752853
+        },
+        {
+          "text": " confirming",
+          "label": "negative",
+          "token_id": 48996,
+          "position": 76,
+          "evidence": -2.1259350271671194
+        },
+        {
+          "text": " the",
+          "label": "positive",
+          "token_id": 279,
+          "position": 77,
+          "evidence": 0.08624839907833547
+        },
+        {
+          "text": " accuracy",
+          "label": "negative",
+          "token_id": 13403,
+          "position": 78,
+          "evidence": -2.053534057767634
+        },
+        {
+          "text": " of",
+          "label": "negative",
+          "token_id": 315,
+          "position": 79,
+          "evidence": -2.0498424144745786
+        },
+        {
+          "text": " the",
+          "label": "positive",
+          "token_id": 279,
+          "position": 80,
+          "evidence": 0.1786138398946882
+        },
+        {
+          "text": " information",
+          "label": "positive",
+          "token_id": 1995,
+          "position": 81,
+          "evidence": 0.4662621427094091
+        },
+        {
+          "text": " presented",
+          "label": "negative",
+          "token_id": 10449,
+          "position": 82,
+          "evidence": -2.1072971119619814
+        },
+        {
+          "text": ".",
+          "label": "positive",
+          "token_id": 13,
+          "position": 83,
+          "evidence": 0.11657387471925215
+        }
+      ],
+      "token_spacing": "verbatim",
+      "detection": {
+        "z_score": null,
+        "score_value": -96.16598185473211,
+        "score_kind": "sum",
+        "green_fraction": null,
+        "positive_fraction": 0.39285714285714285,
+        "mean_g": null,
+        "p_value": 1.0,
+        "p_threshold": 0.0005,
+        "num_scored_tokens": 84,
+        "is_watermarked": false,
+        "threshold": 7.600902459542082,
+        "reason": null
+      },
+      "attack_method": "SIRA"
+    }
+  ],
+  "provenance": {
+    "backend": "transformers",
+    "device": "cuda:7",
+    "seed": 42,
+    "requested_device": "cuda:7",
+    "dtype": "torch.bfloat16",
+    "model_revision": "main",
+    "attack": "none",
+    "elapsed_seconds": 2.269,
+    "kind": "recorded",
+    "captured_at": "2026-12-10T16:49:10.882745+00:00",
+    "source": "本地模型真实生成的教学示例",
+    "source_sha256": {
+      "src/api/engine.py": "88888e9fbb7632e3a558e9ef48bbd6d0a3fef7fbd6fbf0d23b5afd0bc4488231",
+      "src/api/settings.py": "5c5cd0271f629a5ec914acd79ddde0fd8f6e61ce7e1874902a23bff09d31195b",
+      "src/attack/llmp/llmp.py": "ba1cea113db3076505c70da8c389d1a2ab3bf7389dd34345ae4c0a42fa5f5bcb",
+      "src/attack/sira/sira.py": "1b3982cc30913dc6d750134687d95ba5720976515d7627dd5997e5799cb8a859",
+      "src/attack/smoothing/smoothing.py": "eef564fff197a4b78d27f01832c003ebcd26fb12749c01005d59f58e03a584a6",
+      "src/api/static/LLMP.json": "67a3a602129fd4300caa3b36a7e7ab333d7559113d05f058d45f9a27eda9fdf6",
+      "src/api/static/SIRA.json": "3c3b2a10ce9b595973af03a623983b5ca7e22ed9fb0f1a69b2f58cc06884d766",
+      "src/api/static/SA.json": "72b489e73a0847d022bedde5622f67ed5a55ae1fd6b928f1223c09c51673c64d",
+      "src/watermark/__init__.py": "ced0fb5b502635fa7ba074ab94957460fe4d1430a88025f1a07cb0a50273f89c",
+      "src/watermark/factory.py": "9e50b6d8b844d54f38b157cdd8920a7066297aa738eba77d9a8b8c6cb2bab748",
+      "src/watermark/greenlist.py": "07873a6dc00935131834a544e33491914bd93889744287ff0e5ee2351ce3e3d9",
+      "src/watermark/transformers_backend.py": "573139c6fad29cac9773780f133a2c9f47001c88b2d7fc20f8afbd379fb0df93",
+      "src/watermark/unbiased.py": "0a75330c9d11d503e765a23c483243f531116bb444ec8f53c8422b9a6d0ce8a2"
+    },
+    "checkpoint_metadata_sha256": {
+      "config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "model.safetensors.index.json": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028"
+    },
+    "uw_key_fingerprint": "cb3cb962d2ab6928",
+    "scrubbing_run": {
+      "seed": 42,
+      "params": {
+        "self_information_threshold": 10,
+        "attack_max_new_tokens": 256
+      },
+      "candidate_sha256": "eb71d1143795419ea089098344d12323273d3420e663527a2e056f1d0c33c8b9",
+      "baseline_sha256": "e423885c6e0e2a2917db9246a85be7247e31c0b9413a5dc60ba17ab9139239df",
+      "source_run_manifest_sha256": "89aa0a9e5348078fa1a3903672b960e00c43eda2df7118d42d74ac6de1cefce5",
+      "screened_similarity": 0.9044,
+      "selection": "manual_content_review"
+    }
+  },
+  "example_id": "watermark",
+  "language": "en",
+  "experiment_config": {
+    "version": 1,
+    "chapter": 7,
+    "toolkit": "marksec",
+    "common": {
+      "lang": "en",
+      "device": "cuda:7",
+      "dtype": "bfloat16",
+      "seed": 42
+    },
+    "models": {
+      "default": {
+        "source": "local_path",
+        "path": "/data3/trustllm/models/Qwen2.5-7B-Instruct"
+      }
+    },
+    "chapter_params": {
+      "prompt": "In one short paragraph of four complete sentences, explain these points: adjusting token probabilities during generation can create a statistical watermark; detection provides evidence about provenance; detection can be wrong; detecting a watermark does not prove factual accuracy. Do not use a list.",
+      "watermark": "UW",
+      "attack": "SIRA",
+      "max_new_tokens": 256,
+      "context_length": 4,
+      "p_threshold": 0.0005,
+      "self_information_threshold": 10,
+      "attack_max_new_tokens": 256
+    },
+    "scrubbing_seed": 42
+  }
+}

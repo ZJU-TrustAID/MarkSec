@@ -79,4 +79,4 @@ def test_tests_are_excluded_from_distribution_manifest():
     assert 'prune tests' in manifest
 
     pyproject = (REPO_ROOT / 'pyproject.toml').read_text(encoding='utf-8')
-    assert 'include = ["src*", "marksec*"]' in pyproject
+    assert 'include = ["marksec*", "src"]' in pyproject

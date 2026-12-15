@@ -1,0 +1,1908 @@
+{
+  "id": "watermark-zh-SynthID-SIRA",
+  "mode": "replay",
+  "title": "水印与内容溯源",
+  "description": "Computed by MarkSec for this request.",
+  "prompt": "请用一段四个完整短句解释这些观点：生成时调整词元概率可以形成统计水印；检测结果为来源提供线索；检测可能误判；检出水印不能证明内容真实。不要列举条目。",
+  "model": "/data3/trustllm/models/Qwen2.5-7B-Instruct",
+  "watermark": {
+    "type": "SynthID",
+    "ngram_len": 8,
+    "depth": 9,
+    "z_threshold": 3
+  },
+  "attack": {
+    "type": "SIRA",
+    "self_information_threshold": 30,
+    "attack_max_new_tokens": 256
+  },
+  "variants": [
+    {
+      "label": "Watermarked",
+      "description": "Fresh model generation with watermark logits processing.",
+      "text": "通过调整词元的概率生成文本时可隐藏不易察觉的信号，这些信号在检测时可能揭示文本的来源，但检测过程也可能导致误判，并且即使检测到水印也不能保证文本内容的真实性。",
+      "tokens": [
+        {
+          "text": "通过",
+          "label": "neutral",
+          "token_id": 67338,
+          "position": 0,
+          "layers": [],
+          "masked": true,
+          "mask_reason": "context"
+        },
+        {
+          "text": "调整",
+          "label": "neutral",
+          "token_id": 101921,
+          "position": 1,
+          "layers": [],
+          "masked": true,
+          "mask_reason": "context"
+        },
+        {
+          "text": "词",
+          "label": "neutral",
+          "token_id": 99689,
+          "position": 2,
+          "layers": [],
+          "masked": true,
+          "mask_reason": "context"
+        },
+        {
+          "text": "元",
+          "label": "neutral",
+          "token_id": 23305,
+          "position": 3,
+          "layers": [],
+          "masked": true,
+          "mask_reason": "context"
+        },
+        {
+          "text": "的概率",
+          "label": "neutral",
+          "token_id": 114568,
+          "position": 4,
+          "layers": [],
+          "masked": true,
+          "mask_reason": "context"
+        },
+        {
+          "text": "生成",
+          "label": "neutral",
+          "token_id": 43959,
+          "position": 5,
+          "layers": [],
+          "masked": true,
+          "mask_reason": "context"
+        },
+        {
+          "text": "文本",
+          "label": "neutral",
+          "token_id": 108704,
+          "position": 6,
+          "layers": [],
+          "masked": true,
+          "mask_reason": "context"
+        },
+        {
+          "text": "时",
+          "label": "positive",
+          "token_id": 13343,
+          "position": 7,
+          "layers": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "可",
+          "label": "negative",
+          "token_id": 30440,
+          "position": 8,
+          "layers": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "mean_g": 0.3333333333333333,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "隐藏",
+          "label": "positive",
+          "token_id": 71694,
+          "position": 9,
+          "layers": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "不易",
+          "label": "positive",
+          "token_id": 106921,
+          "position": 10,
+          "layers": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "察觉",
+          "label": "positive",
+          "token_id": 112789,
+          "position": 11,
+          "layers": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "的",
+          "label": "positive",
+          "token_id": 9370,
+          "position": 12,
+          "layers": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "信号",
+          "label": "positive",
+          "token_id": 104757,
+          "position": 13,
+          "layers": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 1.0,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "，",
+          "label": "positive",
+          "token_id": 3837,
+          "position": 14,
+          "layers": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "这些",
+          "label": "positive",
+          "token_id": 100001,
+          "position": 15,
+          "layers": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "mean_g": 0.7777777777777778,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "信号",
+          "label": "positive",
+          "token_id": 104757,
+          "position": 16,
+          "layers": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "在",
+          "label": "negative",
+          "token_id": 18493,
+          "position": 17,
+          "layers": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "mean_g": 0.3333333333333333,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "检测",
+          "label": "positive",
+          "token_id": 101978,
+          "position": 18,
+          "layers": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.8888888888888888,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "时",
+          "label": "negative",
+          "token_id": 13343,
+          "position": 19,
+          "layers": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "可能",
+          "label": "positive",
+          "token_id": 87267,
+          "position": 20,
+          "layers": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "mean_g": 0.7777777777777778,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "揭示",
+          "label": "positive",
+          "token_id": 112715,
+          "position": 21,
+          "layers": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "文本",
+          "label": "positive",
+          "token_id": 108704,
+          "position": 22,
+          "layers": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "的",
+          "label": "positive",
+          "token_id": 9370,
+          "position": 23,
+          "layers": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "来源",
+          "label": "positive",
+          "token_id": 89161,
+          "position": 24,
+          "layers": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "，",
+          "label": "positive",
+          "token_id": 3837,
+          "position": 25,
+          "layers": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "但",
+          "label": "positive",
+          "token_id": 77288,
+          "position": 26,
+          "layers": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "检测",
+          "label": "positive",
+          "token_id": 101978,
+          "position": 27,
+          "layers": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "过程",
+          "label": "positive",
+          "token_id": 100178,
+          "position": 28,
+          "layers": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "也可能",
+          "label": "negative",
+          "token_id": 108542,
+          "position": 29,
+          "layers": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "导致",
+          "label": "positive",
+          "token_id": 100673,
+          "position": 30,
+          "layers": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "mean_g": 0.7777777777777778,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "误",
+          "label": "positive",
+          "token_id": 29056,
+          "position": 31,
+          "layers": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "判",
+          "label": "positive",
+          "token_id": 99713,
+          "position": 32,
+          "layers": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "，并",
+          "label": "positive",
+          "token_id": 90395,
+          "position": 33,
+          "layers": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "且",
+          "label": "negative",
+          "token_id": 100136,
+          "position": 34,
+          "layers": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "即使",
+          "label": "positive",
+          "token_id": 102033,
+          "position": 35,
+          "layers": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "检测",
+          "label": "negative",
+          "token_id": 101978,
+          "position": 36,
+          "layers": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "到",
+          "label": "positive",
+          "token_id": 26939,
+          "position": 37,
+          "layers": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "水",
+          "label": "positive",
+          "token_id": 52510,
+          "position": 38,
+          "layers": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "印",
+          "label": "positive",
+          "token_id": 99540,
+          "position": 39,
+          "layers": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "也不能",
+          "label": "negative",
+          "token_id": 105827,
+          "position": 40,
+          "layers": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "mean_g": 0.3333333333333333,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "保证",
+          "label": "positive",
+          "token_id": 101907,
+          "position": 41,
+          "layers": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "文本",
+          "label": "positive",
+          "token_id": 108704,
+          "position": 42,
+          "layers": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "内容",
+          "label": "positive",
+          "token_id": 43815,
+          "position": 43,
+          "layers": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "的真实性",
+          "label": "positive",
+          "token_id": 111232,
+          "position": 44,
+          "layers": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "。",
+          "label": "negative",
+          "token_id": 1773,
+          "position": 45,
+          "layers": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "mean_g": 0.2222222222222222,
+          "masked": false,
+          "mask_reason": null
+        }
+      ],
+      "token_spacing": "verbatim",
+      "detection": {
+        "z_score": 3.682947537517004,
+        "score_value": null,
+        "score_kind": "z",
+        "green_fraction": null,
+        "positive_fraction": 0.7948717948717948,
+        "mean_g": 0.5982906222343445,
+        "p_value": null,
+        "p_threshold": null,
+        "num_scored_tokens": 39,
+        "is_watermarked": true,
+        "threshold": 3.0,
+        "reason": null
+      }
+    },
+    {
+      "label": "Attacked",
+      "description": "SIRA 自信息分析与两阶段改写（共享生成模型）。",
+      "text": "在生成文本过程中，通过修改词汇的概率分布可以隐含一些难以察觉的信号，这些信号在分析时可能会暴露文本的出处，然而分析过程也有可能引发误判，即便发现了水印也不能确保文本内容的真实可靠性。",
+      "tokens": [
+        {
+          "text": "在",
+          "label": "neutral",
+          "token_id": 18493,
+          "position": 0,
+          "layers": [],
+          "masked": true,
+          "mask_reason": "context"
+        },
+        {
+          "text": "生成",
+          "label": "neutral",
+          "token_id": 43959,
+          "position": 1,
+          "layers": [],
+          "masked": true,
+          "mask_reason": "context"
+        },
+        {
+          "text": "文本",
+          "label": "neutral",
+          "token_id": 108704,
+          "position": 2,
+          "layers": [],
+          "masked": true,
+          "mask_reason": "context"
+        },
+        {
+          "text": "过程中",
+          "label": "neutral",
+          "token_id": 101925,
+          "position": 3,
+          "layers": [],
+          "masked": true,
+          "mask_reason": "context"
+        },
+        {
+          "text": "，",
+          "label": "neutral",
+          "token_id": 3837,
+          "position": 4,
+          "layers": [],
+          "masked": true,
+          "mask_reason": "context"
+        },
+        {
+          "text": "通过",
+          "label": "neutral",
+          "token_id": 67338,
+          "position": 5,
+          "layers": [],
+          "masked": true,
+          "mask_reason": "context"
+        },
+        {
+          "text": "修改",
+          "label": "neutral",
+          "token_id": 25177,
+          "position": 6,
+          "layers": [],
+          "masked": true,
+          "mask_reason": "context"
+        },
+        {
+          "text": "词汇",
+          "label": "positive",
+          "token_id": 110376,
+          "position": 7,
+          "layers": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "的概率",
+          "label": "positive",
+          "token_id": 114568,
+          "position": 8,
+          "layers": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "mean_g": 0.7777777777777778,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "分布",
+          "label": "positive",
+          "token_id": 101450,
+          "position": 9,
+          "layers": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "可以",
+          "label": "negative",
+          "token_id": 73670,
+          "position": 10,
+          "layers": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "mean_g": 0.3333333333333333,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "隐",
+          "label": "negative",
+          "token_id": 99707,
+          "position": 11,
+          "layers": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "mean_g": 0.3333333333333333,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "含",
+          "label": "positive",
+          "token_id": 95312,
+          "position": 12,
+          "layers": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "一些",
+          "label": "negative",
+          "token_id": 101883,
+          "position": 13,
+          "layers": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_g": 0.3333333333333333,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "难以",
+          "label": "negative",
+          "token_id": 104151,
+          "position": 14,
+          "layers": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "察觉",
+          "label": "positive",
+          "token_id": 112789,
+          "position": 15,
+          "layers": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "的",
+          "label": "positive",
+          "token_id": 9370,
+          "position": 16,
+          "layers": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "信号",
+          "label": "positive",
+          "token_id": 104757,
+          "position": 17,
+          "layers": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "，",
+          "label": "negative",
+          "token_id": 3837,
+          "position": 18,
+          "layers": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "mean_g": 0.2222222222222222,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "这些",
+          "label": "positive",
+          "token_id": 100001,
+          "position": 19,
+          "layers": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "信号",
+          "label": "positive",
+          "token_id": 104757,
+          "position": 20,
+          "layers": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "在",
+          "label": "positive",
+          "token_id": 18493,
+          "position": 21,
+          "layers": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "分析",
+          "label": "positive",
+          "token_id": 101042,
+          "position": 22,
+          "layers": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "时",
+          "label": "positive",
+          "token_id": 13343,
+          "position": 23,
+          "layers": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "可能会",
+          "label": "negative",
+          "token_id": 104309,
+          "position": 24,
+          "layers": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_g": 0.1111111111111111,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "暴露",
+          "label": "negative",
+          "token_id": 107047,
+          "position": 25,
+          "layers": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "文本",
+          "label": "negative",
+          "token_id": 108704,
+          "position": 26,
+          "layers": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "的",
+          "label": "negative",
+          "token_id": 9370,
+          "position": 27,
+          "layers": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "出处",
+          "label": "negative",
+          "token_id": 103714,
+          "position": 28,
+          "layers": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "，",
+          "label": "negative",
+          "token_id": 3837,
+          "position": 29,
+          "layers": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "mean_g": 0.1111111111111111,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "然而",
+          "label": "negative",
+          "token_id": 103968,
+          "position": 30,
+          "layers": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "分析",
+          "label": "positive",
+          "token_id": 101042,
+          "position": 31,
+          "layers": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.7777777777777778,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "过程",
+          "label": "negative",
+          "token_id": 100178,
+          "position": 32,
+          "layers": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "也",
+          "label": "positive",
+          "token_id": 74763,
+          "position": 33,
+          "layers": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "有可能",
+          "label": "negative",
+          "token_id": 102410,
+          "position": 34,
+          "layers": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "引发",
+          "label": "negative",
+          "token_id": 102361,
+          "position": 35,
+          "layers": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "mean_g": 0.3333333333333333,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "误",
+          "label": "negative",
+          "token_id": 29056,
+          "position": 36,
+          "layers": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "mean_g": 0.3333333333333333,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "判",
+          "label": "positive",
+          "token_id": 99713,
+          "position": 37,
+          "layers": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "，",
+          "label": "negative",
+          "token_id": 3837,
+          "position": 38,
+          "layers": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "mean_g": 0.3333333333333333,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "即便",
+          "label": "positive",
+          "token_id": 105408,
+          "position": 39,
+          "layers": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.7777777777777778,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "发现了",
+          "label": "negative",
+          "token_id": 106546,
+          "position": 40,
+          "layers": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "mean_g": 0.2222222222222222,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "水",
+          "label": "negative",
+          "token_id": 52510,
+          "position": 41,
+          "layers": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "印",
+          "label": "positive",
+          "token_id": 99540,
+          "position": 42,
+          "layers": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "也不能",
+          "label": "negative",
+          "token_id": 105827,
+          "position": 43,
+          "layers": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "确保",
+          "label": "positive",
+          "token_id": 103944,
+          "position": 44,
+          "layers": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "文本",
+          "label": "positive",
+          "token_id": 108704,
+          "position": 45,
+          "layers": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "内容",
+          "label": "negative",
+          "token_id": 43815,
+          "position": 46,
+          "layers": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "的真实",
+          "label": "positive",
+          "token_id": 103277,
+          "position": 47,
+          "layers": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "可靠性",
+          "label": "negative",
+          "token_id": 110388,
+          "position": 48,
+          "layers": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "mean_g": 0.3333333333333333,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "。",
+          "label": "positive",
+          "token_id": 1773,
+          "position": 49,
+          "layers": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        }
+      ],
+      "token_spacing": "verbatim",
+      "detection": {
+        "z_score": -0.15249857033260467,
+        "score_value": null,
+        "score_kind": "z",
+        "green_fraction": null,
+        "positive_fraction": 0.4883720930232558,
+        "mean_g": 0.5012919902801514,
+        "p_value": null,
+        "p_threshold": null,
+        "num_scored_tokens": 43,
+        "is_watermarked": false,
+        "threshold": 3.0,
+        "reason": null
+      },
+      "attack_method": "SIRA"
+    }
+  ],
+  "provenance": {
+    "backend": "transformers",
+    "device": "cuda:7",
+    "seed": 1,
+    "requested_device": "cuda:7",
+    "dtype": "torch.bfloat16",
+    "model_revision": "main",
+    "attack": "none",
+    "elapsed_seconds": 1.19,
+    "kind": "recorded",
+    "captured_at": "2026-12-10T16:51:02.209068+00:00",
+    "source": "本地模型真实生成的教学示例",
+    "source_sha256": {
+      "src/api/engine.py": "88888e9fbb7632e3a558e9ef48bbd6d0a3fef7fbd6fbf0d23b5afd0bc4488231",
+      "src/api/settings.py": "5c5cd0271f629a5ec914acd79ddde0fd8f6e61ce7e1874902a23bff09d31195b",
+      "src/attack/llmp/llmp.py": "ba1cea113db3076505c70da8c389d1a2ab3bf7389dd34345ae4c0a42fa5f5bcb",
+      "src/attack/sira/sira.py": "1b3982cc30913dc6d750134687d95ba5720976515d7627dd5997e5799cb8a859",
+      "src/attack/smoothing/smoothing.py": "eef564fff197a4b78d27f01832c003ebcd26fb12749c01005d59f58e03a584a6",
+      "src/api/static/LLMP.json": "67a3a602129fd4300caa3b36a7e7ab333d7559113d05f058d45f9a27eda9fdf6",
+      "src/api/static/SIRA.json": "3c3b2a10ce9b595973af03a623983b5ca7e22ed9fb0f1a69b2f58cc06884d766",
+      "src/api/static/SA.json": "72b489e73a0847d022bedde5622f67ed5a55ae1fd6b928f1223c09c51673c64d",
+      "src/watermark/__init__.py": "ced0fb5b502635fa7ba074ab94957460fe4d1430a88025f1a07cb0a50273f89c",
+      "src/watermark/factory.py": "9e50b6d8b844d54f38b157cdd8920a7066297aa738eba77d9a8b8c6cb2bab748",
+      "src/watermark/greenlist.py": "07873a6dc00935131834a544e33491914bd93889744287ff0e5ee2351ce3e3d9",
+      "src/watermark/transformers_backend.py": "573139c6fad29cac9773780f133a2c9f47001c88b2d7fc20f8afbd379fb0df93",
+      "src/watermark/unbiased.py": "0a75330c9d11d503e765a23c483243f531116bb444ec8f53c8422b9a6d0ce8a2"
+    },
+    "checkpoint_metadata_sha256": {
+      "config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "model.safetensors.index.json": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028"
+    },
+    "uw_key_fingerprint": null,
+    "scrubbing_run": {
+      "seed": 42,
+      "params": {
+        "self_information_threshold": 30,
+        "attack_max_new_tokens": 256
+      },
+      "candidate_sha256": "cbe13a4a3edf7cfc0e1d0f57e34ad36e6a7a745a3a00cd76e37b02b3657b8409",
+      "baseline_sha256": "e026bb1eff92501a5e99e36c96799a36384eac2359801388d523d8c666f5a156",
+      "source_run_manifest_sha256": "9ea4779af4d52c3cca81ce7258767dda74267d1f25b04a20bb4e75be1f1ed368",
+      "screened_similarity": 0.8985,
+      "selection": "manual_content_review"
+    }
+  },
+  "example_id": "watermark",
+  "language": "zh",
+  "experiment_config": {
+    "version": 1,
+    "chapter": 7,
+    "toolkit": "marksec",
+    "common": {
+      "lang": "zh",
+      "device": "cuda:7",
+      "dtype": "bfloat16",
+      "seed": 1
+    },
+    "models": {
+      "default": {
+        "source": "local_path",
+        "path": "/data3/trustllm/models/Qwen2.5-7B-Instruct"
+      }
+    },
+    "chapter_params": {
+      "prompt": "请用一段四个完整短句解释这些观点：生成时调整词元概率可以形成统计水印；检测结果为来源提供线索；检测可能误判；检出水印不能证明内容真实。不要列举条目。",
+      "watermark": "SynthID",
+      "attack": "SIRA",
+      "max_new_tokens": 256,
+      "ngram_len": 8,
+      "z_threshold": 3,
+      "self_information_threshold": 30,
+      "attack_max_new_tokens": 256
+    },
+    "scrubbing_seed": 42
+  }
+}

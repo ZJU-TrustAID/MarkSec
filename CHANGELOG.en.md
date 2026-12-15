@@ -13,6 +13,12 @@
 - Add English chapter metadata for the TrustLLM Hub.
 - Fill missing English recorded replay combinations.
 
+## [1.0.3] - 2026-12-15
+
+- Move the implementation to the marksec namespace, retain legacy src import compatibility, and add the web_demo entry point.
+- Improve installation and usage guides; fix the Hub 512-token limit and LLMP and SIRA attention masks.
+- Preserve the standalone repository update and version-check workflow.
+
 ## [1.0.2] - 2026-12-14
 
 - 测试一键更新

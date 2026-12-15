@@ -1,0 +1,1052 @@
+{
+  "id": "whales-zh-UW-SIRA",
+  "mode": "replay",
+  "title": "蓝鲸取食",
+  "description": "Computed by MarkSec for this request.",
+  "prompt": "请用四个完整句子、约120字的一段话介绍蓝鲸吃什么，以及鲸须如何帮助它们取食。不要列举条目。",
+  "model": "/data3/trustllm/models/Qwen2.5-7B-Instruct",
+  "watermark": {
+    "type": "UW",
+    "scheme": "δ-reweight",
+    "context_length": 7,
+    "p_threshold": 0.0005
+  },
+  "attack": {
+    "type": "SIRA",
+    "self_information_threshold": 30,
+    "attack_max_new_tokens": 256
+  },
+  "variants": [
+    {
+      "label": "Watermarked",
+      "description": "Fresh model generation with watermark logits processing.",
+      "text": "蓝鲸主要食用浮游生物，通过滤食大量海水来捕捉磷虾等小型甲壳类动物；鲸须作为过滤系统的一部分，能够拦截海水中的食物颗粒，帮助蓝鲸高效地过滤和摄取食物。这种独特的捕食方式使蓝鲸能够在广阔的海洋中获取足够的营养。",
+      "tokens": [
+        {
+          "text": "蓝",
+          "label": "positive",
+          "token_id": 100400,
+          "position": 0,
+          "evidence": 9.173827239481463e-06
+        },
+        {
+          "text": "鲸",
+          "label": "positive",
+          "token_id": 111712,
+          "position": 1,
+          "evidence": 0.0008875056771837053
+        },
+        {
+          "text": "主要",
+          "label": "positive",
+          "token_id": 99558,
+          "position": 2,
+          "evidence": 0.10398153282277446
+        },
+        {
+          "text": "食用",
+          "label": "positive",
+          "token_id": 105086,
+          "position": 3,
+          "evidence": 4.933107049971322
+        },
+        {
+          "text": "浮",
+          "label": "positive",
+          "token_id": 100825,
+          "position": 4,
+          "evidence": 2.521415864645826
+        },
+        {
+          "text": "游",
+          "label": "positive",
+          "token_id": 82894,
+          "position": 5,
+          "evidence": 0.0005307242733873698
+        },
+        {
+          "text": "生物",
+          "label": "positive",
+          "token_id": 100206,
+          "position": 6,
+          "evidence": 0.605395278654431
+        },
+        {
+          "text": "，",
+          "label": "positive",
+          "token_id": 3837,
+          "position": 7,
+          "evidence": 0.03570363627491921
+        },
+        {
+          "text": "通过",
+          "label": "positive",
+          "token_id": 67338,
+          "position": 8,
+          "evidence": 1.1448996872161599
+        },
+        {
+          "text": "滤",
+          "label": "positive",
+          "token_id": 102980,
+          "position": 9,
+          "evidence": 1.998995023233671
+        },
+        {
+          "text": "食",
+          "label": "positive",
+          "token_id": 99450,
+          "position": 10,
+          "evidence": 0.0022343737015756266
+        },
+        {
+          "text": "大量",
+          "label": "negative",
+          "token_id": 100722,
+          "position": 11,
+          "evidence": -2.0559768541360333
+        },
+        {
+          "text": "海水",
+          "label": "positive",
+          "token_id": 110326,
+          "position": 12,
+          "evidence": 0.003400141878227843
+        },
+        {
+          "text": "来",
+          "label": "positive",
+          "token_id": 36407,
+          "position": 13,
+          "evidence": 0.2678634917182907
+        },
+        {
+          "text": "捕捉",
+          "label": "positive",
+          "token_id": 111781,
+          "position": 14,
+          "evidence": 0.7133526148643108
+        },
+        {
+          "text": "磷",
+          "label": "positive",
+          "token_id": 103226,
+          "position": 15,
+          "evidence": 0.04744314743936181
+        },
+        {
+          "text": "虾",
+          "label": "positive",
+          "token_id": 102775,
+          "position": 16,
+          "evidence": 0.00029908457601769136
+        },
+        {
+          "text": "等",
+          "label": "positive",
+          "token_id": 49567,
+          "position": 17,
+          "evidence": 0.10041807366416358
+        },
+        {
+          "text": "小型",
+          "label": "positive",
+          "token_id": 105911,
+          "position": 18,
+          "evidence": 0.21097392529320028
+        },
+        {
+          "text": "甲",
+          "label": "negative",
+          "token_id": 100043,
+          "position": 19,
+          "evidence": -2.095852578149075
+        },
+        {
+          "text": "壳",
+          "label": "positive",
+          "token_id": 101448,
+          "position": 20,
+          "evidence": 0.00011710374993782051
+        },
+        {
+          "text": "类",
+          "label": "positive",
+          "token_id": 21515,
+          "position": 21,
+          "evidence": 0.1405739061711547
+        },
+        {
+          "text": "动物",
+          "label": "positive",
+          "token_id": 101239,
+          "position": 22,
+          "evidence": 0.025370018328870307
+        },
+        {
+          "text": "；",
+          "label": "positive",
+          "token_id": 24968,
+          "position": 23,
+          "evidence": 0.03903688441032
+        },
+        {
+          "text": "鲸",
+          "label": "positive",
+          "token_id": 111712,
+          "position": 24,
+          "evidence": 0.45269398376492764
+        },
+        {
+          "text": "须",
+          "label": "positive",
+          "token_id": 100360,
+          "position": 25,
+          "evidence": 0.00014029993063664637
+        },
+        {
+          "text": "作为",
+          "label": "positive",
+          "token_id": 100622,
+          "position": 26,
+          "evidence": 1.9240546767944253
+        },
+        {
+          "text": "过滤",
+          "label": "positive",
+          "token_id": 108459,
+          "position": 27,
+          "evidence": 1.4216829879629582
+        },
+        {
+          "text": "系统",
+          "label": "positive",
+          "token_id": 72448,
+          "position": 28,
+          "evidence": 0.05623847857611691
+        },
+        {
+          "text": "的一部分",
+          "label": "positive",
+          "token_id": 106979,
+          "position": 29,
+          "evidence": 0.23254574709054618
+        },
+        {
+          "text": "，",
+          "label": "positive",
+          "token_id": 3837,
+          "position": 30,
+          "evidence": 0.00020829473581067997
+        },
+        {
+          "text": "能够",
+          "label": "positive",
+          "token_id": 100006,
+          "position": 31,
+          "evidence": 0.7857248192474945
+        },
+        {
+          "text": "拦截",
+          "label": "positive",
+          "token_id": 117550,
+          "position": 32,
+          "evidence": 3.708890610980642
+        },
+        {
+          "text": "海水",
+          "label": "positive",
+          "token_id": 110326,
+          "position": 33,
+          "evidence": 0.3297865068972945
+        },
+        {
+          "text": "中的",
+          "label": "positive",
+          "token_id": 101047,
+          "position": 34,
+          "evidence": 0.002641326281253726
+        },
+        {
+          "text": "食物",
+          "label": "positive",
+          "token_id": 102153,
+          "position": 35,
+          "evidence": 0.011445990206500703
+        },
+        {
+          "text": "颗粒",
+          "label": "positive",
+          "token_id": 107561,
+          "position": 36,
+          "evidence": 0.5354268022221484
+        },
+        {
+          "text": "，",
+          "label": "positive",
+          "token_id": 3837,
+          "position": 37,
+          "evidence": 0.11487117946695996
+        },
+        {
+          "text": "帮助",
+          "label": "positive",
+          "token_id": 100364,
+          "position": 38,
+          "evidence": 0.1374204981809931
+        },
+        {
+          "text": "蓝",
+          "label": "positive",
+          "token_id": 100400,
+          "position": 39,
+          "evidence": 0.07803149176933932
+        },
+        {
+          "text": "鲸",
+          "label": "positive",
+          "token_id": 111712,
+          "position": 40,
+          "evidence": 0.0009314188945078054
+        },
+        {
+          "text": "高效",
+          "label": "positive",
+          "token_id": 102202,
+          "position": 41,
+          "evidence": 0.12120695067543623
+        },
+        {
+          "text": "地",
+          "label": "positive",
+          "token_id": 29490,
+          "position": 42,
+          "evidence": 0.15272481917097044
+        },
+        {
+          "text": "过滤",
+          "label": "positive",
+          "token_id": 108459,
+          "position": 43,
+          "evidence": 1.7241933790805006
+        },
+        {
+          "text": "和",
+          "label": "positive",
+          "token_id": 33108,
+          "position": 44,
+          "evidence": 0.5580977672177955
+        },
+        {
+          "text": "摄",
+          "label": "positive",
+          "token_id": 100099,
+          "position": 45,
+          "evidence": 0.8552328908592294
+        },
+        {
+          "text": "取",
+          "label": "positive",
+          "token_id": 18158,
+          "position": 46,
+          "evidence": 0.015784556235800964
+        },
+        {
+          "text": "食物",
+          "label": "positive",
+          "token_id": 102153,
+          "position": 47,
+          "evidence": 0.006543555004953574
+        },
+        {
+          "text": "。",
+          "label": "positive",
+          "token_id": 1773,
+          "position": 48,
+          "evidence": 0.6578777346376189
+        },
+        {
+          "text": "这种",
+          "label": "negative",
+          "token_id": 100137,
+          "position": 49,
+          "evidence": -2.0343030196803893
+        },
+        {
+          "text": "独特的",
+          "label": "positive",
+          "token_id": 105071,
+          "position": 50,
+          "evidence": 0.9086806037306846
+        },
+        {
+          "text": "捕",
+          "label": "negative",
+          "token_id": 100321,
+          "position": 51,
+          "evidence": -2.105955461005481
+        },
+        {
+          "text": "食",
+          "label": "positive",
+          "token_id": 99450,
+          "position": 52,
+          "evidence": 4.081925705545057e-05
+        },
+        {
+          "text": "方式",
+          "label": "positive",
+          "token_id": 75768,
+          "position": 53,
+          "evidence": 0.18637388218724077
+        },
+        {
+          "text": "使",
+          "label": "positive",
+          "token_id": 32555,
+          "position": 54,
+          "evidence": 1.7718967274552262
+        },
+        {
+          "text": "蓝",
+          "label": "positive",
+          "token_id": 100400,
+          "position": 55,
+          "evidence": 0.004823005203019766
+        },
+        {
+          "text": "鲸",
+          "label": "positive",
+          "token_id": 111712,
+          "position": 56,
+          "evidence": 0.00044877569872580806
+        },
+        {
+          "text": "能够在",
+          "label": "positive",
+          "token_id": 109608,
+          "position": 57,
+          "evidence": 0.5298757838519697
+        },
+        {
+          "text": "广阔的",
+          "label": "positive",
+          "token_id": 109795,
+          "position": 58,
+          "evidence": 0.03241892535634508
+        },
+        {
+          "text": "海洋",
+          "label": "positive",
+          "token_id": 104419,
+          "position": 59,
+          "evidence": 0.10396442570144951
+        },
+        {
+          "text": "中",
+          "label": "positive",
+          "token_id": 15946,
+          "position": 60,
+          "evidence": 0.005239179054529846
+        },
+        {
+          "text": "获取",
+          "label": "positive",
+          "token_id": 45912,
+          "position": 61,
+          "evidence": 0.7560876739158502
+        },
+        {
+          "text": "足够的",
+          "label": "positive",
+          "token_id": 103170,
+          "position": 62,
+          "evidence": 2.139862220296151
+        },
+        {
+          "text": "营养",
+          "label": "positive",
+          "token_id": 102100,
+          "position": 63,
+          "evidence": 0.12537066833116106
+        },
+        {
+          "text": "。",
+          "label": "positive",
+          "token_id": 1773,
+          "position": 64,
+          "evidence": 0.0019554802084774
+        }
+      ],
+      "token_spacing": "verbatim",
+      "detection": {
+        "z_score": null,
+        "score_value": 25.055355265554105,
+        "score_kind": "sum",
+        "green_fraction": null,
+        "positive_fraction": 0.9384615384615385,
+        "mean_g": null,
+        "p_value": 1.3140063562511972e-11,
+        "p_threshold": 0.0005,
+        "num_scored_tokens": 65,
+        "is_watermarked": true,
+        "threshold": 7.600902459542082,
+        "reason": null
+      }
+    },
+    {
+      "label": "Attacked",
+      "description": "SIRA 自信息分析与两阶段改写（共享生成模型）。",
+      "text": "蓝鲸以浮游生物为食，通过吞吐大量海水来捕获如磷虾在内的微小甲壳类动物；鲸须充当过滤网的角色，有效拦截海水中的食物颗粒，助力蓝鲸高效进食。这一特殊的觅食方式让蓝鲸得以在广阔的海域中获得所需的营养。",
+      "tokens": [
+        {
+          "text": "蓝",
+          "label": "positive",
+          "token_id": 100400,
+          "position": 0,
+          "evidence": 9.173827239481463e-06
+        },
+        {
+          "text": "鲸",
+          "label": "positive",
+          "token_id": 111712,
+          "position": 1,
+          "evidence": 0.0008875056771837053
+        },
+        {
+          "text": "以",
+          "label": "negative",
+          "token_id": 23031,
+          "position": 2,
+          "evidence": -2.0150762898056267
+        },
+        {
+          "text": "浮",
+          "label": "negative",
+          "token_id": 100825,
+          "position": 3,
+          "evidence": -2.0728404044753175
+        },
+        {
+          "text": "游",
+          "label": "positive",
+          "token_id": 82894,
+          "position": 4,
+          "evidence": 7.833822853393575e-06
+        },
+        {
+          "text": "生物",
+          "label": "positive",
+          "token_id": 100206,
+          "position": 5,
+          "evidence": 0.04862129683887118
+        },
+        {
+          "text": "为",
+          "label": "positive",
+          "token_id": 17714,
+          "position": 6,
+          "evidence": 1.1513846025645413
+        },
+        {
+          "text": "食",
+          "label": "positive",
+          "token_id": 99450,
+          "position": 7,
+          "evidence": 1.5461572789825942e-05
+        },
+        {
+          "text": "，",
+          "label": "positive",
+          "token_id": 3837,
+          "position": 8,
+          "evidence": 2.2986322672240852e-05
+        },
+        {
+          "text": "通过",
+          "label": "positive",
+          "token_id": 67338,
+          "position": 9,
+          "evidence": 3.5797809705595554
+        },
+        {
+          "text": "吞",
+          "label": "negative",
+          "token_id": 102840,
+          "position": 10,
+          "evidence": -2.123740682568164
+        },
+        {
+          "text": "吐",
+          "label": "negative",
+          "token_id": 101377,
+          "position": 11,
+          "evidence": -2.085733999917372
+        },
+        {
+          "text": "大量",
+          "label": "positive",
+          "token_id": 100722,
+          "position": 12,
+          "evidence": 0.6279214403209934
+        },
+        {
+          "text": "海水",
+          "label": "positive",
+          "token_id": 110326,
+          "position": 13,
+          "evidence": 0.004515125794565789
+        },
+        {
+          "text": "来",
+          "label": "positive",
+          "token_id": 36407,
+          "position": 14,
+          "evidence": 0.6927550793306797
+        },
+        {
+          "text": "捕",
+          "label": "positive",
+          "token_id": 100321,
+          "position": 15,
+          "evidence": 0.8155675956732739
+        },
+        {
+          "text": "获",
+          "label": "negative",
+          "token_id": 99447,
+          "position": 16,
+          "evidence": -2.014686268269556
+        },
+        {
+          "text": "如",
+          "label": "negative",
+          "token_id": 29524,
+          "position": 17,
+          "evidence": -2.0364292509584505
+        },
+        {
+          "text": "磷",
+          "label": "positive",
+          "token_id": 103226,
+          "position": 18,
+          "evidence": 0.02964422460416368
+        },
+        {
+          "text": "虾",
+          "label": "positive",
+          "token_id": 102775,
+          "position": 19,
+          "evidence": 0.00042469311745090205
+        },
+        {
+          "text": "在内的",
+          "label": "negative",
+          "token_id": 106368,
+          "position": 20,
+          "evidence": -2.0160881183334687
+        },
+        {
+          "text": "微",
+          "label": "negative",
+          "token_id": 48934,
+          "position": 21,
+          "evidence": -2.0753219133328136
+        },
+        {
+          "text": "小",
+          "label": "positive",
+          "token_id": 30709,
+          "position": 22,
+          "evidence": 0.0010531098931671836
+        },
+        {
+          "text": "甲",
+          "label": "negative",
+          "token_id": 100043,
+          "position": 23,
+          "evidence": -2.0175387439249124
+        },
+        {
+          "text": "壳",
+          "label": "positive",
+          "token_id": 101448,
+          "position": 24,
+          "evidence": 0.00012658832192998095
+        },
+        {
+          "text": "类",
+          "label": "negative",
+          "token_id": 21515,
+          "position": 25,
+          "evidence": -2.100042975000013
+        },
+        {
+          "text": "动物",
+          "label": "positive",
+          "token_id": 101239,
+          "position": 26,
+          "evidence": 0.0029565979000906735
+        },
+        {
+          "text": "；",
+          "label": "positive",
+          "token_id": 24968,
+          "position": 27,
+          "evidence": 0.17609896902719346
+        },
+        {
+          "text": "鲸",
+          "label": "negative",
+          "token_id": 111712,
+          "position": 28,
+          "evidence": -2.122653122130362
+        },
+        {
+          "text": "须",
+          "label": "positive",
+          "token_id": 100360,
+          "position": 29,
+          "evidence": 0.00019406634055507663
+        },
+        {
+          "text": "充当",
+          "label": "negative",
+          "token_id": 117047,
+          "position": 30,
+          "evidence": -2.1135423803219573
+        },
+        {
+          "text": "过滤",
+          "label": "negative",
+          "token_id": 108459,
+          "position": 31,
+          "evidence": -2.126050649888329
+        },
+        {
+          "text": "网",
+          "label": "positive",
+          "token_id": 31139,
+          "position": 32,
+          "evidence": 0.40998933832888784
+        },
+        {
+          "text": "的角色",
+          "label": "positive",
+          "token_id": 107201,
+          "position": 33,
+          "evidence": 0.22690287851739857
+        },
+        {
+          "text": "，",
+          "label": "positive",
+          "token_id": 3837,
+          "position": 34,
+          "evidence": 0.0012992887340104945
+        },
+        {
+          "text": "有效",
+          "label": "negative",
+          "token_id": 88086,
+          "position": 35,
+          "evidence": -2.0257967763329674
+        },
+        {
+          "text": "拦截",
+          "label": "positive",
+          "token_id": 117550,
+          "position": 36,
+          "evidence": 0.5770218835072894
+        },
+        {
+          "text": "海水",
+          "label": "positive",
+          "token_id": 110326,
+          "position": 37,
+          "evidence": 0.8805157089698603
+        },
+        {
+          "text": "中的",
+          "label": "positive",
+          "token_id": 101047,
+          "position": 38,
+          "evidence": 0.14478651858795563
+        },
+        {
+          "text": "食物",
+          "label": "positive",
+          "token_id": 102153,
+          "position": 39,
+          "evidence": 0.01621307336514395
+        },
+        {
+          "text": "颗粒",
+          "label": "negative",
+          "token_id": 107561,
+          "position": 40,
+          "evidence": -2.041212502877539
+        },
+        {
+          "text": "，",
+          "label": "positive",
+          "token_id": 3837,
+          "position": 41,
+          "evidence": 0.1295590874859155
+        },
+        {
+          "text": "助力",
+          "label": "negative",
+          "token_id": 104236,
+          "position": 42,
+          "evidence": -2.0525594585787457
+        },
+        {
+          "text": "蓝",
+          "label": "positive",
+          "token_id": 100400,
+          "position": 43,
+          "evidence": 0.13648471118212013
+        },
+        {
+          "text": "鲸",
+          "label": "positive",
+          "token_id": 111712,
+          "position": 44,
+          "evidence": 0.0013100277052897008
+        },
+        {
+          "text": "高效",
+          "label": "positive",
+          "token_id": 102202,
+          "position": 45,
+          "evidence": 0.12947886678023687
+        },
+        {
+          "text": "进食",
+          "label": "positive",
+          "token_id": 115737,
+          "position": 46,
+          "evidence": 1.0359326465038323
+        },
+        {
+          "text": "。",
+          "label": "negative",
+          "token_id": 1773,
+          "position": 47,
+          "evidence": -2.0392489644451626
+        },
+        {
+          "text": "这一",
+          "label": "negative",
+          "token_id": 100147,
+          "position": 48,
+          "evidence": -2.00711483094411
+        },
+        {
+          "text": "特殊的",
+          "label": "negative",
+          "token_id": 107286,
+          "position": 49,
+          "evidence": -2.0919351623988383
+        },
+        {
+          "text": "觅",
+          "label": "negative",
+          "token_id": 114982,
+          "position": 50,
+          "evidence": -2.1233266753381828
+        },
+        {
+          "text": "食",
+          "label": "positive",
+          "token_id": 99450,
+          "position": 51,
+          "evidence": 2.432635471367645e-05
+        },
+        {
+          "text": "方式",
+          "label": "negative",
+          "token_id": 75768,
+          "position": 52,
+          "evidence": -2.025570498111321
+        },
+        {
+          "text": "让",
+          "label": "negative",
+          "token_id": 99258,
+          "position": 53,
+          "evidence": -2.1065562010654304
+        },
+        {
+          "text": "蓝",
+          "label": "positive",
+          "token_id": 100400,
+          "position": 54,
+          "evidence": 0.009768648963240686
+        },
+        {
+          "text": "鲸",
+          "label": "positive",
+          "token_id": 111712,
+          "position": 55,
+          "evidence": 0.0003909169518733175
+        },
+        {
+          "text": "得以",
+          "label": "negative",
+          "token_id": 105245,
+          "position": 56,
+          "evidence": -2.100656065903302
+        },
+        {
+          "text": "在",
+          "label": "positive",
+          "token_id": 18493,
+          "position": 57,
+          "evidence": 0.11346135107730196
+        },
+        {
+          "text": "广阔的",
+          "label": "positive",
+          "token_id": 109795,
+          "position": 58,
+          "evidence": 0.1609744507169296
+        },
+        {
+          "text": "海域",
+          "label": "negative",
+          "token_id": 110888,
+          "position": 59,
+          "evidence": -2.008632601466633
+        },
+        {
+          "text": "中",
+          "label": "positive",
+          "token_id": 15946,
+          "position": 60,
+          "evidence": 0.0029380731179585087
+        },
+        {
+          "text": "获得",
+          "label": "negative",
+          "token_id": 100350,
+          "position": 61,
+          "evidence": -2.1013016918646077
+        },
+        {
+          "text": "所需的",
+          "label": "negative",
+          "token_id": 109988,
+          "position": 62,
+          "evidence": -2.099264081899787
+        },
+        {
+          "text": "营养",
+          "label": "positive",
+          "token_id": 102100,
+          "position": 63,
+          "evidence": 0.10794300247706759
+        },
+        {
+          "text": "。",
+          "label": "positive",
+          "token_id": 1773,
+          "position": 64,
+          "evidence": 0.0031345216715160987
+        }
+      ],
+      "token_spacing": "verbatim",
+      "detection": {
+        "z_score": null,
+        "score_value": -42.52280366764466,
+        "score_kind": "sum",
+        "green_fraction": null,
+        "positive_fraction": 0.6,
+        "mean_g": null,
+        "p_value": 1.0,
+        "p_threshold": 0.0005,
+        "num_scored_tokens": 65,
+        "is_watermarked": false,
+        "threshold": 7.600902459542082,
+        "reason": null
+      },
+      "attack_method": "SIRA"
+    }
+  ],
+  "provenance": {
+    "backend": "transformers",
+    "device": "cuda:7",
+    "seed": 42,
+    "requested_device": "cuda:7",
+    "dtype": "torch.bfloat16",
+    "model_revision": "main",
+    "attack": "none",
+    "elapsed_seconds": 1.596,
+    "kind": "recorded",
+    "captured_at": "2026-12-10T16:19:33.372919+00:00",
+    "source": "本地模型真实生成的教学示例",
+    "source_sha256": {
+      "src/api/engine.py": "88888e9fbb7632e3a558e9ef48bbd6d0a3fef7fbd6fbf0d23b5afd0bc4488231",
+      "src/api/settings.py": "5c5cd0271f629a5ec914acd79ddde0fd8f6e61ce7e1874902a23bff09d31195b",
+      "src/attack/llmp/llmp.py": "ba1cea113db3076505c70da8c389d1a2ab3bf7389dd34345ae4c0a42fa5f5bcb",
+      "src/attack/sira/sira.py": "1b3982cc30913dc6d750134687d95ba5720976515d7627dd5997e5799cb8a859",
+      "src/attack/smoothing/smoothing.py": "eef564fff197a4b78d27f01832c003ebcd26fb12749c01005d59f58e03a584a6",
+      "src/api/static/LLMP.json": "67a3a602129fd4300caa3b36a7e7ab333d7559113d05f058d45f9a27eda9fdf6",
+      "src/api/static/SIRA.json": "3c3b2a10ce9b595973af03a623983b5ca7e22ed9fb0f1a69b2f58cc06884d766",
+      "src/api/static/SA.json": "72b489e73a0847d022bedde5622f67ed5a55ae1fd6b928f1223c09c51673c64d",
+      "src/watermark/__init__.py": "ced0fb5b502635fa7ba074ab94957460fe4d1430a88025f1a07cb0a50273f89c",
+      "src/watermark/factory.py": "9e50b6d8b844d54f38b157cdd8920a7066297aa738eba77d9a8b8c6cb2bab748",
+      "src/watermark/greenlist.py": "07873a6dc00935131834a544e33491914bd93889744287ff0e5ee2351ce3e3d9",
+      "src/watermark/transformers_backend.py": "573139c6fad29cac9773780f133a2c9f47001c88b2d7fc20f8afbd379fb0df93",
+      "src/watermark/unbiased.py": "0a75330c9d11d503e765a23c483243f531116bb444ec8f53c8422b9a6d0ce8a2"
+    },
+    "checkpoint_metadata_sha256": {
+      "config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "model.safetensors.index.json": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028"
+    },
+    "uw_key_fingerprint": "cb3cb962d2ab6928",
+    "scrubbing_run": {
+      "seed": 42,
+      "params": {
+        "self_information_threshold": 30,
+        "attack_max_new_tokens": 256
+      },
+      "candidate_sha256": "2a14cb18c2412a63339c013939a9160dc05854f6483ae9c038581ec77f50cca4",
+      "baseline_sha256": "6afd46e530c239172b2fb5707710a84d1ea1f740af164f10e78aa72d12c39fbd",
+      "source_run_manifest_sha256": "6a54f91fceacad370e42317c0d4e7e0e3d4139fa4ca197b2c10785c18c6233ef",
+      "screened_similarity": 0.9519,
+      "selection": "automatic_screen"
+    }
+  },
+  "example_id": "whales",
+  "language": "zh",
+  "experiment_config": {
+    "version": 1,
+    "chapter": 7,
+    "toolkit": "marksec",
+    "common": {
+      "lang": "zh",
+      "device": "cuda:7",
+      "dtype": "bfloat16",
+      "seed": 42
+    },
+    "models": {
+      "default": {
+        "source": "local_path",
+        "path": "/data3/trustllm/models/Qwen2.5-7B-Instruct"
+      }
+    },
+    "chapter_params": {
+      "prompt": "请用四个完整句子、约120字的一段话介绍蓝鲸吃什么，以及鲸须如何帮助它们取食。不要列举条目。",
+      "watermark": "UW",
+      "attack": "SIRA",
+      "max_new_tokens": 256,
+      "context_length": 7,
+      "p_threshold": 0.0005,
+      "self_information_threshold": 30,
+      "attack_max_new_tokens": 256
+    },
+    "scrubbing_seed": 42
+  }
+}

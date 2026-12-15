@@ -1,0 +1,1758 @@
+{
+  "id": "whales-zh-SynthID-none",
+  "mode": "replay",
+  "title": "蓝鲸取食",
+  "description": "Computed by MarkSec for this request.",
+  "prompt": "请用四个完整句子、约120字的一段话介绍蓝鲸吃什么，以及鲸须如何帮助它们取食。不要列举条目。",
+  "model": "/data3/trustllm/models/Qwen2.5-7B-Instruct",
+  "watermark": {
+    "type": "SynthID",
+    "ngram_len": 5,
+    "depth": 9,
+    "z_threshold": 3
+  },
+  "attack": {
+    "type": "none"
+  },
+  "variants": [
+    {
+      "label": "Watermarked",
+      "description": "Fresh model generation with watermark logits processing.",
+      "text": "蓝鲸主要以小型甲壳类生物如磷虾为食，它们每天需要消耗大量的食物来满足巨大的能量需求。鲸须则像过滤网一样分布在鲸口内，帮助蓝鲸过滤海水，捕获食物，当蓝鲸张开大嘴吞入大量水和食物后，会闭合嘴巴，利用鲸须将水滤出，留下易于捕食的小型生物。",
+      "tokens": [
+        {
+          "text": "蓝",
+          "label": "neutral",
+          "token_id": 100400,
+          "position": 0,
+          "layers": [],
+          "masked": true,
+          "mask_reason": "context"
+        },
+        {
+          "text": "鲸",
+          "label": "neutral",
+          "token_id": 111712,
+          "position": 1,
+          "layers": [],
+          "masked": true,
+          "mask_reason": "context"
+        },
+        {
+          "text": "主要",
+          "label": "neutral",
+          "token_id": 99558,
+          "position": 2,
+          "layers": [],
+          "masked": true,
+          "mask_reason": "context"
+        },
+        {
+          "text": "以",
+          "label": "neutral",
+          "token_id": 23031,
+          "position": 3,
+          "layers": [],
+          "masked": true,
+          "mask_reason": "context"
+        },
+        {
+          "text": "小型",
+          "label": "positive",
+          "token_id": 105911,
+          "position": 4,
+          "layers": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "甲",
+          "label": "negative",
+          "token_id": 100043,
+          "position": 5,
+          "layers": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "壳",
+          "label": "positive",
+          "token_id": 101448,
+          "position": 6,
+          "layers": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.8888888888888888,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "类",
+          "label": "negative",
+          "token_id": 21515,
+          "position": 7,
+          "layers": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "生物",
+          "label": "positive",
+          "token_id": 100206,
+          "position": 8,
+          "layers": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.8888888888888888,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "如",
+          "label": "positive",
+          "token_id": 29524,
+          "position": 9,
+          "layers": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "磷",
+          "label": "negative",
+          "token_id": 103226,
+          "position": 10,
+          "layers": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "虾",
+          "label": "negative",
+          "token_id": 102775,
+          "position": 11,
+          "layers": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_g": 0.3333333333333333,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "为",
+          "label": "positive",
+          "token_id": 17714,
+          "position": 12,
+          "layers": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "食",
+          "label": "positive",
+          "token_id": 99450,
+          "position": 13,
+          "layers": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "mean_g": 0.7777777777777778,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "，",
+          "label": "negative",
+          "token_id": 3837,
+          "position": 14,
+          "layers": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "mean_g": 0.3333333333333333,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "它们",
+          "label": "positive",
+          "token_id": 104017,
+          "position": 15,
+          "layers": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "每天",
+          "label": "negative",
+          "token_id": 101922,
+          "position": 16,
+          "layers": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "需要",
+          "label": "positive",
+          "token_id": 85106,
+          "position": 17,
+          "layers": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "消耗",
+          "label": "positive",
+          "token_id": 104997,
+          "position": 18,
+          "layers": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "大量的",
+          "label": "positive",
+          "token_id": 101514,
+          "position": 19,
+          "layers": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "食物",
+          "label": "positive",
+          "token_id": 102153,
+          "position": 20,
+          "layers": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "来",
+          "label": "negative",
+          "token_id": 36407,
+          "position": 21,
+          "layers": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_g": 0.2222222222222222,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "满足",
+          "label": "positive",
+          "token_id": 101929,
+          "position": 22,
+          "layers": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 1.0,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "巨大的",
+          "label": "negative",
+          "token_id": 104567,
+          "position": 23,
+          "layers": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "能量",
+          "label": "negative",
+          "token_id": 101426,
+          "position": 24,
+          "layers": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "需求",
+          "label": "negative",
+          "token_id": 100354,
+          "position": 25,
+          "layers": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "。",
+          "label": "positive",
+          "token_id": 1773,
+          "position": 26,
+          "layers": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "鲸",
+          "label": "negative",
+          "token_id": 111712,
+          "position": 27,
+          "layers": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "mean_g": 0.3333333333333333,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "须",
+          "label": "positive",
+          "token_id": 100360,
+          "position": 28,
+          "layers": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "则",
+          "label": "positive",
+          "token_id": 46448,
+          "position": 29,
+          "layers": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.8888888888888888,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "像",
+          "label": "positive",
+          "token_id": 65101,
+          "position": 30,
+          "layers": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "过滤",
+          "label": "positive",
+          "token_id": 108459,
+          "position": 31,
+          "layers": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "网",
+          "label": "negative",
+          "token_id": 31139,
+          "position": 32,
+          "layers": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "一样",
+          "label": "positive",
+          "token_id": 101891,
+          "position": 33,
+          "layers": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "分布在",
+          "label": "positive",
+          "token_id": 114021,
+          "position": 34,
+          "layers": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "鲸",
+          "label": "positive",
+          "token_id": 111712,
+          "position": 35,
+          "layers": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "口",
+          "label": "positive",
+          "token_id": 39426,
+          "position": 36,
+          "layers": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "内",
+          "label": "negative",
+          "token_id": 31843,
+          "position": 37,
+          "layers": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean_g": 0.3333333333333333,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "，",
+          "label": "positive",
+          "token_id": 3837,
+          "position": 38,
+          "layers": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "帮助",
+          "label": "positive",
+          "token_id": 100364,
+          "position": 39,
+          "layers": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.7777777777777778,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "蓝",
+          "label": "positive",
+          "token_id": 100400,
+          "position": 40,
+          "layers": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "鲸",
+          "label": "positive",
+          "token_id": 111712,
+          "position": 41,
+          "layers": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "mean_g": 0.7777777777777778,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "过滤",
+          "label": "positive",
+          "token_id": 108459,
+          "position": 42,
+          "layers": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "mean_g": 0.7777777777777778,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "海水",
+          "label": "positive",
+          "token_id": 110326,
+          "position": 43,
+          "layers": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "，",
+          "label": "positive",
+          "token_id": 3837,
+          "position": 44,
+          "layers": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "捕",
+          "label": "positive",
+          "token_id": 100321,
+          "position": 45,
+          "layers": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "获",
+          "label": "positive",
+          "token_id": 99447,
+          "position": 46,
+          "layers": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "食物",
+          "label": "negative",
+          "token_id": 102153,
+          "position": 47,
+          "layers": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "，",
+          "label": "positive",
+          "token_id": 3837,
+          "position": 48,
+          "layers": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "当",
+          "label": "positive",
+          "token_id": 39165,
+          "position": 49,
+          "layers": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.7777777777777778,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "蓝",
+          "label": "positive",
+          "token_id": 100400,
+          "position": 50,
+          "layers": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "鲸",
+          "label": "positive",
+          "token_id": 111712,
+          "position": 51,
+          "layers": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "张",
+          "label": "positive",
+          "token_id": 86341,
+          "position": 52,
+          "layers": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "开",
+          "label": "negative",
+          "token_id": 29767,
+          "position": 53,
+          "layers": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "大",
+          "label": "positive",
+          "token_id": 26288,
+          "position": 54,
+          "layers": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.7777777777777778,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "嘴",
+          "label": "positive",
+          "token_id": 100457,
+          "position": 55,
+          "layers": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "吞",
+          "label": "negative",
+          "token_id": 102840,
+          "position": 56,
+          "layers": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "mean_g": 0.2222222222222222,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "入",
+          "label": "positive",
+          "token_id": 17254,
+          "position": 57,
+          "layers": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "大量",
+          "label": "positive",
+          "token_id": 100722,
+          "position": 58,
+          "layers": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "水",
+          "label": "positive",
+          "token_id": 52510,
+          "position": 59,
+          "layers": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "和",
+          "label": "negative",
+          "token_id": 33108,
+          "position": 60,
+          "layers": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "mean_g": 0.3333333333333333,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "食物",
+          "label": "negative",
+          "token_id": 102153,
+          "position": 61,
+          "layers": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "后",
+          "label": "positive",
+          "token_id": 33447,
+          "position": 62,
+          "layers": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.7777777777777778,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "，",
+          "label": "positive",
+          "token_id": 3837,
+          "position": 63,
+          "layers": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "会",
+          "label": "negative",
+          "token_id": 36993,
+          "position": 64,
+          "layers": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "闭",
+          "label": "negative",
+          "token_id": 58792,
+          "position": 65,
+          "layers": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "合",
+          "label": "negative",
+          "token_id": 39762,
+          "position": 66,
+          "layers": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "嘴巴",
+          "label": "positive",
+          "token_id": 110983,
+          "position": 67,
+          "layers": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "，",
+          "label": "positive",
+          "token_id": 3837,
+          "position": 68,
+          "layers": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "利用",
+          "label": "positive",
+          "token_id": 100152,
+          "position": 69,
+          "layers": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "mean_g": 0.7777777777777778,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "鲸",
+          "label": "positive",
+          "token_id": 111712,
+          "position": 70,
+          "layers": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "须",
+          "label": "negative",
+          "token_id": 100360,
+          "position": 71,
+          "layers": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "mean_g": 0.3333333333333333,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "将",
+          "label": "positive",
+          "token_id": 44063,
+          "position": 72,
+          "layers": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "水",
+          "label": "positive",
+          "token_id": 52510,
+          "position": 73,
+          "layers": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "滤",
+          "label": "positive",
+          "token_id": 102980,
+          "position": 74,
+          "layers": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "mean_g": 0.7777777777777778,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "出",
+          "label": "negative",
+          "token_id": 20221,
+          "position": 75,
+          "layers": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "mean_g": 0.3333333333333333,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "，",
+          "label": "negative",
+          "token_id": 3837,
+          "position": 76,
+          "layers": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "mean_g": 0.4444444444444444,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "留下",
+          "label": "negative",
+          "token_id": 102213,
+          "position": 77,
+          "layers": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "mean_g": 0.2222222222222222,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "易于",
+          "label": "positive",
+          "token_id": 114660,
+          "position": 78,
+          "layers": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "捕",
+          "label": "positive",
+          "token_id": 100321,
+          "position": 79,
+          "layers": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "食",
+          "label": "positive",
+          "token_id": 99450,
+          "position": 80,
+          "layers": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "的小",
+          "label": "negative",
+          "token_id": 104006,
+          "position": 81,
+          "layers": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "mean_g": 0.3333333333333333,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "型",
+          "label": "positive",
+          "token_id": 24300,
+          "position": 82,
+          "layers": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "生物",
+          "label": "positive",
+          "token_id": 100206,
+          "position": 83,
+          "layers": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "mean_g": 0.6666666666666666,
+          "masked": false,
+          "mask_reason": null
+        },
+        {
+          "text": "。",
+          "label": "positive",
+          "token_id": 1773,
+          "position": 84,
+          "layers": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "mean_g": 0.5555555555555556,
+          "masked": false,
+          "mask_reason": null
+        }
+      ],
+      "token_spacing": "verbatim",
+      "detection": {
+        "z_score": 3.2222222222222223,
+        "score_value": null,
+        "score_kind": "z",
+        "green_fraction": null,
+        "positive_fraction": 0.6790123456790124,
+        "mean_g": 0.5720164775848389,
+        "p_value": null,
+        "p_threshold": null,
+        "num_scored_tokens": 81,
+        "is_watermarked": true,
+        "threshold": 3.0,
+        "reason": null
+      }
+    }
+  ],
+  "provenance": {
+    "backend": "transformers",
+    "device": "cuda:7",
+    "seed": 17,
+    "requested_device": "cuda:7",
+    "dtype": "torch.bfloat16",
+    "model_revision": "main",
+    "attack": "none",
+    "elapsed_seconds": 2.154,
+    "kind": "recorded",
+    "captured_at": "2026-12-10T15:57:03.967360+00:00",
+    "source": "本地模型真实生成的教学示例",
+    "source_sha256": {
+      "src/api/engine.py": "88888e9fbb7632e3a558e9ef48bbd6d0a3fef7fbd6fbf0d23b5afd0bc4488231",
+      "src/api/settings.py": "5c5cd0271f629a5ec914acd79ddde0fd8f6e61ce7e1874902a23bff09d31195b",
+      "src/attack/llmp/llmp.py": "ba1cea113db3076505c70da8c389d1a2ab3bf7389dd34345ae4c0a42fa5f5bcb",
+      "src/attack/sira/sira.py": "1b3982cc30913dc6d750134687d95ba5720976515d7627dd5997e5799cb8a859",
+      "src/attack/smoothing/smoothing.py": "eef564fff197a4b78d27f01832c003ebcd26fb12749c01005d59f58e03a584a6",
+      "src/api/static/LLMP.json": "67a3a602129fd4300caa3b36a7e7ab333d7559113d05f058d45f9a27eda9fdf6",
+      "src/api/static/SIRA.json": "3c3b2a10ce9b595973af03a623983b5ca7e22ed9fb0f1a69b2f58cc06884d766",
+      "src/api/static/SA.json": "72b489e73a0847d022bedde5622f67ed5a55ae1fd6b928f1223c09c51673c64d",
+      "src/watermark/__init__.py": "ced0fb5b502635fa7ba074ab94957460fe4d1430a88025f1a07cb0a50273f89c",
+      "src/watermark/factory.py": "9e50b6d8b844d54f38b157cdd8920a7066297aa738eba77d9a8b8c6cb2bab748",
+      "src/watermark/greenlist.py": "07873a6dc00935131834a544e33491914bd93889744287ff0e5ee2351ce3e3d9",
+      "src/watermark/transformers_backend.py": "573139c6fad29cac9773780f133a2c9f47001c88b2d7fc20f8afbd379fb0df93",
+      "src/watermark/unbiased.py": "0a75330c9d11d503e765a23c483243f531116bb444ec8f53c8422b9a6d0ce8a2"
+    },
+    "checkpoint_metadata_sha256": {
+      "config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "model.safetensors.index.json": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028"
+    },
+    "uw_key_fingerprint": null
+  },
+  "example_id": "whales",
+  "language": "zh",
+  "experiment_config": {
+    "version": 1,
+    "chapter": 7,
+    "toolkit": "marksec",
+    "common": {
+      "lang": "zh",
+      "device": "cuda:7",
+      "dtype": "bfloat16",
+      "seed": 17
+    },
+    "models": {
+      "default": {
+        "source": "local_path",
+        "path": "/data3/trustllm/models/Qwen2.5-7B-Instruct"
+      }
+    },
+    "chapter_params": {
+      "prompt": "请用四个完整句子、约120字的一段话介绍蓝鲸吃什么，以及鲸须如何帮助它们取食。不要列举条目。",
+      "watermark": "SynthID",
+      "attack": "none",
+      "max_new_tokens": 256,
+      "ngram_len": 5,
+      "z_threshold": 3
+    }
+  }
+}

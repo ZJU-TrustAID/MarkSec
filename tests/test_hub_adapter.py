@@ -11,8 +11,9 @@ from tokenizers.models import WordLevel
 from tokenizers.pre_tokenizers import Whitespace
 from transformers import GPT2Config, GPT2LMHeadModel, PreTrainedTokenizerFast
 
-from src.api.engine import Settings, ToolkitEngine
-from src import hub_adapter
+from marksec.api.engine import Settings, ToolkitEngine
+from marksec.api.app import RunRequest
+from marksec import hub_adapter
 
 
 @pytest.fixture
@@ -57,6 +58,24 @@ def write_config(tmp_path, *, chapter_params=None, model_entry=None):
 
 def read_result(output_dir):
     return json.loads((output_dir / 'result.json').read_text(encoding='utf-8'))
+
+
+@pytest.mark.parametrize('length', [256, 257, 512])
+def test_hub_accepts_lengths_supported_by_interactive_api(tmp_path, length):
+    request = RunRequest(prompt='test', watermark='KGW', attack='LLMP',
+                         max_new_tokens=length, attack_max_new_tokens=length)
+    parsed = hub_adapter._run_params(request.model_dump(exclude_none=True), {'seed': 42}, tmp_path)
+    assert isinstance(parsed, dict)
+    assert parsed['max_new_tokens'] == length
+    assert parsed['attack_max_new_tokens'] == length
+
+
+@pytest.mark.parametrize('field', ['max_new_tokens', 'attack_max_new_tokens'])
+def test_hub_rejects_lengths_above_api_limit(tmp_path, monkeypatch, field):
+    monkeypatch.setenv('TRUSTLLM_LANG', 'en')
+    params = {'prompt': 'test', 'watermark': 'KGW', 'attack': 'LLMP', field: 513}
+    assert hub_adapter._run_params(params, {'seed': 42}, tmp_path) == 2
+    assert read_result(tmp_path)['summary'] == f'{field} must be between 16–512.'
 
 
 def test_run_succeeds_and_writes_full_contract(tmp_path, monkeypatch, engine):

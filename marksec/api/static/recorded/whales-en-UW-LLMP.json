@@ -1,0 +1,1867 @@
+{
+  "id": "whales-en-UW-LLMP",
+  "mode": "replay",
+  "title": "Blue whale feeding",
+  "description": "Computed by MarkSec for this request.",
+  "prompt": "In one paragraph of four complete sentences (about 100 words), explain what blue whales eat and how baleen helps them feed. Do not use a list.",
+  "model": "/data3/trustllm/models/Qwen2.5-7B-Instruct",
+  "watermark": {
+    "type": "UW",
+    "scheme": "δ-reweight",
+    "context_length": 5,
+    "p_threshold": 0.0005
+  },
+  "attack": {
+    "type": "LLMP",
+    "attack_temperature": 0.7,
+    "attack_top_p": 0.9,
+    "attack_max_new_tokens": 256
+  },
+  "variants": [
+    {
+      "label": "Watermarked",
+      "description": "Fresh model generation with watermark logits processing.",
+      "text": "Blue whales primarily feed on tiny crustaceans known as krill, consuming thousands of liters of water and filter-feeding using their vast baleen plates—which are arrays of stiff, hair-like structures hanging from the upper jaw—to strain these prey items from the water efficiently. These baleen plates act like a natural sieve, capturing krill while allowing water to flow easily back out through their mouth. The unique structure of the baleen allows blue whales to process vast quantities of water in quick succession, making them among the most efficient large filter feeders on Earth.",
+      "tokens": [
+        {
+          "text": "Blue",
+          "label": "positive",
+          "token_id": 10331,
+          "position": 0,
+          "evidence": 0.00015963064102120382
+        },
+        {
+          "text": " whales",
+          "label": "positive",
+          "token_id": 56774,
+          "position": 1,
+          "evidence": 2.9892120161295267e-06
+        },
+        {
+          "text": " primarily",
+          "label": "negative",
+          "token_id": 15503,
+          "position": 2,
+          "evidence": -2.1254848378525635
+        },
+        {
+          "text": " feed",
+          "label": "positive",
+          "token_id": 5395,
+          "position": 3,
+          "evidence": 0.09647553187137876
+        },
+        {
+          "text": " on",
+          "label": "positive",
+          "token_id": 389,
+          "position": 4,
+          "evidence": 3.298441539956172e-06
+        },
+        {
+          "text": " tiny",
+          "label": "positive",
+          "token_id": 13673,
+          "position": 5,
+          "evidence": 3.065171132425473
+        },
+        {
+          "text": " crust",
+          "label": "positive",
+          "token_id": 39612,
+          "position": 6,
+          "evidence": 0.6876263347359337
+        },
+        {
+          "text": "ace",
+          "label": "positive",
+          "token_id": 578,
+          "position": 7,
+          "evidence": 5.153821418206354e-06
+        },
+        {
+          "text": "ans",
+          "label": "positive",
+          "token_id": 596,
+          "position": 8,
+          "evidence": 1.6492355886646407e-05
+        },
+        {
+          "text": " known",
+          "label": "positive",
+          "token_id": 3881,
+          "position": 9,
+          "evidence": 0.8210078721081686
+        },
+        {
+          "text": " as",
+          "label": "neutral",
+          "token_id": 438,
+          "position": 10,
+          "evidence": -0.0
+        },
+        {
+          "text": " kr",
+          "label": "positive",
+          "token_id": 23103,
+          "position": 11,
+          "evidence": 0.0042920767045333446
+        },
+        {
+          "text": "ill",
+          "label": "positive",
+          "token_id": 483,
+          "position": 12,
+          "evidence": 2.4635593224359552e-05
+        },
+        {
+          "text": ",",
+          "label": "positive",
+          "token_id": 11,
+          "position": 13,
+          "evidence": 0.005879155095826496
+        },
+        {
+          "text": " consuming",
+          "label": "positive",
+          "token_id": 34108,
+          "position": 14,
+          "evidence": 0.24611854782227047
+        },
+        {
+          "text": " thousands",
+          "label": "positive",
+          "token_id": 9037,
+          "position": 15,
+          "evidence": 3.413594644796812
+        },
+        {
+          "text": " of",
+          "label": "positive",
+          "token_id": 315,
+          "position": 16,
+          "evidence": 0.05760352204747324
+        },
+        {
+          "text": " liters",
+          "label": "positive",
+          "token_id": 92866,
+          "position": 17,
+          "evidence": 2.8546848186836904
+        },
+        {
+          "text": " of",
+          "label": "positive",
+          "token_id": 315,
+          "position": 18,
+          "evidence": 0.0034449304148478146
+        },
+        {
+          "text": " water",
+          "label": "positive",
+          "token_id": 3015,
+          "position": 19,
+          "evidence": 0.10969439657053769
+        },
+        {
+          "text": " and",
+          "label": "positive",
+          "token_id": 323,
+          "position": 20,
+          "evidence": 0.0938075412041365
+        },
+        {
+          "text": " filter",
+          "label": "positive",
+          "token_id": 4051,
+          "position": 21,
+          "evidence": 4.455737609925226
+        },
+        {
+          "text": "-",
+          "label": "positive",
+          "token_id": 12,
+          "position": 22,
+          "evidence": 0.2042928683616088
+        },
+        {
+          "text": "feeding",
+          "label": "positive",
+          "token_id": 45419,
+          "position": 23,
+          "evidence": 7.215360115334038e-06
+        },
+        {
+          "text": " using",
+          "label": "positive",
+          "token_id": 1667,
+          "position": 24,
+          "evidence": 2.6458202502851424
+        },
+        {
+          "text": " their",
+          "label": "positive",
+          "token_id": 862,
+          "position": 25,
+          "evidence": 0.022081092219007236
+        },
+        {
+          "text": " vast",
+          "label": "negative",
+          "token_id": 12767,
+          "position": 26,
+          "evidence": -2.1068117105990343
+        },
+        {
+          "text": " b",
+          "label": "positive",
+          "token_id": 293,
+          "position": 27,
+          "evidence": 0.09813214902126317
+        },
+        {
+          "text": "ale",
+          "label": "positive",
+          "token_id": 1574,
+          "position": 28,
+          "evidence": 3.8138243693142132e-06
+        },
+        {
+          "text": "en",
+          "label": "positive",
+          "token_id": 268,
+          "position": 29,
+          "evidence": 2.267676966804994e-06
+        },
+        {
+          "text": " plates",
+          "label": "positive",
+          "token_id": 24477,
+          "position": 30,
+          "evidence": 0.0010493938390706726
+        },
+        {
+          "text": "—which",
+          "label": "negative",
+          "token_id": 48904,
+          "position": 31,
+          "evidence": -2.1268644067553364
+        },
+        {
+          "text": " are",
+          "label": "positive",
+          "token_id": 525,
+          "position": 32,
+          "evidence": 0.11895045682396219
+        },
+        {
+          "text": " arrays",
+          "label": "negative",
+          "token_id": 18386,
+          "position": 33,
+          "evidence": -0.0024664872205863997
+        },
+        {
+          "text": " of",
+          "label": "positive",
+          "token_id": 315,
+          "position": 34,
+          "evidence": 1.0307607380657457e-07
+        },
+        {
+          "text": " stiff",
+          "label": "positive",
+          "token_id": 30061,
+          "position": 35,
+          "evidence": 1.0645025789996974
+        },
+        {
+          "text": ",",
+          "label": "positive",
+          "token_id": 11,
+          "position": 36,
+          "evidence": 0.09337184676670773
+        },
+        {
+          "text": " hair",
+          "label": "positive",
+          "token_id": 6869,
+          "position": 37,
+          "evidence": 0.7008371469049677
+        },
+        {
+          "text": "-like",
+          "label": "positive",
+          "token_id": 12681,
+          "position": 38,
+          "evidence": 0.0035281459558514855
+        },
+        {
+          "text": " structures",
+          "label": "positive",
+          "token_id": 14389,
+          "position": 39,
+          "evidence": 0.141698358397258
+        },
+        {
+          "text": " hanging",
+          "label": "positive",
+          "token_id": 20704,
+          "position": 40,
+          "evidence": 1.5003037826656298
+        },
+        {
+          "text": " from",
+          "label": "positive",
+          "token_id": 504,
+          "position": 41,
+          "evidence": 0.030323493095370895
+        },
+        {
+          "text": " the",
+          "label": "positive",
+          "token_id": 279,
+          "position": 42,
+          "evidence": 0.17814284883949824
+        },
+        {
+          "text": " upper",
+          "label": "positive",
+          "token_id": 8416,
+          "position": 43,
+          "evidence": 0.001679843533220851
+        },
+        {
+          "text": " jaw",
+          "label": "positive",
+          "token_id": 16535,
+          "position": 44,
+          "evidence": 0.029212222157723712
+        },
+        {
+          "text": "—to",
+          "label": "negative",
+          "token_id": 49517,
+          "position": 45,
+          "evidence": -2.1258081665885316
+        },
+        {
+          "text": " strain",
+          "label": "positive",
+          "token_id": 25716,
+          "position": 46,
+          "evidence": 0.2789733392820919
+        },
+        {
+          "text": " these",
+          "label": "positive",
+          "token_id": 1493,
+          "position": 47,
+          "evidence": 2.181596608374605
+        },
+        {
+          "text": " prey",
+          "label": "negative",
+          "token_id": 36593,
+          "position": 48,
+          "evidence": -2.1115116386213435
+        },
+        {
+          "text": " items",
+          "label": "negative",
+          "token_id": 3589,
+          "position": 49,
+          "evidence": -2.0544573678199995
+        },
+        {
+          "text": " from",
+          "label": "positive",
+          "token_id": 504,
+          "position": 50,
+          "evidence": 0.13254687354188566
+        },
+        {
+          "text": " the",
+          "label": "positive",
+          "token_id": 279,
+          "position": 51,
+          "evidence": 6.865186989153691e-05
+        },
+        {
+          "text": " water",
+          "label": "positive",
+          "token_id": 3015,
+          "position": 52,
+          "evidence": 0.004123616297527203
+        },
+        {
+          "text": " efficiently",
+          "label": "negative",
+          "token_id": 29720,
+          "position": 53,
+          "evidence": -2.0359351456503085
+        },
+        {
+          "text": ".",
+          "label": "positive",
+          "token_id": 13,
+          "position": 54,
+          "evidence": 0.00010287712166628935
+        },
+        {
+          "text": " These",
+          "label": "positive",
+          "token_id": 4220,
+          "position": 55,
+          "evidence": 1.224335756714407
+        },
+        {
+          "text": " b",
+          "label": "positive",
+          "token_id": 293,
+          "position": 56,
+          "evidence": 0.2027518234016507
+        },
+        {
+          "text": "ale",
+          "label": "positive",
+          "token_id": 1574,
+          "position": 57,
+          "evidence": 6.596897898465945e-06
+        },
+        {
+          "text": "en",
+          "label": "positive",
+          "token_id": 268,
+          "position": 58,
+          "evidence": 0.0012992887340104945
+        },
+        {
+          "text": " plates",
+          "label": "positive",
+          "token_id": 24477,
+          "position": 59,
+          "evidence": 0.003702478602767782
+        },
+        {
+          "text": " act",
+          "label": "negative",
+          "token_id": 1160,
+          "position": 60,
+          "evidence": -2.100115367770675
+        },
+        {
+          "text": " like",
+          "label": "positive",
+          "token_id": 1075,
+          "position": 61,
+          "evidence": 0.20813362883523018
+        },
+        {
+          "text": " a",
+          "label": "positive",
+          "token_id": 264,
+          "position": 62,
+          "evidence": 0.20364656294567474
+        },
+        {
+          "text": " natural",
+          "label": "positive",
+          "token_id": 5810,
+          "position": 63,
+          "evidence": 1.4060175245204383
+        },
+        {
+          "text": " sieve",
+          "label": "positive",
+          "token_id": 74336,
+          "position": 64,
+          "evidence": 0.043808609565542604
+        },
+        {
+          "text": ",",
+          "label": "positive",
+          "token_id": 11,
+          "position": 65,
+          "evidence": 0.0008194479582177051
+        },
+        {
+          "text": " capturing",
+          "label": "positive",
+          "token_id": 39780,
+          "position": 66,
+          "evidence": 2.2466041268468384
+        },
+        {
+          "text": " kr",
+          "label": "positive",
+          "token_id": 23103,
+          "position": 67,
+          "evidence": 0.1522012749632854
+        },
+        {
+          "text": "ill",
+          "label": "positive",
+          "token_id": 483,
+          "position": 68,
+          "evidence": 1.020460150843049e-05
+        },
+        {
+          "text": " while",
+          "label": "positive",
+          "token_id": 1393,
+          "position": 69,
+          "evidence": 0.7092936165367751
+        },
+        {
+          "text": " allowing",
+          "label": "positive",
+          "token_id": 10693,
+          "position": 70,
+          "evidence": 0.02923077353132968
+        },
+        {
+          "text": " water",
+          "label": "positive",
+          "token_id": 3015,
+          "position": 71,
+          "evidence": 0.044048781616795235
+        },
+        {
+          "text": " to",
+          "label": "positive",
+          "token_id": 311,
+          "position": 72,
+          "evidence": 0.09864398383977395
+        },
+        {
+          "text": " flow",
+          "label": "positive",
+          "token_id": 6396,
+          "position": 73,
+          "evidence": 1.9492387449388608
+        },
+        {
+          "text": " easily",
+          "label": "negative",
+          "token_id": 6707,
+          "position": 74,
+          "evidence": -2.0876108189660703
+        },
+        {
+          "text": " back",
+          "label": "positive",
+          "token_id": 1182,
+          "position": 75,
+          "evidence": 0.17057648251242705
+        },
+        {
+          "text": " out",
+          "label": "positive",
+          "token_id": 700,
+          "position": 76,
+          "evidence": 0.06879005960149305
+        },
+        {
+          "text": " through",
+          "label": "negative",
+          "token_id": 1526,
+          "position": 77,
+          "evidence": -2.063316217096802
+        },
+        {
+          "text": " their",
+          "label": "negative",
+          "token_id": 862,
+          "position": 78,
+          "evidence": -2.0085944777283533
+        },
+        {
+          "text": " mouth",
+          "label": "positive",
+          "token_id": 10780,
+          "position": 79,
+          "evidence": 0.7780379646143408
+        },
+        {
+          "text": ".",
+          "label": "positive",
+          "token_id": 13,
+          "position": 80,
+          "evidence": 0.23249148719314836
+        },
+        {
+          "text": " The",
+          "label": "positive",
+          "token_id": 576,
+          "position": 81,
+          "evidence": 1.6961094558723229
+        },
+        {
+          "text": " unique",
+          "label": "positive",
+          "token_id": 4911,
+          "position": 82,
+          "evidence": 2.331519030765383
+        },
+        {
+          "text": " structure",
+          "label": "positive",
+          "token_id": 5944,
+          "position": 83,
+          "evidence": 0.3981817365490136
+        },
+        {
+          "text": " of",
+          "label": "positive",
+          "token_id": 315,
+          "position": 84,
+          "evidence": 0.025971398435173394
+        },
+        {
+          "text": " the",
+          "label": "positive",
+          "token_id": 279,
+          "position": 85,
+          "evidence": 0.3559974726406691
+        },
+        {
+          "text": " b",
+          "label": "positive",
+          "token_id": 293,
+          "position": 86,
+          "evidence": 0.0073837095105465985
+        },
+        {
+          "text": "ale",
+          "label": "positive",
+          "token_id": 1574,
+          "position": 87,
+          "evidence": 6.493820912971014e-06
+        },
+        {
+          "text": "en",
+          "label": "positive",
+          "token_id": 268,
+          "position": 88,
+          "evidence": 1.8657005099571496e-05
+        },
+        {
+          "text": " allows",
+          "label": "negative",
+          "token_id": 6147,
+          "position": 89,
+          "evidence": -2.125972943532957
+        },
+        {
+          "text": " blue",
+          "label": "positive",
+          "token_id": 6303,
+          "position": 90,
+          "evidence": 0.1592531766357953
+        },
+        {
+          "text": " whales",
+          "label": "positive",
+          "token_id": 56774,
+          "position": 91,
+          "evidence": 3.09228264833144e-07
+        },
+        {
+          "text": " to",
+          "label": "positive",
+          "token_id": 311,
+          "position": 92,
+          "evidence": 0.0003361564549408834
+        },
+        {
+          "text": " process",
+          "label": "positive",
+          "token_id": 1882,
+          "position": 93,
+          "evidence": 1.3753046398072253
+        },
+        {
+          "text": " vast",
+          "label": "positive",
+          "token_id": 12767,
+          "position": 94,
+          "evidence": 0.5909872054831559
+        },
+        {
+          "text": " quantities",
+          "label": "positive",
+          "token_id": 32676,
+          "position": 95,
+          "evidence": 0.8008881967126188
+        },
+        {
+          "text": " of",
+          "label": "positive",
+          "token_id": 315,
+          "position": 96,
+          "evidence": 1.2369138409968555e-06
+        },
+        {
+          "text": " water",
+          "label": "positive",
+          "token_id": 3015,
+          "position": 97,
+          "evidence": 0.1844362973204439
+        },
+        {
+          "text": " in",
+          "label": "negative",
+          "token_id": 304,
+          "position": 98,
+          "evidence": -2.0929262893971776
+        },
+        {
+          "text": " quick",
+          "label": "negative",
+          "token_id": 3974,
+          "position": 99,
+          "evidence": -2.125246634520178
+        },
+        {
+          "text": " succession",
+          "label": "positive",
+          "token_id": 49687,
+          "position": 100,
+          "evidence": 0.0014728352820091444
+        },
+        {
+          "text": ",",
+          "label": "positive",
+          "token_id": 11,
+          "position": 101,
+          "evidence": 0.011298442497394682
+        },
+        {
+          "text": " making",
+          "label": "positive",
+          "token_id": 3259,
+          "position": 102,
+          "evidence": 0.2149708725429742
+        },
+        {
+          "text": " them",
+          "label": "positive",
+          "token_id": 1105,
+          "position": 103,
+          "evidence": 0.3976171855763272
+        },
+        {
+          "text": " among",
+          "label": "negative",
+          "token_id": 4221,
+          "position": 104,
+          "evidence": -2.090679856166062
+        },
+        {
+          "text": " the",
+          "label": "positive",
+          "token_id": 279,
+          "position": 105,
+          "evidence": 0.000295887923066906
+        },
+        {
+          "text": " most",
+          "label": "positive",
+          "token_id": 1429,
+          "position": 106,
+          "evidence": 0.02173047861105878
+        },
+        {
+          "text": " efficient",
+          "label": "positive",
+          "token_id": 11050,
+          "position": 107,
+          "evidence": 0.04338740094825012
+        },
+        {
+          "text": " large",
+          "label": "negative",
+          "token_id": 3460,
+          "position": 108,
+          "evidence": -2.0592615338028564
+        },
+        {
+          "text": " filter",
+          "label": "positive",
+          "token_id": 4051,
+          "position": 109,
+          "evidence": 1.820979430196833
+        },
+        {
+          "text": " feed",
+          "label": "positive",
+          "token_id": 5395,
+          "position": 110,
+          "evidence": 0.11085426039173699
+        },
+        {
+          "text": "ers",
+          "label": "neutral",
+          "token_id": 388,
+          "position": 111,
+          "evidence": -0.0
+        },
+        {
+          "text": " on",
+          "label": "positive",
+          "token_id": 389,
+          "position": 112,
+          "evidence": 0.8221300647909443
+        },
+        {
+          "text": " Earth",
+          "label": "positive",
+          "token_id": 9237,
+          "position": 113,
+          "evidence": 0.15040372158414364
+        },
+        {
+          "text": ".",
+          "label": "positive",
+          "token_id": 13,
+          "position": 114,
+          "evidence": 0.008090945492028222
+        }
+      ],
+      "token_spacing": "verbatim",
+      "detection": {
+        "z_score": null,
+        "score_value": 13.206954176638341,
+        "score_kind": "sum",
+        "green_fraction": null,
+        "positive_fraction": 0.8521739130434782,
+        "mean_g": null,
+        "p_value": 1.8377764344851225e-06,
+        "p_threshold": 0.0005,
+        "num_scored_tokens": 115,
+        "is_watermarked": true,
+        "threshold": 7.600902459542082,
+        "reason": null
+      }
+    },
+    {
+      "label": "Attacked",
+      "description": "MarkSec LLMP model rewrite.",
+      "text": "The primary sustenance for blue whales consists of minuscule crustaceans called krill, which they capture by gulping enormous volumes of water. Utilizing expansive baleen plates—comprised of rigid, bristle-like formations attached to the upper jaw—they skillfully separate krill from the water. These baleen plates function similarly to a natural strainer, adeptly retaining krill while permitting water to effortlessly pass through. The distinctive design of the baleen enables blue whales to rapidly process substantial amounts of water, positioning them as some of the most efficient large-scale filter feeders on the planet.",
+      "tokens": [
+        {
+          "text": "The",
+          "label": "negative",
+          "token_id": 785,
+          "position": 0,
+          "evidence": -2.00002498198371
+        },
+        {
+          "text": " primary",
+          "label": "negative",
+          "token_id": 6028,
+          "position": 1,
+          "evidence": -2.0132528698131287
+        },
+        {
+          "text": " sust",
+          "label": "negative",
+          "token_id": 10235,
+          "position": 2,
+          "evidence": -2.0368598127179403
+        },
+        {
+          "text": "enance",
+          "label": "positive",
+          "token_id": 10220,
+          "position": 3,
+          "evidence": 8.761517936969033e-06
+        },
+        {
+          "text": " for",
+          "label": "positive",
+          "token_id": 369,
+          "position": 4,
+          "evidence": 0.7526226110269425
+        },
+        {
+          "text": " blue",
+          "label": "positive",
+          "token_id": 6303,
+          "position": 5,
+          "evidence": 0.0013465310553871011
+        },
+        {
+          "text": " whales",
+          "label": "positive",
+          "token_id": 56774,
+          "position": 6,
+          "evidence": 7.215328205400588e-07
+        },
+        {
+          "text": " consists",
+          "label": "positive",
+          "token_id": 17167,
+          "position": 7,
+          "evidence": 1.5072686366997128
+        },
+        {
+          "text": " of",
+          "label": "positive",
+          "token_id": 315,
+          "position": 8,
+          "evidence": 0.008063849792820148
+        },
+        {
+          "text": " min",
+          "label": "negative",
+          "token_id": 1308,
+          "position": 9,
+          "evidence": -2.0807113363612904
+        },
+        {
+          "text": "usc",
+          "label": "positive",
+          "token_id": 25034,
+          "position": 10,
+          "evidence": 0.00694748789312449
+        },
+        {
+          "text": "ule",
+          "label": "positive",
+          "token_id": 1111,
+          "position": 11,
+          "evidence": 5.463051853723272e-06
+        },
+        {
+          "text": " crust",
+          "label": "negative",
+          "token_id": 39612,
+          "position": 12,
+          "evidence": -2.05061436137385
+        },
+        {
+          "text": "ace",
+          "label": "positive",
+          "token_id": 578,
+          "position": 13,
+          "evidence": 1.0410756535611377e-05
+        },
+        {
+          "text": "ans",
+          "label": "positive",
+          "token_id": 596,
+          "position": 14,
+          "evidence": 2.38109574853099e-05
+        },
+        {
+          "text": " called",
+          "label": "negative",
+          "token_id": 2598,
+          "position": 15,
+          "evidence": -2.057612051907508
+        },
+        {
+          "text": " kr",
+          "label": "positive",
+          "token_id": 23103,
+          "position": 16,
+          "evidence": 0.0021505291347693094
+        },
+        {
+          "text": "ill",
+          "label": "positive",
+          "token_id": 483,
+          "position": 17,
+          "evidence": 6.390994276942264e-05
+        },
+        {
+          "text": ",",
+          "label": "positive",
+          "token_id": 11,
+          "position": 18,
+          "evidence": 0.012584758470836444
+        },
+        {
+          "text": " which",
+          "label": "positive",
+          "token_id": 892,
+          "position": 19,
+          "evidence": 0.357507834071093
+        },
+        {
+          "text": " they",
+          "label": "positive",
+          "token_id": 807,
+          "position": 20,
+          "evidence": 0.0026185682203331835
+        },
+        {
+          "text": " capture",
+          "label": "negative",
+          "token_id": 12322,
+          "position": 21,
+          "evidence": -2.0561336855727315
+        },
+        {
+          "text": " by",
+          "label": "positive",
+          "token_id": 553,
+          "position": 22,
+          "evidence": 1.608689612125174
+        },
+        {
+          "text": " gul",
+          "label": "negative",
+          "token_id": 90270,
+          "position": 23,
+          "evidence": -2.097910264190602
+        },
+        {
+          "text": "ping",
+          "label": "positive",
+          "token_id": 9989,
+          "position": 24,
+          "evidence": 2.061521620842881e-07
+        },
+        {
+          "text": " enormous",
+          "label": "negative",
+          "token_id": 22399,
+          "position": 25,
+          "evidence": -2.1062284441178227
+        },
+        {
+          "text": " volumes",
+          "label": "negative",
+          "token_id": 26282,
+          "position": 26,
+          "evidence": -2.0846075518006075
+        },
+        {
+          "text": " of",
+          "label": "positive",
+          "token_id": 315,
+          "position": 27,
+          "evidence": 5.153805137442964e-07
+        },
+        {
+          "text": " water",
+          "label": "positive",
+          "token_id": 3015,
+          "position": 28,
+          "evidence": 0.07091966465032613
+        },
+        {
+          "text": ".",
+          "label": "positive",
+          "token_id": 13,
+          "position": 29,
+          "evidence": 0.7578509600959316
+        },
+        {
+          "text": " Util",
+          "label": "negative",
+          "token_id": 10167,
+          "position": 30,
+          "evidence": -2.0717397136018696
+        },
+        {
+          "text": "izing",
+          "label": "positive",
+          "token_id": 4849,
+          "position": 31,
+          "evidence": 7.215328205400588e-07
+        },
+        {
+          "text": " expansive",
+          "label": "negative",
+          "token_id": 60738,
+          "position": 32,
+          "evidence": -2.009550866737485
+        },
+        {
+          "text": " b",
+          "label": "positive",
+          "token_id": 293,
+          "position": 33,
+          "evidence": 0.008806423858729128
+        },
+        {
+          "text": "ale",
+          "label": "positive",
+          "token_id": 1574,
+          "position": 34,
+          "evidence": 9.483059368149322e-06
+        },
+        {
+          "text": "en",
+          "label": "positive",
+          "token_id": 268,
+          "position": 35,
+          "evidence": 8.246089958667217e-07
+        },
+        {
+          "text": " plates",
+          "label": "positive",
+          "token_id": 24477,
+          "position": 36,
+          "evidence": 0.0011715173478804648
+        },
+        {
+          "text": "—",
+          "label": "negative",
+          "token_id": 2293,
+          "position": 37,
+          "evidence": -2.1072100051521416
+        },
+        {
+          "text": "com",
+          "label": "negative",
+          "token_id": 874,
+          "position": 38,
+          "evidence": -2.1225350001144623
+        },
+        {
+          "text": "pr",
+          "label": "negative",
+          "token_id": 649,
+          "position": 39,
+          "evidence": -2.0741358409240016
+        },
+        {
+          "text": "ised",
+          "label": "positive",
+          "token_id": 4056,
+          "position": 40,
+          "evidence": 1.6389277511664238e-05
+        },
+        {
+          "text": " of",
+          "label": "positive",
+          "token_id": 315,
+          "position": 41,
+          "evidence": 2.432635471367645e-05
+        },
+        {
+          "text": " rigid",
+          "label": "negative",
+          "token_id": 32856,
+          "position": 42,
+          "evidence": -2.02385885621972
+        },
+        {
+          "text": ",",
+          "label": "positive",
+          "token_id": 11,
+          "position": 43,
+          "evidence": 0.8136420268550826
+        },
+        {
+          "text": " br",
+          "label": "negative",
+          "token_id": 1411,
+          "position": 44,
+          "evidence": -2.063976198283843
+        },
+        {
+          "text": "istle",
+          "label": "positive",
+          "token_id": 28300,
+          "position": 45,
+          "evidence": 0.057260442565354314
+        },
+        {
+          "text": "-like",
+          "label": "positive",
+          "token_id": 12681,
+          "position": 46,
+          "evidence": 0.0002545904805222216
+        },
+        {
+          "text": " formations",
+          "label": "negative",
+          "token_id": 61164,
+          "position": 47,
+          "evidence": -2.122291450366636
+        },
+        {
+          "text": " attached",
+          "label": "negative",
+          "token_id": 12392,
+          "position": 48,
+          "evidence": -2.0715533618524287
+        },
+        {
+          "text": " to",
+          "label": "positive",
+          "token_id": 311,
+          "position": 49,
+          "evidence": 0.004080496634973562
+        },
+        {
+          "text": " the",
+          "label": "positive",
+          "token_id": 279,
+          "position": 50,
+          "evidence": 0.43214309215880453
+        },
+        {
+          "text": " upper",
+          "label": "positive",
+          "token_id": 8416,
+          "position": 51,
+          "evidence": 0.007390997677468445
+        },
+        {
+          "text": " jaw",
+          "label": "positive",
+          "token_id": 16535,
+          "position": 52,
+          "evidence": 0.0542009239721179
+        },
+        {
+          "text": "—they",
+          "label": "negative",
+          "token_id": 70101,
+          "position": 53,
+          "evidence": -2.123903526803417
+        },
+        {
+          "text": " skill",
+          "label": "negative",
+          "token_id": 9947,
+          "position": 54,
+          "evidence": -0.9001558706160444
+        },
+        {
+          "text": "fully",
+          "label": "positive",
+          "token_id": 3641,
+          "position": 55,
+          "evidence": 1.0307607380657457e-07
+        },
+        {
+          "text": " separate",
+          "label": "negative",
+          "token_id": 8651,
+          "position": 56,
+          "evidence": -2.027867027609415
+        },
+        {
+          "text": " kr",
+          "label": "negative",
+          "token_id": 23103,
+          "position": 57,
+          "evidence": -2.1236667461182974
+        },
+        {
+          "text": "ill",
+          "label": "positive",
+          "token_id": 483,
+          "position": 58,
+          "evidence": 5.256898215574017e-06
+        },
+        {
+          "text": " from",
+          "label": "positive",
+          "token_id": 504,
+          "position": 59,
+          "evidence": 0.0018814330590904086
+        },
+        {
+          "text": " the",
+          "label": "positive",
+          "token_id": 279,
+          "position": 60,
+          "evidence": 0.32049464652866655
+        },
+        {
+          "text": " water",
+          "label": "positive",
+          "token_id": 3015,
+          "position": 61,
+          "evidence": 0.1745563615778758
+        },
+        {
+          "text": ".",
+          "label": "positive",
+          "token_id": 13,
+          "position": 62,
+          "evidence": 0.8750809610640301
+        },
+        {
+          "text": " These",
+          "label": "negative",
+          "token_id": 4220,
+          "position": 63,
+          "evidence": -2.0375678674200985
+        },
+        {
+          "text": " b",
+          "label": "negative",
+          "token_id": 293,
+          "position": 64,
+          "evidence": -2.0927765206240347
+        },
+        {
+          "text": "ale",
+          "label": "positive",
+          "token_id": 1574,
+          "position": 65,
+          "evidence": 0.00016983746140330984
+        },
+        {
+          "text": "en",
+          "label": "positive",
+          "token_id": 268,
+          "position": 66,
+          "evidence": 0.00242618731572791
+        },
+        {
+          "text": " plates",
+          "label": "positive",
+          "token_id": 24477,
+          "position": 67,
+          "evidence": 0.014239933455751023
+        },
+        {
+          "text": " function",
+          "label": "negative",
+          "token_id": 729,
+          "position": 68,
+          "evidence": -2.1023205167590873
+        },
+        {
+          "text": " similarly",
+          "label": "negative",
+          "token_id": 29193,
+          "position": 69,
+          "evidence": -2.1067144222431504
+        },
+        {
+          "text": " to",
+          "label": "positive",
+          "token_id": 311,
+          "position": 70,
+          "evidence": 3.09228264833144e-07
+        },
+        {
+          "text": " a",
+          "label": "positive",
+          "token_id": 264,
+          "position": 71,
+          "evidence": 0.1826396853990615
+        },
+        {
+          "text": " natural",
+          "label": "negative",
+          "token_id": 5810,
+          "position": 72,
+          "evidence": -2.07058533606736
+        },
+        {
+          "text": " str",
+          "label": "negative",
+          "token_id": 607,
+          "position": 73,
+          "evidence": -2.0354350112665043
+        },
+        {
+          "text": "ainer",
+          "label": "positive",
+          "token_id": 1743,
+          "position": 74,
+          "evidence": 0.005872920902887951
+        },
+        {
+          "text": ",",
+          "label": "positive",
+          "token_id": 11,
+          "position": 75,
+          "evidence": 0.059678690506209525
+        },
+        {
+          "text": " adept",
+          "label": "negative",
+          "token_id": 75488,
+          "position": 76,
+          "evidence": -2.059704142328069
+        },
+        {
+          "text": "ly",
+          "label": "positive",
+          "token_id": 398,
+          "position": 77,
+          "evidence": 0.0013020767210823144
+        },
+        {
+          "text": " retaining",
+          "label": "negative",
+          "token_id": 50010,
+          "position": 78,
+          "evidence": -2.123143805881403
+        },
+        {
+          "text": " kr",
+          "label": "negative",
+          "token_id": 23103,
+          "position": 79,
+          "evidence": -2.079323731434177
+        },
+        {
+          "text": "ill",
+          "label": "positive",
+          "token_id": 483,
+          "position": 80,
+          "evidence": 9.58613677331483e-06
+        },
+        {
+          "text": " while",
+          "label": "negative",
+          "token_id": 1393,
+          "position": 81,
+          "evidence": -1.191940859679671
+        },
+        {
+          "text": " permitting",
+          "label": "negative",
+          "token_id": 61074,
+          "position": 82,
+          "evidence": -2.038723642866872
+        },
+        {
+          "text": " water",
+          "label": "positive",
+          "token_id": 3015,
+          "position": 83,
+          "evidence": 0.10953076959905256
+        },
+        {
+          "text": " to",
+          "label": "positive",
+          "token_id": 311,
+          "position": 84,
+          "evidence": 0.02424695060374637
+        },
+        {
+          "text": " effortlessly",
+          "label": "negative",
+          "token_id": 68604,
+          "position": 85,
+          "evidence": -2.0494887612964865
+        },
+        {
+          "text": " pass",
+          "label": "positive",
+          "token_id": 1494,
+          "position": 86,
+          "evidence": 0.5170882553151879
+        },
+        {
+          "text": " through",
+          "label": "positive",
+          "token_id": 1526,
+          "position": 87,
+          "evidence": 0.04277421371054745
+        },
+        {
+          "text": ".",
+          "label": "positive",
+          "token_id": 13,
+          "position": 88,
+          "evidence": 0.04815662306960161
+        },
+        {
+          "text": " The",
+          "label": "negative",
+          "token_id": 576,
+          "position": 89,
+          "evidence": -2.093697512025313
+        },
+        {
+          "text": " distinctive",
+          "label": "negative",
+          "token_id": 34847,
+          "position": 90,
+          "evidence": -2.083196034839156
+        },
+        {
+          "text": " design",
+          "label": "negative",
+          "token_id": 2884,
+          "position": 91,
+          "evidence": -2.0582946341007653
+        },
+        {
+          "text": " of",
+          "label": "positive",
+          "token_id": 315,
+          "position": 92,
+          "evidence": 0.11210692504602982
+        },
+        {
+          "text": " the",
+          "label": "positive",
+          "token_id": 279,
+          "position": 93,
+          "evidence": 0.7248227764934634
+        },
+        {
+          "text": " b",
+          "label": "positive",
+          "token_id": 293,
+          "position": 94,
+          "evidence": 0.06518121960203682
+        },
+        {
+          "text": "ale",
+          "label": "positive",
+          "token_id": 1574,
+          "position": 95,
+          "evidence": 5.359975027412989e-06
+        },
+        {
+          "text": "en",
+          "label": "positive",
+          "token_id": 268,
+          "position": 96,
+          "evidence": 2.9377266698768044e-05
+        },
+        {
+          "text": " enables",
+          "label": "negative",
+          "token_id": 20081,
+          "position": 97,
+          "evidence": -2.1124318715459975
+        },
+        {
+          "text": " blue",
+          "label": "positive",
+          "token_id": 6303,
+          "position": 98,
+          "evidence": 0.04877516966832633
+        },
+        {
+          "text": " whales",
+          "label": "positive",
+          "token_id": 56774,
+          "position": 99,
+          "evidence": 2.061521620842881e-07
+        },
+        {
+          "text": " to",
+          "label": "positive",
+          "token_id": 311,
+          "position": 100,
+          "evidence": 0.0011395134509043512
+        },
+        {
+          "text": " rapidly",
+          "label": "negative",
+          "token_id": 18512,
+          "position": 101,
+          "evidence": -2.0338256505296983
+        },
+        {
+          "text": " process",
+          "label": "negative",
+          "token_id": 1882,
+          "position": 102,
+          "evidence": -2.058731243230002
+        },
+        {
+          "text": " substantial",
+          "label": "negative",
+          "token_id": 11924,
+          "position": 103,
+          "evidence": -2.062721700009087
+        },
+        {
+          "text": " amounts",
+          "label": "negative",
+          "token_id": 14713,
+          "position": 104,
+          "evidence": -2.0540119107185077
+        },
+        {
+          "text": " of",
+          "label": "positive",
+          "token_id": 315,
+          "position": 105,
+          "evidence": 2.1233976769993245e-05
+        },
+        {
+          "text": " water",
+          "label": "negative",
+          "token_id": 3015,
+          "position": 106,
+          "evidence": -2.1136152190883424
+        },
+        {
+          "text": ",",
+          "label": "positive",
+          "token_id": 11,
+          "position": 107,
+          "evidence": 0.3276128979430275
+        },
+        {
+          "text": " positioning",
+          "label": "negative",
+          "token_id": 38725,
+          "position": 108,
+          "evidence": -2.122613055573103
+        },
+        {
+          "text": " them",
+          "label": "positive",
+          "token_id": 1105,
+          "position": 109,
+          "evidence": 0.005812867548081598
+        },
+        {
+          "text": " as",
+          "label": "positive",
+          "token_id": 438,
+          "position": 110,
+          "evidence": 0.08704511145703887
+        },
+        {
+          "text": " some",
+          "label": "negative",
+          "token_id": 1045,
+          "position": 111,
+          "evidence": -2.040310123445017
+        },
+        {
+          "text": " of",
+          "label": "neutral",
+          "token_id": 315,
+          "position": 112,
+          "evidence": -0.0
+        },
+        {
+          "text": " the",
+          "label": "positive",
+          "token_id": 279,
+          "position": 113,
+          "evidence": 0.0015798958905131433
+        },
+        {
+          "text": " most",
+          "label": "positive",
+          "token_id": 1429,
+          "position": 114,
+          "evidence": 0.9308176808717251
+        },
+        {
+          "text": " efficient",
+          "label": "positive",
+          "token_id": 11050,
+          "position": 115,
+          "evidence": 0.09741022759954701
+        },
+        {
+          "text": " large",
+          "label": "negative",
+          "token_id": 3460,
+          "position": 116,
+          "evidence": -2.125528118006737
+        },
+        {
+          "text": "-scale",
+          "label": "negative",
+          "token_id": 12934,
+          "position": 117,
+          "evidence": -2.084362356143839
+        },
+        {
+          "text": " filter",
+          "label": "positive",
+          "token_id": 4051,
+          "position": 118,
+          "evidence": 0.6936248617739011
+        },
+        {
+          "text": " feed",
+          "label": "positive",
+          "token_id": 5395,
+          "position": 119,
+          "evidence": 0.022275795766756902
+        },
+        {
+          "text": "ers",
+          "label": "neutral",
+          "token_id": 388,
+          "position": 120,
+          "evidence": -0.0
+        },
+        {
+          "text": " on",
+          "label": "negative",
+          "token_id": 389,
+          "position": 121,
+          "evidence": -2.008001289249722
+        },
+        {
+          "text": " the",
+          "label": "positive",
+          "token_id": 279,
+          "position": 122,
+          "evidence": 0.989369332634777
+        },
+        {
+          "text": " planet",
+          "label": "positive",
+          "token_id": 11580,
+          "position": 123,
+          "evidence": 0.0009081977121960307
+        },
+        {
+          "text": ".",
+          "label": "positive",
+          "token_id": 13,
+          "position": 124,
+          "evidence": 0.001474591094762579
+        }
+      ],
+      "token_spacing": "verbatim",
+      "detection": {
+        "z_score": null,
+        "score_value": -86.50761001814524,
+        "score_kind": "sum",
+        "green_fraction": null,
+        "positive_fraction": 0.608,
+        "mean_g": null,
+        "p_value": 1.0,
+        "p_threshold": 0.0005,
+        "num_scored_tokens": 125,
+        "is_watermarked": false,
+        "threshold": 7.600902459542082,
+        "reason": null
+      },
+      "attack_method": "LLMP"
+    }
+  ],
+  "provenance": {
+    "backend": "transformers",
+    "device": "cuda:6",
+    "seed": 42,
+    "requested_device": "cuda:6",
+    "dtype": "torch.bfloat16",
+    "model_revision": "main",
+    "attack": "MarkSec LLMP (shared generation model)",
+    "elapsed_seconds": 12.609,
+    "kind": "recorded",
+    "captured_at": "2026-11-24T07:14:37.672094+00:00",
+    "source_sha256": {
+      "src/api/engine.py": "61ca09a97c5aff4d100c682b59cc24793f259932394f5ec8d388a8df640801c6",
+      "src/api/settings.py": "5c5cd0271f629a5ec914acd79ddde0fd8f6e61ce7e1874902a23bff09d31195b",
+      "src/watermark/__init__.py": "ced0fb5b502635fa7ba074ab94957460fe4d1430a88025f1a07cb0a50273f89c",
+      "src/watermark/factory.py": "9e50b6d8b844d54f38b157cdd8920a7066297aa738eba77d9a8b8c6cb2bab748",
+      "src/watermark/greenlist.py": "07873a6dc00935131834a544e33491914bd93889744287ff0e5ee2351ce3e3d9",
+      "src/watermark/transformers_backend.py": "573139c6fad29cac9773780f133a2c9f47001c88b2d7fc20f8afbd379fb0df93",
+      "src/watermark/unbiased.py": "0a75330c9d11d503e765a23c483243f531116bb444ec8f53c8422b9a6d0ce8a2",
+      "src/api/static/LLMP.json": "d3e02ed5fa825c9901a41b1623fda791471f107489547ddd2db2f5309eb80bec",
+      "src/api/static/SA.json": "72b489e73a0847d022bedde5622f67ed5a55ae1fd6b928f1223c09c51673c64d",
+      "src/api/static/SIRA.json": "3c3b2a10ce9b595973af03a623983b5ca7e22ed9fb0f1a69b2f58cc06884d766",
+      "src/api/static/examples.json": "efe600d8eb4a136c8e674e8031ed255604177ab2eb4ea11135a55c72c3ba45e9",
+      "src/api/static/principles.json": "c8bc8bc5a0d0ec782a260aa0a24c1c540b1cabe722b59c00f271ec4d19692961",
+      "src/api/static/replays.json": "966dd41b6221fa8383c4aa53bcbd59425361d89f0d105cad846de316176a37b6",
+      "src/attack/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/attack/b4/__init__.py": "622ee26deb78cb3ae5d88e559de736dc07cf4a1bda9cd2b064233086625e5571",
+      "src/attack/b4/b4.py": "2b352f35d8cc30c88c0bb752ee47b7a0967624abe627bf1e972e777977d8bf1c",
+      "src/attack/b4/distiller.py": "b54351b2a84f62b113ff5b9a39a77770a155b34814f2f576cbd9f964d3c08e9d",
+      "src/attack/b4/fusion.py": "d708aac1a17716b216f0117acf0203aec6990961a1b0cc669002f127dafcd776",
+      "src/attack/b4/prompts.py": "60249f9627ca8615a29a1ec922e29ce6d62aa6ec91ec341a4aebf30ba64d413b",
+      "src/attack/b4/solver.py": "ff79bfd87af4c273254fd835b20f29451b9573fb5490307aadd62b1558848e0c",
+      "src/attack/b4/train_proxy.py": "d002f28c80c493c9503bf799461bf4589d52e3ee3d2d14220db3a20b6147b7a3",
+      "src/attack/b4/utils.py": "704b1714e98fb77de451c5573f30f2affd645c3f68151a2d2b23e99a729252cb",
+      "src/attack/base.py": "eaa097ccd958c9ee92e1c2a60e2b8c2eadfd729c0c01a0cc2b2ba6db777af4ab",
+      "src/attack/demark/demark.py": "ef307f490dddb143d926104e3c4b90561c67f2d77c25bdb4b6967ef2f786bf64",
+      "src/attack/dipper/__init__.py": "d3c3e40181400460097f34106dc17a7c783ee7d38f0553135b24d2744957aee2",
+      "src/attack/dipper/dipper.py": "4793172bc3fddc60b633da0d53fdbb678611614527d0707a28e2d3f5f7d5414d",
+      "src/attack/dipper/wrapped_paraphrasers.py": "92a7c932f9c99bd53da0e084491aa6fdd3b3da4d98efc5d22bd6d51290f5226c",
+      "src/attack/factory.py": "b6bb9a9aa98df28dc71ac89b1bcb2021d8c4e1f90327cfef361ba4bf4204f3bd",
+      "src/attack/jsv/__init__.py": "36e425f5d518cba6ebcf327e079f27704edb7c7f69deadb956f15c46f5c9fe86",
+      "src/attack/jsv/count_store.py": "ae1fd39bae7b6ac4fbda5152f21192cdc18a63f17d809f7905164a0ccb45de7b",
+      "src/attack/jsv/jsv.py": "c1ab9ba5daaa34eb9b82b005e60927356a572a40948c388f2e229ae15a1c17dc",
+      "src/attack/jsv/processors.py": "f160367ead2984857a17df2acea0758353a13ff3a156cc7d32ee18fb84535145",
+      "src/attack/llmp/llmp.py": "56a8f926d9a1d1ba5cf71bca2117b1353304c8992acd237987e19ccce76436ac",
+      "src/attack/mip/GensimModel.py": "8b36bdf4eec2d34760983f9d071aec44706412dd73431fd0051e2ccfd9ccaab3",
+      "src/attack/mip/__init__.py": "60074d0e0fc20e6eef187750b889dbe0016d42e7c9c63b2463b1d39e6cd7a1b4",
+      "src/attack/mip/greenlist_inversion_base.py": "44235c7af9a15a84117e75ba06a5d80d6e2e8aeb21f3e0879ce8160cd74c2527",
+      "src/attack/mip/greenlist_inversion_plus.py": "03d1f4f1ab4cf2ae5424577fcf2062c704a0f16f48445ec92106923eb67da333",
+      "src/attack/mip/mip.py": "86ab6a9f3151af826e72620a8635c2b95fe00118a39f0080a46987c1517ab2e1",
+      "src/attack/mip/run_removal.py": "2512894c80ca2f3d57d7b6ed60e3de8298890fc1199c659faf0e51e2b37136f7",
+      "src/attack/mip/run_steal.py": "f86d2337425d1ac71a20ac8c69e0a8384096098d5ae3dda18048a42d528142ef",
+      "src/attack/mip/util_mip.py": "a2b755e6d3262f1b7ad3980848a856f3ea2c951cd4004ca1d83d620539503199",
+      "src/attack/mip/wm_wiper.py": "c38efbb9073fa5af4083d4baa81e0a803bc259f41545a75234e0449b46fe0059",
+      "src/attack/rw/RandomWalk.py": "360c7aa3f6801eaba50c113d4b9d2e0cda50aa45ab0eca8f0e71948418589eb1",
+      "src/attack/rw/__init__.py": "c11e51f21639ed2b30375b77e620e9e46eeb822b49ee3195eb713839d58ee022",
+      "src/attack/scts/__init__.py": "ef1c59dfec0eac590ad38a52c826cde681aef7e9345a24ed4d2c9577681b818b",
+      "src/attack/scts/scts.py": "30ca7e13daa119321def4f0220ea5e0fd723a765653221bf32e8c8bde4c1b2ca",
+      "src/attack/sira/__init__.py": "7048fbcf45c8f9e698c8a3f9d38438772cac9d4561d6824030c52e962715fa46",
+      "src/attack/sira/sira.py": "1b3982cc30913dc6d750134687d95ba5720976515d7627dd5997e5799cb8a859",
+      "src/attack/smoothing/__init__.py": "f05acedf58b809b5b55a1936dc4bdcf469f5ec2418d01e32075f16482c023698",
+      "src/attack/smoothing/smoothing.py": "eef564fff197a4b78d27f01832c003ebcd26fb12749c01005d59f58e03a584a6",
+      "src/attack/steal_corpus.py": "b0dfb6f6966fc758694af70e730b498e9eacd589f6b3e5e6167c5e43a4ec5caf"
+    },
+    "checkpoint_metadata_sha256": {
+      "generation_config.json": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f",
+      "model.safetensors.index.json": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+    },
+    "uw_key_fingerprint": "cb3cb962d2ab6928",
+    "derived_from": "whales-en-UW-LLMP",
+    "source": "Pre-scrubbing baseline derived from the same recorded run",
+    "scrubbing_run": {
+      "seed": 42,
+      "params": {
+        "attack_temperature": 0.7,
+        "attack_top_p": 0.9,
+        "attack_max_new_tokens": 256
+      },
+      "candidate_sha256": "4e2901de4647e5a75c84cf643b11e9363356e6052eb61ecda6ef8d9bdf0a61e4",
+      "baseline_sha256": "8963c24ce5764dde9220e06784ce53ab123acc06edf13d491791217d158a3eed",
+      "source_run_manifest_sha256": "1f37214a18e4f1b2bff2446038497c71f69c264e9a38caa88612baa0c0e8817e",
+      "screened_similarity": 0.9491,
+      "selection": "automatic_screen"
+    }
+  },
+  "example_id": "whales",
+  "language": "en",
+  "experiment_config": {
+    "version": 1,
+    "chapter": 7,
+    "toolkit": "marksec",
+    "common": {
+      "device": "cuda:6",
+      "dtype": "bfloat16",
+      "seed": 42,
+      "lang": "en"
+    },
+    "models": {
+      "default": {
+        "source": "local_path",
+        "path": "/data3/trustllm/models/Qwen2.5-7B-Instruct"
+      }
+    },
+    "chapter_params": {
+      "prompt": "In one paragraph of four complete sentences (about 100 words), explain what blue whales eat and how baleen helps them feed. Do not use a list.",
+      "watermark": "UW",
+      "attack": "LLMP",
+      "max_new_tokens": 256,
+      "context_length": 5,
+      "p_threshold": 0.0005,
+      "attack_temperature": 0.7,
+      "attack_top_p": 0.9,
+      "attack_max_new_tokens": 256
+    },
+    "scrubbing_seed": 42
+  }
+}

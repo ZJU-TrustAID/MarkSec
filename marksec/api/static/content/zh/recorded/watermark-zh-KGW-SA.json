@@ -1,0 +1,735 @@
+{
+  "id": "watermark-zh-KGW-SA",
+  "mode": "replay",
+  "title": "水印与内容溯源",
+  "description": "Computed by MarkSec for this request.",
+  "prompt": "请用一段四个完整短句解释这些观点：生成时调整词元概率可以形成统计水印；检测结果为来源提供线索；检测可能误判；检出水印不能证明内容真实。不要列举条目。",
+  "model": "/data3/trustllm/models/Qwen2.5-7B-Instruct",
+  "watermark": {
+    "type": "KGW",
+    "gamma": 0.5,
+    "delta": 5.0,
+    "z_threshold": 4,
+    "prefix_length": 1
+  },
+  "attack": {
+    "type": "SA",
+    "k_top_tokens": 10,
+    "alpha_smoothness": 2.0,
+    "confidence_norm_samples": 32
+  },
+  "variants": [
+    {
+      "label": "Watermarked",
+      "description": "Fresh model generation with watermark logits processing.",
+      "text": "通过调整词元生成概率可在文本中隐秘嵌入标记信息；此标记在后续分析中可指向特定生成源；然而，由于算法复杂性，检测存在被误导的可能性；即便检测到水印，也不意味着所检文本内容即为真实可靠。",
+      "tokens": [
+        {
+          "text": "通过",
+          "label": "neutral",
+          "token_id": 67338,
+          "position": 0
+        },
+        {
+          "text": "调整",
+          "label": "red",
+          "token_id": 101921,
+          "position": 1
+        },
+        {
+          "text": "词",
+          "label": "green",
+          "token_id": 99689,
+          "position": 2
+        },
+        {
+          "text": "元",
+          "label": "red",
+          "token_id": 23305,
+          "position": 3
+        },
+        {
+          "text": "生成",
+          "label": "green",
+          "token_id": 43959,
+          "position": 4
+        },
+        {
+          "text": "概率",
+          "label": "green",
+          "token_id": 103112,
+          "position": 5
+        },
+        {
+          "text": "可在",
+          "label": "green",
+          "token_id": 108436,
+          "position": 6
+        },
+        {
+          "text": "文本",
+          "label": "green",
+          "token_id": 108704,
+          "position": 7
+        },
+        {
+          "text": "中",
+          "label": "red",
+          "token_id": 15946,
+          "position": 8
+        },
+        {
+          "text": "隐",
+          "label": "green",
+          "token_id": 99707,
+          "position": 9
+        },
+        {
+          "text": "秘",
+          "label": "green",
+          "token_id": 99780,
+          "position": 10
+        },
+        {
+          "text": "嵌",
+          "label": "green",
+          "token_id": 103767,
+          "position": 11
+        },
+        {
+          "text": "入",
+          "label": "red",
+          "token_id": 17254,
+          "position": 12
+        },
+        {
+          "text": "标记",
+          "label": "green",
+          "token_id": 113743,
+          "position": 13
+        },
+        {
+          "text": "信息",
+          "label": "green",
+          "token_id": 27369,
+          "position": 14
+        },
+        {
+          "text": "；",
+          "label": "green",
+          "token_id": 24968,
+          "position": 15
+        },
+        {
+          "text": "此",
+          "label": "green",
+          "token_id": 31991,
+          "position": 16
+        },
+        {
+          "text": "标记",
+          "label": "red",
+          "token_id": 113743,
+          "position": 17
+        },
+        {
+          "text": "在",
+          "label": "green",
+          "token_id": 18493,
+          "position": 18
+        },
+        {
+          "text": "后续",
+          "label": "green",
+          "token_id": 105463,
+          "position": 19
+        },
+        {
+          "text": "分析",
+          "label": "green",
+          "token_id": 101042,
+          "position": 20
+        },
+        {
+          "text": "中",
+          "label": "red",
+          "token_id": 15946,
+          "position": 21
+        },
+        {
+          "text": "可",
+          "label": "green",
+          "token_id": 30440,
+          "position": 22
+        },
+        {
+          "text": "指向",
+          "label": "green",
+          "token_id": 111585,
+          "position": 23
+        },
+        {
+          "text": "特定",
+          "label": "green",
+          "token_id": 105149,
+          "position": 24
+        },
+        {
+          "text": "生成",
+          "label": "green",
+          "token_id": 43959,
+          "position": 25
+        },
+        {
+          "text": "源",
+          "label": "green",
+          "token_id": 37984,
+          "position": 26
+        },
+        {
+          "text": "；",
+          "label": "green",
+          "token_id": 24968,
+          "position": 27
+        },
+        {
+          "text": "然而",
+          "label": "green",
+          "token_id": 103968,
+          "position": 28
+        },
+        {
+          "text": "，",
+          "label": "green",
+          "token_id": 3837,
+          "position": 29
+        },
+        {
+          "text": "由于",
+          "label": "green",
+          "token_id": 101887,
+          "position": 30
+        },
+        {
+          "text": "算法",
+          "label": "green",
+          "token_id": 107018,
+          "position": 31
+        },
+        {
+          "text": "复杂",
+          "label": "green",
+          "token_id": 102181,
+          "position": 32
+        },
+        {
+          "text": "性",
+          "label": "red",
+          "token_id": 33071,
+          "position": 33
+        },
+        {
+          "text": "，",
+          "label": "green",
+          "token_id": 3837,
+          "position": 34
+        },
+        {
+          "text": "检测",
+          "label": "red",
+          "token_id": 101978,
+          "position": 35
+        },
+        {
+          "text": "存在",
+          "label": "green",
+          "token_id": 47606,
+          "position": 36
+        },
+        {
+          "text": "被",
+          "label": "green",
+          "token_id": 99250,
+          "position": 37
+        },
+        {
+          "text": "误导",
+          "label": "green",
+          "token_id": 114286,
+          "position": 38
+        },
+        {
+          "text": "的可能性",
+          "label": "green",
+          "token_id": 107271,
+          "position": 39
+        },
+        {
+          "text": "；",
+          "label": "red",
+          "token_id": 24968,
+          "position": 40
+        },
+        {
+          "text": "即便",
+          "label": "green",
+          "token_id": 105408,
+          "position": 41
+        },
+        {
+          "text": "检测",
+          "label": "green",
+          "token_id": 101978,
+          "position": 42
+        },
+        {
+          "text": "到",
+          "label": "red",
+          "token_id": 26939,
+          "position": 43
+        },
+        {
+          "text": "水",
+          "label": "green",
+          "token_id": 52510,
+          "position": 44
+        },
+        {
+          "text": "印",
+          "label": "red",
+          "token_id": 99540,
+          "position": 45
+        },
+        {
+          "text": "，",
+          "label": "green",
+          "token_id": 3837,
+          "position": 46
+        },
+        {
+          "text": "也不",
+          "label": "green",
+          "token_id": 99744,
+          "position": 47
+        },
+        {
+          "text": "意味着",
+          "label": "green",
+          "token_id": 101449,
+          "position": 48
+        },
+        {
+          "text": "所",
+          "label": "green",
+          "token_id": 31838,
+          "position": 49
+        },
+        {
+          "text": "检",
+          "label": "green",
+          "token_id": 97557,
+          "position": 50
+        },
+        {
+          "text": "文本",
+          "label": "green",
+          "token_id": 108704,
+          "position": 51
+        },
+        {
+          "text": "内容",
+          "label": "green",
+          "token_id": 43815,
+          "position": 52
+        },
+        {
+          "text": "即",
+          "label": "green",
+          "token_id": 91676,
+          "position": 53
+        },
+        {
+          "text": "为",
+          "label": "red",
+          "token_id": 17714,
+          "position": 54
+        },
+        {
+          "text": "真实",
+          "label": "green",
+          "token_id": 100267,
+          "position": 55
+        },
+        {
+          "text": "可靠",
+          "label": "green",
+          "token_id": 101650,
+          "position": 56
+        },
+        {
+          "text": "。",
+          "label": "red",
+          "token_id": 1773,
+          "position": 57
+        }
+      ],
+      "token_spacing": "verbatim",
+      "detection": {
+        "z_score": 4.106050306901635,
+        "score_value": null,
+        "score_kind": "z",
+        "green_fraction": 0.7719298245614035,
+        "positive_fraction": null,
+        "mean_g": null,
+        "p_value": 1.0904520092336334e-05,
+        "p_threshold": null,
+        "num_scored_tokens": 57,
+        "is_watermarked": true,
+        "threshold": 4.0,
+        "reason": null
+      }
+    },
+    {
+      "label": "Attacked",
+      "description": "SA 概率平滑再采样（共享参考模型）。",
+      "text": "通过调整词元概率生成文本时可嵌入隐秘标识，检测结果虽能提供内容来源线索但存在误判风险，发现水印并不等同于确认内容的真实性。",
+      "tokens": [
+        {
+          "text": "通过",
+          "label": "neutral",
+          "token_id": 67338,
+          "position": 0
+        },
+        {
+          "text": "调整",
+          "label": "red",
+          "token_id": 101921,
+          "position": 1
+        },
+        {
+          "text": "词",
+          "label": "green",
+          "token_id": 99689,
+          "position": 2
+        },
+        {
+          "text": "元",
+          "label": "red",
+          "token_id": 23305,
+          "position": 3
+        },
+        {
+          "text": "概率",
+          "label": "red",
+          "token_id": 103112,
+          "position": 4
+        },
+        {
+          "text": "生成",
+          "label": "red",
+          "token_id": 43959,
+          "position": 5
+        },
+        {
+          "text": "文本",
+          "label": "green",
+          "token_id": 108704,
+          "position": 6
+        },
+        {
+          "text": "时",
+          "label": "green",
+          "token_id": 13343,
+          "position": 7
+        },
+        {
+          "text": "可",
+          "label": "green",
+          "token_id": 30440,
+          "position": 8
+        },
+        {
+          "text": "嵌",
+          "label": "green",
+          "token_id": 103767,
+          "position": 9
+        },
+        {
+          "text": "入",
+          "label": "red",
+          "token_id": 17254,
+          "position": 10
+        },
+        {
+          "text": "隐",
+          "label": "red",
+          "token_id": 99707,
+          "position": 11
+        },
+        {
+          "text": "秘",
+          "label": "green",
+          "token_id": 99780,
+          "position": 12
+        },
+        {
+          "text": "标识",
+          "label": "green",
+          "token_id": 106918,
+          "position": 13
+        },
+        {
+          "text": "，",
+          "label": "green",
+          "token_id": 3837,
+          "position": 14
+        },
+        {
+          "text": "检测",
+          "label": "red",
+          "token_id": 101978,
+          "position": 15
+        },
+        {
+          "text": "结果",
+          "label": "red",
+          "token_id": 59151,
+          "position": 16
+        },
+        {
+          "text": "虽",
+          "label": "red",
+          "token_id": 100628,
+          "position": 17
+        },
+        {
+          "text": "能",
+          "label": "red",
+          "token_id": 26232,
+          "position": 18
+        },
+        {
+          "text": "提供",
+          "label": "red",
+          "token_id": 99553,
+          "position": 19
+        },
+        {
+          "text": "内容",
+          "label": "red",
+          "token_id": 43815,
+          "position": 20
+        },
+        {
+          "text": "来源",
+          "label": "green",
+          "token_id": 89161,
+          "position": 21
+        },
+        {
+          "text": "线索",
+          "label": "green",
+          "token_id": 105814,
+          "position": 22
+        },
+        {
+          "text": "但",
+          "label": "red",
+          "token_id": 77288,
+          "position": 23
+        },
+        {
+          "text": "存在",
+          "label": "green",
+          "token_id": 47606,
+          "position": 24
+        },
+        {
+          "text": "误",
+          "label": "red",
+          "token_id": 29056,
+          "position": 25
+        },
+        {
+          "text": "判",
+          "label": "green",
+          "token_id": 99713,
+          "position": 26
+        },
+        {
+          "text": "风险",
+          "label": "green",
+          "token_id": 101052,
+          "position": 27
+        },
+        {
+          "text": "，",
+          "label": "green",
+          "token_id": 3837,
+          "position": 28
+        },
+        {
+          "text": "发现",
+          "label": "red",
+          "token_id": 99879,
+          "position": 29
+        },
+        {
+          "text": "水",
+          "label": "red",
+          "token_id": 52510,
+          "position": 30
+        },
+        {
+          "text": "印",
+          "label": "red",
+          "token_id": 99540,
+          "position": 31
+        },
+        {
+          "text": "并不",
+          "label": "green",
+          "token_id": 100684,
+          "position": 32
+        },
+        {
+          "text": "等",
+          "label": "red",
+          "token_id": 49567,
+          "position": 33
+        },
+        {
+          "text": "同",
+          "label": "green",
+          "token_id": 40916,
+          "position": 34
+        },
+        {
+          "text": "于",
+          "label": "green",
+          "token_id": 34204,
+          "position": 35
+        },
+        {
+          "text": "确认",
+          "label": "green",
+          "token_id": 81167,
+          "position": 36
+        },
+        {
+          "text": "内容",
+          "label": "green",
+          "token_id": 43815,
+          "position": 37
+        },
+        {
+          "text": "的真实性",
+          "label": "green",
+          "token_id": 111232,
+          "position": 38
+        },
+        {
+          "text": "。",
+          "label": "red",
+          "token_id": 1773,
+          "position": 39
+        }
+      ],
+      "token_spacing": "verbatim",
+      "detection": {
+        "z_score": 0.16012815380508713,
+        "score_value": null,
+        "score_kind": "z",
+        "green_fraction": 0.5128205128205128,
+        "positive_fraction": null,
+        "mean_g": null,
+        "p_value": 0.4919044619044709,
+        "p_threshold": null,
+        "num_scored_tokens": 39,
+        "is_watermarked": false,
+        "threshold": 4.0,
+        "reason": null
+      },
+      "attack_method": "SA"
+    }
+  ],
+  "provenance": {
+    "backend": "transformers",
+    "device": "cuda:7",
+    "seed": 42,
+    "requested_device": "cuda:7",
+    "dtype": "torch.bfloat16",
+    "model_revision": "main",
+    "attack": "none",
+    "elapsed_seconds": 1.445,
+    "kind": "recorded",
+    "captured_at": "2026-12-10T16:42:20.451712+00:00",
+    "source": "本地模型真实生成的教学示例",
+    "source_sha256": {
+      "src/api/engine.py": "88888e9fbb7632e3a558e9ef48bbd6d0a3fef7fbd6fbf0d23b5afd0bc4488231",
+      "src/api/settings.py": "5c5cd0271f629a5ec914acd79ddde0fd8f6e61ce7e1874902a23bff09d31195b",
+      "src/attack/llmp/llmp.py": "ba1cea113db3076505c70da8c389d1a2ab3bf7389dd34345ae4c0a42fa5f5bcb",
+      "src/attack/sira/sira.py": "1b3982cc30913dc6d750134687d95ba5720976515d7627dd5997e5799cb8a859",
+      "src/attack/smoothing/smoothing.py": "eef564fff197a4b78d27f01832c003ebcd26fb12749c01005d59f58e03a584a6",
+      "src/api/static/LLMP.json": "67a3a602129fd4300caa3b36a7e7ab333d7559113d05f058d45f9a27eda9fdf6",
+      "src/api/static/SIRA.json": "3c3b2a10ce9b595973af03a623983b5ca7e22ed9fb0f1a69b2f58cc06884d766",
+      "src/api/static/SA.json": "72b489e73a0847d022bedde5622f67ed5a55ae1fd6b928f1223c09c51673c64d",
+      "src/watermark/__init__.py": "ced0fb5b502635fa7ba074ab94957460fe4d1430a88025f1a07cb0a50273f89c",
+      "src/watermark/factory.py": "9e50b6d8b844d54f38b157cdd8920a7066297aa738eba77d9a8b8c6cb2bab748",
+      "src/watermark/greenlist.py": "07873a6dc00935131834a544e33491914bd93889744287ff0e5ee2351ce3e3d9",
+      "src/watermark/transformers_backend.py": "573139c6fad29cac9773780f133a2c9f47001c88b2d7fc20f8afbd379fb0df93",
+      "src/watermark/unbiased.py": "0a75330c9d11d503e765a23c483243f531116bb444ec8f53c8422b9a6d0ce8a2"
+    },
+    "checkpoint_metadata_sha256": {
+      "config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "model.safetensors.index.json": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028"
+    },
+    "uw_key_fingerprint": null,
+    "scrubbing_run": {
+      "seed": 7,
+      "params": {
+        "k_top_tokens": 10,
+        "alpha_smoothness": 2.0,
+        "confidence_norm_samples": 32
+      },
+      "candidate_sha256": "b500532305e7775dd3e8411eb009c10f9e54d9fe4d9206b79885249f1d8d6aac",
+      "baseline_sha256": "309be8540866d7c463cc46a0b452fcd1cbf4d046678cd63d4a7f833fbc5566ee",
+      "source_run_manifest_sha256": "89aa0a9e5348078fa1a3903672b960e00c43eda2df7118d42d74ac6de1cefce5",
+      "screened_similarity": 0.8868,
+      "selection": "manual_content_review"
+    }
+  },
+  "example_id": "watermark",
+  "language": "zh",
+  "experiment_config": {
+    "version": 1,
+    "chapter": 7,
+    "toolkit": "marksec",
+    "common": {
+      "lang": "zh",
+      "device": "cuda:7",
+      "dtype": "bfloat16",
+      "seed": 42
+    },
+    "models": {
+      "default": {
+        "source": "local_path",
+        "path": "/data3/trustllm/models/Qwen2.5-7B-Instruct"
+      }
+    },
+    "chapter_params": {
+      "prompt": "请用一段四个完整短句解释这些观点：生成时调整词元概率可以形成统计水印；检测结果为来源提供线索；检测可能误判；检出水印不能证明内容真实。不要列举条目。",
+      "watermark": "KGW",
+      "attack": "SA",
+      "max_new_tokens": 256,
+      "gamma": 0.5,
+      "delta": 5.0,
+      "z_threshold": 4,
+      "k_top_tokens": 10,
+      "alpha_smoothness": 2.0,
+      "confidence_norm_samples": 32
+    },
+    "scrubbing_seed": 7
+  }
+}

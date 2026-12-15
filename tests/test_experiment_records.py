@@ -3,8 +3,8 @@ import sys
 import yaml
 import pytest
 from fastapi.testclient import TestClient
-from src.api.app import create_app
-from src.api.experiment_records import RecordStore, config_hash
+from marksec.api.app import create_app
+from marksec.api.experiment_records import RecordStore, config_hash
 
 
 def configuration():

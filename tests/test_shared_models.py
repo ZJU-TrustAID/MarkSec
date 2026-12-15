@@ -1,4 +1,4 @@
-from src import model_paths
+from marksec import model_paths
 
 
 def test_hub_model_root_shared_by_status_picker_and_load(tmp_path, monkeypatch):

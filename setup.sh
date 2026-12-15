@@ -28,7 +28,7 @@ conda run --no-capture-output -n "${ENV_NAME}" python - <<'PY'
 import fastapi
 import torch
 import transformers
-from src.api.app import create_app
+from marksec.api.app import create_app
 
 print(f"ok: torch={torch.__version__} transformers={transformers.__version__} fastapi={fastapi.__version__}")
 print(f"ok: api={create_app().title}")

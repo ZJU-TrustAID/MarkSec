@@ -38,8 +38,8 @@ class Watermarker:
 
     def _get_engine(self):
         if self._engine is None:
-            from src.api.engine import ToolkitEngine
-            from src.api.settings import Settings, _uw_key_from_env_or_file
+            from marksec.api.engine import ToolkitEngine
+            from marksec.api.settings import Settings, _uw_key_from_env_or_file
 
             key = self.uw_key
             if self.method == 'UW' and key is None:

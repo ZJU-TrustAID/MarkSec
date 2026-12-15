@@ -10,7 +10,7 @@ import math
 import re
 from pathlib import Path
 
-STATIC = Path(__file__).resolve().parents[1] / 'src' / 'api' / 'static'
+STATIC = Path(__file__).resolve().parents[1] / 'marksec' / 'api' / 'static'
 
 
 def uniform(key):

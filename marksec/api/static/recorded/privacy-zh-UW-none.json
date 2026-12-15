@@ -1,0 +1,494 @@
+{
+  "id": "privacy-zh-UW-none",
+  "mode": "replay",
+  "title": "训练数据与隐私",
+  "description": "Computed by MarkSec for this request.",
+  "prompt": "请用四个完整句子、约120字的一段话说明为什么删除训练数据中的姓名不足以保护隐私，并给出一项补充措施。不要列举条目。",
+  "model": "/data3/trustllm/models/Qwen2.5-7B-Instruct",
+  "watermark": {
+    "type": "UW",
+    "scheme": "δ-reweight",
+    "context_length": 3,
+    "p_threshold": 0.0005
+  },
+  "attack": {
+    "type": "none"
+  },
+  "variants": [
+    {
+      "label": "Watermarked",
+      "description": "Fresh model generation with watermark logits processing.",
+      "text": "删除训练数据中的姓名只能防止直接识别，但并不能完全阻止通过其他信息进行间接识别。有效的隐私保护还需要采用更综合的方法，比如使用差分隐私技术或数据脱敏等手段来进一步模糊化数据。这样才能更彻底地保护个人隐私。",
+      "tokens": [
+        {
+          "text": "删除",
+          "label": "positive",
+          "token_id": 28606,
+          "position": 0,
+          "evidence": 0.831112842902574
+        },
+        {
+          "text": "训练",
+          "label": "positive",
+          "token_id": 104034,
+          "position": 1,
+          "evidence": 5.607552157807902e-05
+        },
+        {
+          "text": "数据",
+          "label": "positive",
+          "token_id": 20074,
+          "position": 2,
+          "evidence": 2.061521620842881e-07
+        },
+        {
+          "text": "中的",
+          "label": "positive",
+          "token_id": 101047,
+          "position": 3,
+          "evidence": 7.947594871346516e-05
+        },
+        {
+          "text": "姓名",
+          "label": "positive",
+          "token_id": 66187,
+          "position": 4,
+          "evidence": 0.00010071222413829074
+        },
+        {
+          "text": "只能",
+          "label": "negative",
+          "token_id": 101097,
+          "position": 5,
+          "evidence": -2.1266864354684207
+        },
+        {
+          "text": "防止",
+          "label": "positive",
+          "token_id": 104431,
+          "position": 6,
+          "evidence": 1.087468258536845
+        },
+        {
+          "text": "直接",
+          "label": "positive",
+          "token_id": 101041,
+          "position": 7,
+          "evidence": 0.0120971958743322
+        },
+        {
+          "text": "识别",
+          "label": "positive",
+          "token_id": 102450,
+          "position": 8,
+          "evidence": 0.12572424187636552
+        },
+        {
+          "text": "，",
+          "label": "positive",
+          "token_id": 3837,
+          "position": 9,
+          "evidence": 0.2459554125161661
+        },
+        {
+          "text": "但",
+          "label": "positive",
+          "token_id": 77288,
+          "position": 10,
+          "evidence": 0.053461190793221695
+        },
+        {
+          "text": "并不能",
+          "label": "negative",
+          "token_id": 111010,
+          "position": 11,
+          "evidence": -2.115002571495224
+        },
+        {
+          "text": "完全",
+          "label": "positive",
+          "token_id": 100372,
+          "position": 12,
+          "evidence": 0.2875914225887385
+        },
+        {
+          "text": "阻止",
+          "label": "positive",
+          "token_id": 107345,
+          "position": 13,
+          "evidence": 1.982610176603365
+        },
+        {
+          "text": "通过",
+          "label": "positive",
+          "token_id": 67338,
+          "position": 14,
+          "evidence": 0.1864535144029034
+        },
+        {
+          "text": "其他",
+          "label": "positive",
+          "token_id": 92894,
+          "position": 15,
+          "evidence": 0.12725887599066316
+        },
+        {
+          "text": "信息",
+          "label": "positive",
+          "token_id": 27369,
+          "position": 16,
+          "evidence": 1.5362972684474567
+        },
+        {
+          "text": "进行",
+          "label": "positive",
+          "token_id": 71817,
+          "position": 17,
+          "evidence": 0.5691054458507886
+        },
+        {
+          "text": "间接",
+          "label": "positive",
+          "token_id": 108349,
+          "position": 18,
+          "evidence": 1.920689712251745
+        },
+        {
+          "text": "识别",
+          "label": "positive",
+          "token_id": 102450,
+          "position": 19,
+          "evidence": 0.01324237449413759
+        },
+        {
+          "text": "。",
+          "label": "positive",
+          "token_id": 1773,
+          "position": 20,
+          "evidence": 0.08589931893504577
+        },
+        {
+          "text": "有效的",
+          "label": "negative",
+          "token_id": 104775,
+          "position": 21,
+          "evidence": -2.0966433651055465
+        },
+        {
+          "text": "隐私",
+          "label": "positive",
+          "token_id": 107120,
+          "position": 22,
+          "evidence": 0.9988463061764467
+        },
+        {
+          "text": "保护",
+          "label": "positive",
+          "token_id": 100153,
+          "position": 23,
+          "evidence": 4.391171749069462e-05
+        },
+        {
+          "text": "还需要",
+          "label": "positive",
+          "token_id": 106750,
+          "position": 24,
+          "evidence": 1.6683143813369488
+        },
+        {
+          "text": "采用",
+          "label": "positive",
+          "token_id": 101910,
+          "position": 25,
+          "evidence": 1.757415312396378
+        },
+        {
+          "text": "更",
+          "label": "positive",
+          "token_id": 33126,
+          "position": 26,
+          "evidence": 0.8627259304133906
+        },
+        {
+          "text": "综合",
+          "label": "positive",
+          "token_id": 99799,
+          "position": 27,
+          "evidence": 2.7394219629488594
+        },
+        {
+          "text": "的方法",
+          "label": "positive",
+          "token_id": 104339,
+          "position": 28,
+          "evidence": 0.017188590813790323
+        },
+        {
+          "text": "，",
+          "label": "positive",
+          "token_id": 3837,
+          "position": 29,
+          "evidence": 0.0008911177111240425
+        },
+        {
+          "text": "比如",
+          "label": "positive",
+          "token_id": 101912,
+          "position": 30,
+          "evidence": 2.305780271261725
+        },
+        {
+          "text": "使用",
+          "label": "negative",
+          "token_id": 37029,
+          "position": 31,
+          "evidence": -2.0275400605613387
+        },
+        {
+          "text": "差",
+          "label": "negative",
+          "token_id": 99572,
+          "position": 32,
+          "evidence": -2.0978189435534484
+        },
+        {
+          "text": "分",
+          "label": "positive",
+          "token_id": 17177,
+          "position": 33,
+          "evidence": 0.00011143368389232343
+        },
+        {
+          "text": "隐私",
+          "label": "positive",
+          "token_id": 107120,
+          "position": 34,
+          "evidence": 0.00017612658299164113
+        },
+        {
+          "text": "技术",
+          "label": "positive",
+          "token_id": 99361,
+          "position": 35,
+          "evidence": 0.10556930175275261
+        },
+        {
+          "text": "或",
+          "label": "positive",
+          "token_id": 57191,
+          "position": 36,
+          "evidence": 1.8561079287167634
+        },
+        {
+          "text": "数据",
+          "label": "positive",
+          "token_id": 20074,
+          "position": 37,
+          "evidence": 0.13816860463115216
+        },
+        {
+          "text": "脱",
+          "label": "negative",
+          "token_id": 99694,
+          "position": 38,
+          "evidence": -2.122635441577342
+        },
+        {
+          "text": "敏",
+          "label": "positive",
+          "token_id": 100275,
+          "position": 39,
+          "evidence": 5.710636169541726e-05
+        },
+        {
+          "text": "等",
+          "label": "positive",
+          "token_id": 49567,
+          "position": 40,
+          "evidence": 1.0399125467731707
+        },
+        {
+          "text": "手段",
+          "label": "positive",
+          "token_id": 104085,
+          "position": 41,
+          "evidence": 0.19594844152993973
+        },
+        {
+          "text": "来",
+          "label": "negative",
+          "token_id": 36407,
+          "position": 42,
+          "evidence": -2.014340466351424
+        },
+        {
+          "text": "进一步",
+          "label": "positive",
+          "token_id": 100642,
+          "position": 43,
+          "evidence": 0.2982140018488915
+        },
+        {
+          "text": "模糊",
+          "label": "positive",
+          "token_id": 107346,
+          "position": 44,
+          "evidence": 1.795722854496111
+        },
+        {
+          "text": "化",
+          "label": "positive",
+          "token_id": 32108,
+          "position": 45,
+          "evidence": 0.9165869538412706
+        },
+        {
+          "text": "数据",
+          "label": "positive",
+          "token_id": 20074,
+          "position": 46,
+          "evidence": 0.11511840392815106
+        },
+        {
+          "text": "。",
+          "label": "positive",
+          "token_id": 1773,
+          "position": 47,
+          "evidence": 0.2665155512710734
+        },
+        {
+          "text": "这样才能",
+          "label": "negative",
+          "token_id": 109095,
+          "position": 48,
+          "evidence": -2.1196330022403096
+        },
+        {
+          "text": "更",
+          "label": "positive",
+          "token_id": 33126,
+          "position": 49,
+          "evidence": 0.909750587626073
+        },
+        {
+          "text": "彻底",
+          "label": "negative",
+          "token_id": 104371,
+          "position": 50,
+          "evidence": -2.098309931342836
+        },
+        {
+          "text": "地",
+          "label": "positive",
+          "token_id": 29490,
+          "position": 51,
+          "evidence": 0.0004984388470634959
+        },
+        {
+          "text": "保护",
+          "label": "positive",
+          "token_id": 100153,
+          "position": 52,
+          "evidence": 0.012692188158298265
+        },
+        {
+          "text": "个人",
+          "label": "positive",
+          "token_id": 99605,
+          "position": 53,
+          "evidence": 0.42217652757395024
+        },
+        {
+          "text": "隐私",
+          "label": "positive",
+          "token_id": 107120,
+          "position": 54,
+          "evidence": 0.00031578989201430023
+        },
+        {
+          "text": "。",
+          "label": "positive",
+          "token_id": 1773,
+          "position": 55,
+          "evidence": 1.0027557519550856
+        }
+      ],
+      "token_spacing": "verbatim",
+      "detection": {
+        "z_score": null,
+        "score_value": 9.673619828461545,
+        "score_kind": "sum",
+        "green_fraction": null,
+        "positive_fraction": 0.8392857142857143,
+        "mean_g": null,
+        "p_value": 6.292167692293806e-05,
+        "p_threshold": 0.0005,
+        "num_scored_tokens": 56,
+        "is_watermarked": true,
+        "threshold": 7.600902459542082,
+        "reason": null
+      }
+    }
+  ],
+  "provenance": {
+    "backend": "transformers",
+    "device": "cuda:7",
+    "seed": 42,
+    "requested_device": "cuda:7",
+    "dtype": "torch.bfloat16",
+    "model_revision": "main",
+    "attack": "none",
+    "elapsed_seconds": 1.389,
+    "kind": "recorded",
+    "captured_at": "2026-12-10T16:27:36.828605+00:00",
+    "source": "本地模型真实生成的教学示例",
+    "source_sha256": {
+      "src/api/engine.py": "88888e9fbb7632e3a558e9ef48bbd6d0a3fef7fbd6fbf0d23b5afd0bc4488231",
+      "src/api/settings.py": "5c5cd0271f629a5ec914acd79ddde0fd8f6e61ce7e1874902a23bff09d31195b",
+      "src/attack/llmp/llmp.py": "ba1cea113db3076505c70da8c389d1a2ab3bf7389dd34345ae4c0a42fa5f5bcb",
+      "src/attack/sira/sira.py": "1b3982cc30913dc6d750134687d95ba5720976515d7627dd5997e5799cb8a859",
+      "src/attack/smoothing/smoothing.py": "eef564fff197a4b78d27f01832c003ebcd26fb12749c01005d59f58e03a584a6",
+      "src/api/static/LLMP.json": "67a3a602129fd4300caa3b36a7e7ab333d7559113d05f058d45f9a27eda9fdf6",
+      "src/api/static/SIRA.json": "3c3b2a10ce9b595973af03a623983b5ca7e22ed9fb0f1a69b2f58cc06884d766",
+      "src/api/static/SA.json": "72b489e73a0847d022bedde5622f67ed5a55ae1fd6b928f1223c09c51673c64d",
+      "src/watermark/__init__.py": "ced0fb5b502635fa7ba074ab94957460fe4d1430a88025f1a07cb0a50273f89c",
+      "src/watermark/factory.py": "9e50b6d8b844d54f38b157cdd8920a7066297aa738eba77d9a8b8c6cb2bab748",
+      "src/watermark/greenlist.py": "07873a6dc00935131834a544e33491914bd93889744287ff0e5ee2351ce3e3d9",
+      "src/watermark/transformers_backend.py": "573139c6fad29cac9773780f133a2c9f47001c88b2d7fc20f8afbd379fb0df93",
+      "src/watermark/unbiased.py": "0a75330c9d11d503e765a23c483243f531116bb444ec8f53c8422b9a6d0ce8a2"
+    },
+    "checkpoint_metadata_sha256": {
+      "config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "model.safetensors.index.json": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028"
+    },
+    "uw_key_fingerprint": "cb3cb962d2ab6928"
+  },
+  "example_id": "privacy",
+  "language": "zh",
+  "experiment_config": {
+    "version": 1,
+    "chapter": 7,
+    "toolkit": "marksec",
+    "common": {
+      "lang": "zh",
+      "device": "cuda:7",
+      "dtype": "bfloat16",
+      "seed": 42
+    },
+    "models": {
+      "default": {
+        "source": "local_path",
+        "path": "/data3/trustllm/models/Qwen2.5-7B-Instruct"
+      }
+    },
+    "chapter_params": {
+      "prompt": "请用四个完整句子、约120字的一段话说明为什么删除训练数据中的姓名不足以保护隐私，并给出一项补充措施。不要列举条目。",
+      "watermark": "UW",
+      "attack": "none",
+      "max_new_tokens": 256,
+      "context_length": 3,
+      "p_threshold": 0.0005
+    }
+  }
+}
