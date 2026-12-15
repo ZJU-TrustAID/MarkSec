@@ -266,19 +266,22 @@
   function isLocked(role) { return needs[role] === false; }
 
   function fillDeviceOptions(select) {
-    select.appendChild(h("option", { value: "auto", text: tr("envcard.device.auto") }));
+    var info = cfg.devices || { gpus: [], warning: "probe_failed" };
+    var gpus = info.gpus;
+    var en = document.documentElement.lang.toLowerCase().indexOf("en") === 0;
+    var label = gpus.length ? tr("envcard.device.auto") :
+      info.mps ? "auto (Apple MPS)" : "auto (CPU)";
+    if (info.warning === "probe_failed") label = en ? "auto (device detection failed)" : "auto（设备检测失败）";
+    if (info.warning === "cuda_unavailable") label += en ? " · CUDA unavailable" : " · CUDA 不可用";
+    select.appendChild(h("option", { value: "auto", text: label }));
     select.appendChild(h("option", { value: "cpu", text: "cpu" }));
-    var gpus = cfg._gpus || [];
-    if (gpus.length) {
-      gpus.forEach(function (gpu) {
-        var free = (gpu.memory_free_mb / 1024).toFixed(1);
-        var total = (gpu.memory_total_mb / 1024).toFixed(0);
-        select.appendChild(h("option", { value: "cuda:" + gpu.index,
-          text: tr("envcard.gpu", { index: gpu.index, name: gpu.name, free: free, total: total }) }));
-      });
-    } else {
-      for (var i = 0; i < 8; i++) select.appendChild(h("option", { value: "cuda:" + i, text: "cuda:" + i }));
-    }
+    if (info.mps) select.appendChild(h("option", { value: "mps", text: "mps (Apple MPS)" }));
+    gpus.forEach(function (gpu) {
+      var free = (gpu.memory_free_mb / 1024).toFixed(1);
+      var total = (gpu.memory_total_mb / 1024).toFixed(0);
+      select.appendChild(h("option", { value: "cuda:" + gpu.index,
+        text: tr("envcard.gpu", { index: gpu.index, name: gpu.name, free: free, total: total }) }));
+    });
   }
 
   function renderEnvFields(container) {
@@ -686,9 +689,10 @@
         style.textContent = STYLE;
         (document.head || document.documentElement).appendChild(style);
       } catch (err) { /* 样式注入失败不影响功能 */ }
-      return Promise.all([fetchRoles(cfg.rolesUrl), serverInstance()]).then(function (loaded) {
+      return Promise.all([fetchRoles(cfg.rolesUrl), serverInstance(), fetchFirstJson(["api/devices"], function (d) { return d && Array.isArray(d.gpus); })]).then(function (loaded) {
         var remote = loaded[0];
         var serverId = loaded[1];
+        cfg.devices = loaded[2];
         if (remote) cfg.roles = remote;
         if (!cfg.roles.length) throw new Error(tr("envcard.error.roles"));
         cfg.roles = cfg.roles.map(function (spec) {
@@ -708,18 +712,10 @@
         state.server = serverId;
         render();
         persist();
-        // 本地模型下拉与 GPU 列表：来自本章 / hub 接口；失败时保持静态兜底，无需重渲染
-        return Promise.all([
-          fetchFirstJson(["api/models/local", "../../api/models/local"], function (d) { return Array.isArray(d) && d.length > 0; }),
-          fetchFirstJson(["../../api/devices"], function (d) { return d && Array.isArray(d.gpus) && d.gpus.length > 0; }),
-        ]).then(function (results) {
-          var models = results[0] || [];
-          var devices = results[1] && results[1].gpus ? results[1].gpus : [];
-          if (devices.length) {
-            cfg._gpus = devices;
-            renderEnvFields(els.envRow);
-          }
-          if (models.length) {
+        return fetchFirstJson(["api/models/local", "../../api/models/local"], function (d) {
+          return Array.isArray(d) && d.length > 0;
+        }).then(function (models) {
+          if (models && models.length) {
             // 检测到本地模型：重建角色字段，本地路径输入框带 combobox
             cfg._models = models;
             cfg.roles.forEach(function (spec) { renderRoleFields(spec, els.roleFields[spec.role]); });

@@ -132,7 +132,7 @@ class ModelEntry(BaseModel):
 class Environment(BaseModel):
     model_config = ConfigDict(extra='forbid')
     lang: Literal['zh', 'en'] = 'zh'
-    device: str = Field(default='auto', pattern=r'^(auto|cpu|cuda(?::[0-9]+)?)$')
+    device: str = Field(default='auto', pattern=r'^(auto|cpu|mps|cuda(?::[0-9]+)?)$')
     dtype: Literal['auto', 'float16', 'bfloat16', 'float32'] = 'auto'
     seed: int = Field(default=42, ge=0, le=2**31 - 1)
 
@@ -359,6 +359,11 @@ def create_app(engine: ToolkitEngine | None = None):
         if not path.is_relative_to(root) or not path.is_file():
             raise HTTPException(404)
         return FileResponse(path, headers={'Cache-Control': 'no-cache'})
+
+    @app.get('/api/devices', dependencies=[Depends(authorize)])
+    def devices():
+        from .device_inventory import inventory
+        return inventory()
 
     @app.get('/api/models/local', dependencies=[Depends(authorize)])
     def local_model_list():

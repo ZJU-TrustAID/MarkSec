@@ -57,7 +57,8 @@ class ToolkitEngine:
             return
         device = self.settings.device
         if device == 'auto':
-            device = 'cpu'
+            mps = getattr(torch.backends, 'mps', None)
+            device = 'mps' if mps and mps.is_available() else 'cpu'
             if torch.cuda.is_available():
                 free = [torch.cuda.mem_get_info(i)[0] for i in range(torch.cuda.device_count())]
                 device = f'cuda:{max(range(len(free)), key=free.__getitem__)}'
