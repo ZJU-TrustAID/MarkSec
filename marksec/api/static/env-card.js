@@ -284,12 +284,65 @@
     });
   }
 
+  function updateDeviceSelect() {
+    var device = els.device;
+    device.replaceChildren();
+    device.disabled = !cfg.devices;
+    if (!cfg.devices) {
+      var en = document.documentElement.lang.startsWith("en");
+      device.add(new Option(en ? "Detecting devices…" : "正在检测设备…", state.env.device));
+      return;
+    }
+    fillDeviceOptions(device);
+    device.value = state.env.device;
+    if (device.selectedIndex < 0) {
+      if (cfg.devices.warning === "probe_failed") {
+        device.add(new Option(state.env.device, state.env.device, false, true));
+      } else {
+        device.value = state.env.device = "auto";
+      }
+    }
+  }
+
+  async function detectDevices() {
+    var current = cfg;
+    var en = document.documentElement.lang.startsWith("en");
+    cfg.devices = null;
+    els.deviceStatus.replaceChildren();
+    els.deviceStatus.hidden = true;
+    updateDeviceSelect();
+    if (cfg.onDevices) cfg.onDevices(null);
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, 35000);
+    var info;
+    try {
+      var response = await request("api/devices", { signal: controller.signal });
+      if (response.ok) info = await response.json();
+    } catch (_) {
+      // Keep CPU and manual retry available when the probe times out.
+    } finally {
+      clearTimeout(timer);
+    }
+    if (current !== cfg) return;
+    cfg.devices = info && Array.isArray(info.gpus) && info.gpus.every(function (gpu) { return gpu != null; })
+      ? info : { gpus: [], warning: "probe_failed" };
+    var previous = state.env.device;
+    updateDeviceSelect();
+    if (cfg.devices.warning === "probe_failed") {
+      els.deviceStatus.hidden = false;
+      els.deviceStatus.append(en ? "Device detection failed. " : "设备检测失败。", h("button", {
+        type: "button", class: "ec-btn", text: en ? "Retry" : "重新检测", onclick: detectDevices
+      }));
+    }
+    if (cfg.onDevices) cfg.onDevices(cfg.devices);
+    if (previous !== state.env.device) persist();
+  }
+
   function renderEnvFields(container) {
     container.innerHTML = "";
     var device = h("select", { onchange: function (e) { state.env.device = e.target.value; persist(); } });
-    fillDeviceOptions(device);
-    device.value = state.env.device;
-    if (device.selectedIndex < 0) { device.value = "auto"; state.env.device = "auto"; }
+    els.device = device;
+    updateDeviceSelect();
 
     var dtype = h("select", { onchange: function (e) { state.env.dtype = e.target.value; persist(); } });
     DTYPES.forEach(function (value) { dtype.appendChild(h("option", { value: value, text: value })); });
@@ -645,6 +698,8 @@
     els.envRow = h("div", { class: "ec-row" });
     renderEnvFields(els.envRow);
     envSection.appendChild(els.envRow);
+    els.deviceStatus = h("div", { role: "status" });
+    envSection.appendChild(els.deviceStatus);
 
     var modelSection = h("div", { class: "ec-section" });
     modelSection.appendChild(h("p", { class: "ec-heading", text: tr("envcard.models.heading") }));
@@ -692,10 +747,9 @@
         style.textContent = STYLE;
         (document.head || document.documentElement).appendChild(style);
       } catch (err) { /* 样式注入失败不影响功能 */ }
-      return Promise.all([fetchRoles(cfg.rolesUrl), serverInstance(), fetchFirstJson(["api/devices"], function (d) { return d && Array.isArray(d.gpus); })]).then(function (loaded) {
+      return Promise.all([fetchRoles(cfg.rolesUrl), serverInstance()]).then(function (loaded) {
         var remote = loaded[0];
         var serverId = loaded[1];
-        cfg.devices = loaded[2];
         if (remote) cfg.roles = remote;
         if (!cfg.roles.length) throw new Error(tr("envcard.error.roles"));
         cfg.roles = cfg.roles.map(function (spec) {
@@ -714,6 +768,7 @@
         state = buildState(saved, recopy);
         state.server = serverId;
         render();
+        if (!cfg.devices) detectDevices();
         persist();
         return fetchFirstJson(["api/models/local", "../../api/models/local"], function (d) {
           return Array.isArray(d) && d.length > 0;
