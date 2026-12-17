@@ -24,6 +24,11 @@ def test_update_request_checks_origin_and_active_work(monkeypatch):
         'X-TrustLLM-Update': '1', 'Origin': 'https://example.com',
     }).status_code == 403
     app.state.engine.active_runs = 1
+    headers = {"Host": "192.168.1.100:8000", "Origin": "http://192.168.1.100:8000",
+               "X-TrustLLM-Update": "1"}
+    assert client.post("/api/update", json=payload, headers=headers).status_code == 409
+    headers["Origin"] = "http://192.168.1.100:9000"
+    assert client.post("/api/update", json=payload, headers=headers).status_code == 403
     assert client.post('/api/update', json=payload, headers={
         'X-TrustLLM-Update': '1', 'Origin': 'http://127.0.0.1:8783',
     }).status_code == 409

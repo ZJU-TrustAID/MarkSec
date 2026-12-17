@@ -13,7 +13,6 @@ import time
 from dataclasses import replace
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal
-from urllib.parse import urlsplit
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.responses import JSONResponse, FileResponse, StreamingResponse, Response
@@ -59,13 +58,6 @@ def request_language(request: Request) -> str:
 def check_label(check: dict, language: str) -> str:
     names = _CHECK_NAMES.get(check.get('id'))
     return names[1 if language == 'en' else 0] if names else check.get('name', check.get('id', ''))
-
-
-def _loopback_origin_ok(origin: str) -> bool:
-    if not origin or release_metadata.trusted_origin(origin):
-        return True
-    parsed = urlsplit(origin)
-    return parsed.scheme in ('http', 'https') and parsed.hostname in ('127.0.0.1', 'localhost')
 
 
 def _run_one_click_update(install_id: str) -> dict:
@@ -300,7 +292,7 @@ def create_app(engine: ToolkitEngine | None = None):
 
     @app.post('/api/update', include_in_schema=False)
     async def one_click_update(request: Request):
-        if request.headers.get('X-TrustLLM-Update') != '1' or not _loopback_origin_ok(request.headers.get('Origin', '')):
+        if request.headers.get('X-TrustLLM-Update') != '1' or not release_metadata.update_origin_ok(request.headers.get("origin"), request.headers.get("host"), request.url.scheme):
             raise HTTPException(403, '不接受跨站更新请求')
         try:
             content_length = int(request.headers.get('content-length') or 0)
