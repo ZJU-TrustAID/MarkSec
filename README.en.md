@@ -41,17 +41,17 @@ Preset replay does not load a model. Real calls check the local model snapshot f
 ```bash
 prompt="What do blue whales eat?"
 model="Qwen/Qwen2.5-1.5B-Instruct"
-marksec-toolkit generate --model "$model" --method KGW \
+marksec generate --model "$model" --method KGW \
   --prompt "$prompt" --max-new-tokens 128 --out generated.json
 
 text=$(python -c 'import json; print(json.load(open("generated.json", encoding="utf-8"))["variants"][0]["text"])')
-marksec-toolkit detect --model "$model" --method KGW --text "$text" --out detection.json
+marksec detect --model "$model" --method KGW --text "$text" --out detection.json
 
-marksec-toolkit scrub --model "$model" --method KGW --attack LLMP \
+marksec scrub --model "$model" --method KGW --attack LLMP \
   --prompt "$prompt" --text "$text" --max-new-tokens 128 --out scrubbed.json
 ```
 
-Run these commands in the same terminal. They read the generated answer from the report and use it for detection and rewriting; the scrub report includes detection of the rewritten text. A short text may not provide enough evidence for a reliable decision. Omit `--out` to print JSON. Use `--device auto`, `cpu`, or `cuda:0`; see `marksec-toolkit --help` and each subcommand's help for options. UW detection requires the original prompt, model, key, and matching method parameters. The existing configuration-driven `marksec` command remains available for batch experiments.
+Run these commands in the same terminal. They read the generated answer from the report and use it for detection and rewriting; the scrub report includes detection of the rewritten text. A short text may not provide enough evidence for a reliable decision. Omit `--out` to print JSON. Use `--device auto`, `cpu`, or `cuda:0`; see `marksec --help` and each subcommand's help for options. UW detection requires the original prompt, model, key, and matching method parameters. The existing configuration-driven `marksec` command remains available for batch experiments.
 
 ### Python
 

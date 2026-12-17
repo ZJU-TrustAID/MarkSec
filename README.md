@@ -41,19 +41,19 @@ python -m pip install -e ".[api]"
 ```bash
 prompt="What do blue whales eat?"
 model="Qwen/Qwen2.5-1.5B-Instruct"
-marksec-toolkit generate --model "$model" \
+marksec generate --model "$model" \
   --method KGW --prompt "$prompt" --max-new-tokens 128 --out generated.json
 
 text=$(python -c 'import json; print(json.load(open("generated.json", encoding="utf-8"))["variants"][0]["text"])')
-marksec-toolkit detect --model "$model" \
+marksec detect --model "$model" \
   --method KGW --text "$text" --out detection.json
 
-marksec-toolkit scrub --model "$model" \
+marksec scrub --model "$model" \
   --method KGW --attack LLMP --prompt "$prompt" --text "$text" \
   --max-new-tokens 128 --out scrubbed.json
 ```
 
-请在同一个终端依次运行这些命令。示例从生成报告中读取回答，再对同一段文本检测和改写；改写报告也包含改写后的检测结果。短文本可能无法得到有把握的检测结论。`--out` 可省略，结果会输出到终端。`--device` 可设为 `auto`、`cpu` 或 `cuda:0`，`--max-new-tokens` 控制生成或改写长度。UW 检测必须传入原始 `--prompt`，并使用生成时相同的模型、密钥和方法参数。帮助信息见 `marksec-toolkit --help` 及各子命令的 `--help`。
+请在同一个终端依次运行这些命令。示例从生成报告中读取回答，再对同一段文本检测和改写；改写报告也包含改写后的检测结果。短文本可能无法得到有把握的检测结论。`--out` 可省略，结果会输出到终端。`--device` 可设为 `auto`、`cpu` 或 `cuda:0`，`--max-new-tokens` 控制生成或改写长度。UW 检测必须传入原始 `--prompt`，并使用生成时相同的模型、密钥和方法参数。帮助信息见 `marksec --help` 及各子命令的 `--help`。
 
 已有的 `marksec -g configs/general.yaml -c <实验配置>` 保留用于配置驱动的批量实验，详见 [benchmark 文档](docs/benchmark.md)。
 

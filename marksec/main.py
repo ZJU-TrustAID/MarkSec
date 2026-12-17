@@ -29,9 +29,20 @@ def _apply_quality_metrics_only(final_config_dict: dict, metric_names: list[str]
     eval_cfg['skip_detection_in_evaluate'] = True
 
 
+TOOLKIT_SUBCOMMANDS = ('generate', 'detect', 'scrub')
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] in TOOLKIT_SUBCOMMANDS:
+        from marksec.cli import main as toolkit_main
+
+        return toolkit_main()
+
     parser = argparse.ArgumentParser(
-        description='Run a watermark attack experiment from a set of YAML config files.',
+        description=(
+            'Run MarkSec single-example commands (marksec generate|detect|scrub --help)\n'
+            'or a batch watermark attack experiment from YAML config files (marksec -c ...).'
+        ),
         formatter_class=argparse.RawTextHelpFormatter,
     )
 

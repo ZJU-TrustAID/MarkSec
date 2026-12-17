@@ -29,3 +29,15 @@ def test_default_releases_after_error(engine):
         toolkit.detect('text')
     assert toolkit._engine is None
     assert engine.model is None
+
+
+def test_marksec_main_dispatches_toolkit_subcommands(monkeypatch):
+    import sys
+    import marksec.cli as cli_mod
+    import marksec.main as main_mod
+
+    called = []
+    monkeypatch.setattr(cli_mod, 'main', lambda: called.append(list(sys.argv)))
+    monkeypatch.setattr(sys, 'argv', ['marksec', 'generate', '--help'])
+    main_mod.main()
+    assert called == [['marksec', 'generate', '--help']]
