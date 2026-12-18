@@ -106,7 +106,7 @@ class WorkerManager:
         process = await asyncio.create_subprocess_exec(
             *self.command, stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.PIPE, limit=2 * 1024 * 1024,
-            env={**os.environ, 'TRUSTLLM_LANG': language},
+            env={**os.environ, 'CUDA_DEVICE_ORDER': 'PCI_BUS_ID', 'TRUSTLLM_LANG': language},
         )
         worker = _Worker(process, self._fingerprint(settings, language))
         worker.stderr_task = asyncio.create_task(self._drain_stderr(worker))

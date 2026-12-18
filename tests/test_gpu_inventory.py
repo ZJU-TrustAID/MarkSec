@@ -1,29 +1,35 @@
 from pathlib import Path
 from runpy import run_path
-from unittest.mock import Mock, patch
+from unittest.mock import patch
+import subprocess
+
+import pytest
+
+inventory = run_path(str(Path(__file__).resolve().parents[1] / "marksec/api/device_inventory.py"))["inventory"]
+CARDS = "00000000:38:00.0, GPU-b123, L40, 0, 1024\n00000000:16:00.0, GPU-a123, A100, 512, 2048\n"
 
 
-def test_visible_order_and_zero_free_memory():
-    detect = run_path(str(Path(__file__).resolve().parents[1] / "marksec/api/device_inventory.py"))["detect"]
-    torch = Mock()
-    torch.cuda.device_count.return_value = 2
-    torch.cuda.get_device_properties.side_effect = [Mock(uuid="b"), Mock(uuid="a")]
-    with patch("shutil.which", return_value="nvidia-smi"), patch(
-        "subprocess.check_output", return_value="GPU-a, 512, 2048\nGPU-b, 0, 1024\n"
-    ):
-        result = detect(torch)
+@pytest.mark.parametrize("mask,names", [
+    (None, ["A100", "L40"]), ("1,0", ["L40", "A100"]), ("GPU-b, GPU-a123", ["L40", "A100"]),
+    ("", []), ("-1", []), ("0,-1,1", ["A100"]),
+])
+def test_visible_order(monkeypatch, mask, names):
+    monkeypatch.delenv("CUDA_VISIBLE_DEVICES", raising=False)
+    if mask is not None:
+        monkeypatch.setenv("CUDA_VISIBLE_DEVICES", mask)
+    with patch("subprocess.run") as run:
+        run.return_value.stdout = CARDS
+        result = inventory()
+    if names:
+        run.assert_called_once()
+        assert run.call_args.args[0][0] == "nvidia-smi"
     assert "warning" not in result
-    assert [(g["index"], g["memory_free_mb"], g["memory_total_mb"])
-            for g in result["gpus"]] == [(0, 0, 1024), (1, 512, 2048)]
-    torch.cuda.mem_get_info.assert_not_called()
+    assert [(g["index"], g["name"]) for g in result["gpus"]] == list(enumerate(names))
+    for gpu in result["gpus"]:
+        assert gpu["memory_free_mb"] == (0 if gpu["name"] == "L40" else 512)
 
 
-def test_fallback_isolates_one_failed_query():
-    detect = run_path(str(Path(__file__).resolve().parents[1] / "marksec/api/device_inventory.py"))["detect"]
-    torch = Mock()
-    torch.cuda.device_count.return_value = 2
-    torch.cuda.mem_get_info.side_effect = [RuntimeError("out of memory"), (512 << 20, 1024 << 20)]
-    with patch("shutil.which", return_value=None):
-        result = detect(torch)
-    assert "warning" not in result
-    assert [gpu["memory_free_mb"] for gpu in result["gpus"]] == [None, 512]
+def test_timeout(monkeypatch):
+    monkeypatch.delenv("CUDA_VISIBLE_DEVICES", raising=False)
+    with patch("subprocess.run", side_effect=subprocess.TimeoutExpired("nvidia-smi", 5)):
+        assert inventory() == {"gpus": [], "mps": False, "warning": "probe_failed"}

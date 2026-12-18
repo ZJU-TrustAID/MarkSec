@@ -1,79 +1,52 @@
-"""Probe the worker interpreter without retaining CUDA contexts in the web server."""
-import json
-import shutil
+"""Query physical NVIDIA GPUs without starting a Python worker or loading torch."""
+import csv
+import os
 import subprocess
-import sys
 
 
-def _memory_by_uuid():
-    """Read MiB without creating a CUDA context on each GPU."""
-    if not shutil.which("nvidia-smi"):
-        return {}
-    try:
-        output = subprocess.check_output(
-            ["nvidia-smi", "--query-gpu=uuid,memory.free,memory.total", "--format=csv,noheader,nounits"],
-            text=True, timeout=5, stderr=subprocess.DEVNULL,
-        )
-    except (OSError, subprocess.SubprocessError):
-        return {}
-    memory = {}
-    for row in output.splitlines():
-        try:
-            uuid, free, total = (field.strip() for field in row.split(","))
-            memory[uuid.removeprefix("GPU-").lower()] = int(free), int(total)
-        except ValueError:
-            continue
-    return memory
-
-
-def _device(cuda, index, memory):
-    # CUDA_VISIBLE_DEVICES may hide or reorder the physical GPUs.
-    name = f"GPU {index}"
-    free = total = None
-    try:
-        name = cuda.get_device_name(index)
-        props = cuda.get_device_properties(index)
-        uuid = str(getattr(props, "uuid", "")).removeprefix("GPU-").lower()
-        if uuid in memory:
-            free, total = memory[uuid]
+def _visible(cards, mask):
+    # Workers use CUDA_DEVICE_ORDER=PCI_BUS_ID before applying the same mask.
+    cards.sort(key=lambda row: row[0])
+    if mask is None:
+        return cards
+    selected = []
+    for item in mask.split(","):
+        token = item.strip()
+        if token in ("", "-1"):
+            break
+        if token.isdecimal() and int(token) < len(cards):
+            card = cards[int(token)]
+        elif token.startswith("GPU-"):
+            matches = [row for row in cards if row[1].startswith(token)]
+            if len(matches) != 1:
+                raise ValueError("Unknown or ambiguous GPU UUID")
+            card = matches[0]
         else:
-            # Non-NVIDIA backends, MIG or missing nvidia-smi.
-            free_bytes, total_bytes = cuda.mem_get_info(index)
-            free, total = free_bytes // 2**20, total_bytes // 2**20
-    except RuntimeError:
-        # Keep the logical device selectable even when CUDA cannot create a context.
-        pass
-    return dict(index=index, name=name, memory_free_mb=free, memory_total_mb=total,
-                memory_used_mb=total - free if free is not None else None)
-
-
-def detect(torch):
-    gpus = []
-    if torch.cuda.is_available():
-        memory = _memory_by_uuid()
-        gpus = [_device(torch.cuda, i, memory) for i in range(torch.cuda.device_count())]
-    mps = getattr(torch.backends, "mps", None)
-    result = {"gpus": gpus, "mps": bool(mps and mps.is_available())}
-    if not gpus and shutil.which("nvidia-smi"):
-        try:
-            cards = subprocess.run(["nvidia-smi", "-L"], timeout=4, capture_output=True)
-            if cards.returncode == 0 and b"GPU " in cards.stdout:
-                result["warning"] = "cuda_unavailable"
-        except (OSError, subprocess.SubprocessError):
-            pass
-    return result
+            break  # CUDA stops enumerating at an invalid ordinal.
+        if card in selected:
+            raise ValueError("Duplicate GPU")
+        selected.append(card)
+    return selected
 
 
 def inventory():
+    mask = os.getenv("CUDA_VISIBLE_DEVICES")
+    if mask in ("", "-1"):
+        return {"gpus": [], "mps": False}
     try:
-        process = subprocess.run([sys.executable, __file__], capture_output=True,
-                                 timeout=30, check=True)
-        return json.loads(process.stdout)
-    except (OSError, ValueError, subprocess.SubprocessError):
+        result = subprocess.run(
+            ["nvidia-smi", "--query-gpu=pci.bus_id,uuid,name,memory.free,memory.total",
+             "--format=csv,noheader,nounits"],
+            capture_output=True, text=True, check=True, timeout=5,
+        )
+        cards = list(csv.reader(result.stdout.splitlines(), skipinitialspace=True))
+        gpus = []
+        for index, (_, _, name, free, total) in enumerate(_visible(cards, mask)):
+            free = int(free) if free.isdecimal() else None
+            total = int(total) if total.isdecimal() else None
+            used = total - free if free is not None and total is not None else None
+            gpus.append(dict(index=index, name=name, memory_free_mb=free,
+                             memory_total_mb=total, memory_used_mb=used))
+        return {"gpus": gpus, "mps": False}
+    except (OSError, subprocess.SubprocessError, ValueError, csv.Error, IndexError):
         return {"gpus": [], "mps": False, "warning": "probe_failed"}
-
-
-if __name__ == "__main__":
-    import torch
-
-    print(json.dumps(detect(torch)))
