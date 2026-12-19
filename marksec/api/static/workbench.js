@@ -2,8 +2,13 @@
   'use strict';
   const byId = id => document.getElementById(id);
   const IDLE_KEY = 'envcard.marksec.idle.v1';
+  const replayKey = language => 'marksec.replay.'+language+'.v1';
   if (/[?&]reset=1(?:&|$)/.test(location.search)) {
-    try { localStorage.removeItem(IDLE_KEY); localStorage.removeItem('marksec.draft.v1'); } catch {}
+    try {
+      localStorage.removeItem(IDLE_KEY);
+      localStorage.removeItem('marksec.draft.v1');
+      for(const language of ['zh','en']) localStorage.removeItem(replayKey(language));
+    } catch {}
     const url = new URL(location.href); url.searchParams.delete('reset');
     history.replaceState(null, '', url);
   }
@@ -58,12 +63,14 @@
     : state.replayCache.get(replayId());
   let replaySerial=0;
   function persistDraft() {
-    try { localStorage.setItem('marksec.draft.v1',JSON.stringify({version:4,mode:state.mode,example:state.example,language:state.language,
+    try { localStorage.setItem('marksec.draft.v1',JSON.stringify({version:4,mode:state.mode,example:state.example,language:state.language,preset:{defense:state.preset.defense,attack:state.preset.attack},
       live:{defense:state.live.defense,attack:state.live.attack,defenses:state.live.defenses,attacks:state.live.attacks}})); } catch {}
   }
   try { const saved=JSON.parse(localStorage.getItem('marksec.draft.v1')||'null');if(saved?.live) {
     const oldDefaults=Number(saved.version||0)<2;
     const oldAttackDefaults=Number(saved.version||0)<4;
+    if(methods.some(([id])=>id===saved.preset?.defense))state.preset.defense=saved.preset.defense;
+    if(Object.hasOwn(erasures,saved.preset?.attack))state.preset.attack=saved.preset.attack;
     if(methods.some(([id])=>id===saved.live.defense))state.live.defense=saved.live.defense;
     if(Object.hasOwn(erasures,saved.live.attack))state.live.attack=saved.live.attack;
     for(const [key,values] of Object.entries(saved.live.defenses||{}))if(Object.hasOwn(state.live.defenses,key)){
@@ -108,14 +115,54 @@
   }
   const newConversationId=()=>`dialogue-${Date.now()}-${Math.random().toString(36).slice(2,9)}`;
   const displayReplayPrompt=item=>state.examples.find(example=>example.id===item?.example_id)?.summary||item?.prompt||'';
-  function saveReplayConversation(item) {
+  async function replayAttack(target,method) {
+    const base=target.result.variants[0];
+    const id=`${target.exampleId}-${target.language}-${target.result.watermark.type}-${method}`;
+    const replay=await getReplay(id);
+    const source=replay?.variants?.find(item=>item.label==='Watermarked');
+    const variant=replay?.variants?.find(item=>item.attack_method===method);
+    if(!source||source.text!==base.text)throw new Error(t("error.replay_source_mismatch"));
+    if(!variant)throw new Error(t("replay.missing"));
+    return {...variant,attack_method:method,label:'Attacked'};
+  }
+  // Only store references to completed recordings, never live prompts or model output.
+  function persistReplay() {
+    if(state.mode!=='preset')return;
+    const rounds=visibleConversations().slice(-20).map(item=>({
+      id:item.replayId, attacks:Object.keys(item.attacks), activeTab:item.activeTab,
+      selected:item.id===state.selectedConversationId
+    }));
+    try { localStorage.setItem(replayKey(state.language),JSON.stringify(rounds)); } catch {}
+  }
+  async function restoreReplay() {
+    let rounds;
+    try { rounds=JSON.parse(localStorage.getItem(replayKey(state.language))); } catch { return; }
+    if(!Array.isArray(rounds))return;
+    const restored=[];
+    for(const saved of rounds.slice(-20)) {
+      try {
+        const recording=await getReplay(saved.id);
+        if(!recording || recording.language!==state.language || !saved.id.endsWith('-none'))continue;
+        const item=replayConversation(recording);
+        const attacks=Array.isArray(saved.attacks)?saved.attacks:[];
+        for(const method of attacks.slice(0,Object.keys(erasures).length)) {
+          if(typeof method!=='string'||!Object.hasOwn(erasures,method))continue;
+          try { item.attacks[method]=await replayAttack(item,method); } catch { /* Recording removed. */ }
+        }
+        if(Object.hasOwn(item.attacks,saved.activeTab))item.activeTab=saved.activeTab;
+        if(saved.selected&&state.mode==='preset'&&!visibleConversations().length)state.selectedConversationId=item.id;
+        restored.push(item);
+      } catch { /* Skip unavailable recordings independently. */ }
+    }
+    state.conversations.unshift(...restored);
+  }
+  function replayConversation(item) {
     const base=item?.variants?.[0];
     if(!base?.text?.trim())throw new Error(t("replay.missing"));
-    state.conversations.push({id:newConversationId(),mode:'preset',prompt:displayReplayPrompt(item),
+    return {id:newConversationId(),mode:'preset',prompt:displayReplayPrompt(item),
       result:{...item,variants:[base]},attacks:{},activeTab:'watermarked',
       exampleId:item.example_id||state.example,language:item.language||state.language,
-      replayId:item.id,recordId:null});
-    state.selectedConversationId=null;
+      replayId:item.id,recordId:null};
   }
   async function loadReplay(submit=false) {
     if(!submit){
@@ -147,7 +194,11 @@
         await new Promise(resolve=>setTimeout(resolve,12));
       }
       if(serial!==replaySerial||state.mode!=='preset')return;
-      if(!isPrinciple())saveReplayConversation(item);
+      if(!isPrinciple()) {
+        state.conversations.push(replayConversation(item));
+        state.selectedConversationId=null;
+        persistReplay();
+      }
       else state.result=item;
       state.replayPartial=null;setFeedback('');
     }catch(error){if(serial===replaySerial)setFeedback(error.message);}
@@ -338,6 +389,7 @@
   function chooseConversation(id) {
     if(state.running)return;
     state.selectedConversationId=state.selectedConversationId===id?null:id;
+    persistReplay();
     setFeedback('');render();
   }
   function renderConversation() {
@@ -580,7 +632,7 @@
     for(const method of methods) {
       const button=make('button','tab',method);button.type='button';button.setAttribute('role','tab');button.setAttribute('aria-label',tf("output.variant.erased",{method}));
       button.setAttribute('aria-selected',String(target.activeTab===method));
-      button.addEventListener('click',()=>{target.activeTab=method;renderResultPanel();});area.append(button);
+      button.addEventListener('click',()=>{target.activeTab=method;persistReplay();renderResultPanel();});area.append(button);
     }
   }
   function renderResultPanel() {
@@ -782,19 +834,14 @@
     try {
       let variant;
       if(state.mode==='preset') {
-        const id=`${target.exampleId}-${target.language}-${target.result.watermark.type}-${method}`;
-        const replay=await getReplay(id);
-        const source=replay?.variants?.find(item=>item.label==='Watermarked');
-        variant=replay?.variants?.find(item=>item.attack_method===method);
-        if(!source||source.text!==base.text)throw new Error(t("error.replay_source_mismatch"));
-        if(!variant)throw new Error(t("replay.missing"));
-        variant={...variant,attack_method:method,label:'Attacked'};
+        variant=await replayAttack(target,method);
       } else {
         const response=await apiFetch(`v1/records/${encodeURIComponent(target.recordId)}/attacks/stream`,{
           method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({attack:method,...params}),signal:state.controller.signal});
         variant=(await readRunStream(response)).variant;
       }
       target.attacks[method]=variant;target.activeTab=method;state.selectedConversationId=target.id;
+      persistReplay();
     } catch(error) {
       const stopped=error.name==='AbortError';
       if(state.mode==='live')finishRunLog(stopped?'stopped':'failed',stopped?undefined:(error.message||t("error.run_failed")));
@@ -838,9 +885,11 @@
     else state.controller?.abort();
   });
   byId('conversation').addEventListener('scroll',event => { const area=event.currentTarget; state.followReply=area.scrollHeight-area.scrollTop-area.clientHeight<32; });
-  Promise.all([apiFetch(contentUrl('examples.json')).then(readResponse),apiFetch(contentUrl('index.json')).then(readResponse)]).then(([examples,replays]) => {
+  Promise.all([apiFetch(contentUrl('examples.json')).then(readResponse),apiFetch(contentUrl('index.json')).then(readResponse)]).then(async ([examples,replays]) => {
     state.examples=examples; state.replays=replays.recorded || []; 
     ensureReplayExample();
+    await restoreReplay();
+    render();
     if(state.mode==='preset')loadReplay();else switchMode('live');
   }).catch(error => setFeedback(error.message));
   initEnvironment().catch(error => setFeedback(t("error.environment_load")+error.message));
