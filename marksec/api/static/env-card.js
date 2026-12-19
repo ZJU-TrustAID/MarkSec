@@ -26,6 +26,13 @@
   var STYLE = [
     // 视觉对齐所在页面的面板卡片（rd-panel / rd-panel-title / tab-no 同款）
     ".ec-card{flex-shrink:0;margin:14px 0;border:1px solid var(--line,#d8dfd9);border-radius:8px;background:#fdfdfa;padding:14px 16px;font-size:13px}",
+    ".ec-header{display:flex;align-items:center;gap:12px}",
+    ".ec-header .ec-head{flex:1;min-width:0}",
+    ".ec-header .ec-title{margin-right:8px}",
+    ".ec-refresh{flex:none;background:none;border:0;color:var(--green,#24604b);font:inherit;font-size:12px;padding:3px 0;cursor:pointer}",
+    ".ec-refresh:hover:not(:disabled){text-decoration:underline}",
+    ".ec-refresh:disabled{opacity:.6;cursor:wait}",
+    ".ec-card:not(.open) .ec-refresh{display:none}",
     ".ec-head{width:100%;display:flex;align-items:center;text-align:left;background:none;border:none;cursor:pointer;padding:0;margin:0}",
     ".ec-no{margin-right:7px;font-family:'SFMono-Regular',ui-monospace,SFMono-Regular,monospace;font-size:12px;color:#97a39b}",
     ".ec-title{font-weight:650;font-size:14px;color:var(--deep-2,#18312c);margin:0 auto 0 0}",
@@ -304,19 +311,23 @@
     }
   }
 
-  async function detectDevices() {
+  async function detectDevices(manual) {
+    if (els.refresh.disabled) return;
+    els.refresh.disabled = true;
     var current = cfg;
     var en = document.documentElement.lang.startsWith("en");
-    cfg.devices = null;
     els.deviceStatus.replaceChildren();
     els.deviceStatus.hidden = true;
-    updateDeviceSelect();
-    if (cfg.onDevices) cfg.onDevices(null);
+    if (!manual) {
+      cfg.devices = null;
+      updateDeviceSelect();
+      if (cfg.onDevices) cfg.onDevices(null);
+    }
     var controller = new AbortController();
     var timer = setTimeout(function () { controller.abort(); }, 35000);
     var info;
     try {
-      var response = await request("api/devices", { signal: controller.signal });
+      var response = await request("api/devices", { cache: "no-store", signal: controller.signal });
       if (response.ok) info = await response.json();
     } catch (_) {
       // Keep CPU and manual retry available when the probe times out.
@@ -324,14 +335,33 @@
       clearTimeout(timer);
     }
     if (current !== cfg) return;
-    cfg.devices = info && Array.isArray(info.gpus) && info.gpus.every(function (gpu) { return gpu != null; })
-      ? info : { gpus: [], warning: "probe_failed" };
+    els.refresh.disabled = false;
+    var valid = info && Array.isArray(info.gpus) && info.gpus.every(function (gpu) { return gpu != null; });
+    if (manual && (!valid || info.warning === "probe_failed")) {
+      els.deviceStatus.hidden = false;
+      els.deviceStatus.textContent = en ? "Refresh failed. Try again." : "刷新失败，请重试。";
+      return;
+    }
+    cfg.devices = valid ? info : { gpus: [], warning: "probe_failed" };
+    if (manual) {
+      // Refresh telemetry only. The displayed device may come from the running model.
+      var selected = els.device.value;
+      els.device.replaceChildren();
+      fillDeviceOptions(els.device);
+      els.device.value = selected;
+      if (els.device.selectedIndex < 0) {
+        els.device.add(new Option(selected, selected, false, true));
+        els.deviceStatus.hidden = false;
+        els.deviceStatus.textContent = en ? "Selected device unavailable." : "当前所选设备不可用。";
+      }
+      return;
+    }
     var previous = state.env.device;
     updateDeviceSelect();
     if (cfg.devices.warning === "probe_failed") {
       els.deviceStatus.hidden = false;
       els.deviceStatus.append(en ? "Device detection failed. " : "设备检测失败。", h("button", {
-        type: "button", class: "ec-btn", text: en ? "Retry" : "重新检测", onclick: detectDevices
+        type: "button", class: "ec-btn", text: en ? "Retry" : "重新检测", onclick: function () { detectDevices(); }
       }));
     }
     if (cfg.onDevices) cfg.onDevices(cfg.devices);
@@ -723,7 +753,11 @@
     body.appendChild(envSection);
     body.appendChild(modelSection);
 
-    els.card = h("section", { class: "ec-card" }, head, body);
+    els.refresh = h("button", { type: "button", class: "ec-refresh", id: "refresh-gpus",
+      text: document.documentElement.lang.startsWith("en") ? "Refresh" : "刷新",
+      onclick: function () { detectDevices(true); } });
+    var header = h("div", { class: "ec-header" }, head, els.refresh);
+    els.card = h("section", { class: "ec-card" }, header, body);
     mount.appendChild(els.card);
     els.body = body;
     els.body.hidden = !!state.collapsed;

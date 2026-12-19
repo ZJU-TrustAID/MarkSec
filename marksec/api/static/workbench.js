@@ -663,7 +663,7 @@
     byId('mode-preset').classList.toggle('active',preset); byId('mode-live').classList.toggle('active',!preset);
     byId('mode-preset').disabled=state.running; byId('mode-live').disabled=state.running;
     byId('env-card').hidden=preset; byId('prompt-form').hidden=false;
-    byId('env-card').querySelectorAll('input,select,button').forEach(node => { if(node.id!=='ec-idle-minutes')node.disabled=state.running; });
+    byId('env-card').querySelectorAll('input,select,button').forEach(node => { if(node.id!=='ec-idle-minutes'&&node.id!=='refresh-gpus')node.disabled=state.running; });
     const unloadButton=byId('mode-unload');
     unloadButton.hidden=state.mode!=='live'||!modelStatus||Number(modelStatus.idle_unload_minutes)<=0;
     if(state.mode==='live'&&modelStatus&&Number(modelStatus.idle_unload_minutes)>0){
