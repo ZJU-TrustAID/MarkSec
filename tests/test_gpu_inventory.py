@@ -14,6 +14,7 @@ CARDS = "00000000:38:00.0, GPU-b123, L40, 0, 1024\n00000000:16:00.0, GPU-a123, A
     ("", []), ("-1", []), ("0,-1,1", ["A100"]),
 ])
 def test_visible_order(monkeypatch, mask, names):
+    monkeypatch.setattr("sys.platform", "linux")
     monkeypatch.delenv("CUDA_VISIBLE_DEVICES", raising=False)
     if mask is not None:
         monkeypatch.setenv("CUDA_VISIBLE_DEVICES", mask)
@@ -30,6 +31,24 @@ def test_visible_order(monkeypatch, mask, names):
 
 
 def test_timeout(monkeypatch):
+    monkeypatch.setattr("sys.platform", "linux")
     monkeypatch.delenv("CUDA_VISIBLE_DEVICES", raising=False)
     with patch("subprocess.run", side_effect=subprocess.TimeoutExpired("nvidia-smi", 5)):
         assert inventory() == {"gpus": [], "mps": False, "warning": "probe_failed"}
+
+
+def test_apple_silicon_without_torch_or_cuda(monkeypatch):
+    monkeypatch.setattr("sys.platform", "darwin")
+    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "-1")
+    inventory.__globals__["apple_silicon"].cache_clear()
+    with patch("platform.machine", return_value="arm64"), patch("subprocess.run") as run:
+        assert inventory() == {"gpus": [], "mps": True}
+        run.assert_not_called()
+    inventory.__globals__["apple_silicon"].cache_clear()
+
+
+def test_no_nvidia_utility(monkeypatch):
+    monkeypatch.setattr("sys.platform", "linux")
+    monkeypatch.delenv("CUDA_VISIBLE_DEVICES", raising=False)
+    with patch("subprocess.run", side_effect=FileNotFoundError):
+        assert inventory() == {"gpus": [], "mps": False}

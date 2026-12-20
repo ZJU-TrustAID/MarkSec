@@ -202,7 +202,7 @@
     var hubCopy = !!hubCommon && (recopy === "reset" || recopy === "restart" || !saved.roles);
     var st = {
       env: Object.assign({ device: "auto", dtype: "auto", seed: 0 }, hubCopy ? {
-        device: hubCommon.device || "auto",
+        device: hubCommon.preferMps ? "mps" : hubCommon.device || "auto",
         dtype: hubCommon.dtype || "auto",
         seed: hubCommon.seed !== undefined && hubCommon.seed !== null ? hubCommon.seed : 0,
       } : (saved.env || {})),
@@ -277,12 +277,12 @@
     var gpus = info.gpus;
     var en = document.documentElement.lang.toLowerCase().indexOf("en") === 0;
     var label = gpus.length ? tr("envcard.device.auto") :
-      info.mps ? "auto (Apple MPS)" : "auto (CPU)";
-    if (info.warning === "probe_failed") label = en ? "auto (device detection failed)" : "auto（设备检测失败）";
+      info.mps ? "auto (Apple GPU)" : (en ? "auto (runtime selection)" : "auto（运行时选择）");
+    if (info.warning === "probe_failed") label = en ? "auto (runtime selection)" : "auto（运行时选择）";
     if (info.warning === "cuda_unavailable") label += en ? " · CUDA unavailable" : " · CUDA 不可用";
     select.appendChild(h("option", { value: "auto", text: label }));
     select.appendChild(h("option", { value: "cpu", text: "cpu" }));
-    if (info.mps) select.appendChild(h("option", { value: "mps", text: "mps (Apple MPS)" }));
+    if (info.mps) select.appendChild(h("option", { value: "mps", text: en ? "mps (Apple GPU, checked at runtime)" : "mps（Apple GPU，运行时验证）" }));
     gpus.forEach(function (gpu) {
       var free = gpu.memory_free_mb == null ? "—" : (gpu.memory_free_mb / 1024).toFixed(1);
       var total = gpu.memory_total_mb == null ? "—" : (gpu.memory_total_mb / 1024).toFixed(1);
@@ -324,7 +324,7 @@
       if (cfg.onDevices) cfg.onDevices(null);
     }
     var controller = new AbortController();
-    var timer = setTimeout(function () { controller.abort(); }, 35000);
+    var timer = setTimeout(function () { controller.abort(); }, 10000);
     var info;
     try {
       var response = await request("api/devices", { cache: "no-store", signal: controller.signal });
@@ -360,7 +360,7 @@
     updateDeviceSelect();
     if (cfg.devices.warning === "probe_failed") {
       els.deviceStatus.hidden = false;
-      els.deviceStatus.append(en ? "Device detection failed. " : "设备检测失败。", h("button", {
+      els.deviceStatus.append(en ? "Device list unavailable. Selection preserved. " : "设备列表暂不可用，已保留当前选择。", h("button", {
         type: "button", class: "ec-btn", text: en ? "Retry" : "重新检测", onclick: function () { detectDevices(); }
       }));
     }

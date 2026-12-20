@@ -56,8 +56,10 @@ class ToolkitEngine:
             self.device = str(self.model.device)
             return
         device = self.settings.device
+        mps = getattr(torch.backends, 'mps', None)
+        if device == 'mps' and not (mps and mps.is_available()):
+            raise RuntimeError('Apple MPS is unavailable in this PyTorch environment. Select auto or CPU.')
         if device == 'auto':
-            mps = getattr(torch.backends, 'mps', None)
             device = 'mps' if mps and mps.is_available() else 'cpu'
             if torch.cuda.is_available():
                 free = [torch.cuda.mem_get_info(i)[0] for i in range(torch.cuda.device_count())]

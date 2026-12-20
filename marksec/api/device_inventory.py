@@ -1,7 +1,26 @@
-"""Query physical NVIDIA GPUs without starting a Python worker or loading torch."""
+"""Identify Apple Silicon and visible NVIDIA GPUs without starting a Python worker or loading torch."""
 import csv
+from functools import lru_cache
 import os
+import platform
 import subprocess
+import sys
+
+
+@lru_cache(maxsize=1)
+def apple_silicon() -> bool:
+    """Hardware hint only. Check PyTorch MPS in the model process."""
+    if platform.machine().lower() == "arm64":
+        return True
+    # Python under Rosetta reports x86_64 on Apple Silicon.
+    try:
+        result = subprocess.run(
+            ["/usr/sbin/sysctl", "-in", "sysctl.proc_translated"],
+            capture_output=True, text=True, timeout=1, check=True,
+        )
+        return result.stdout.strip() == "1"
+    except (OSError, subprocess.SubprocessError):
+        return False
 
 
 def _visible(cards, mask):
@@ -30,6 +49,8 @@ def _visible(cards, mask):
 
 
 def inventory():
+    if sys.platform == "darwin":
+        return {"gpus": [], "mps": apple_silicon()}
     mask = os.getenv("CUDA_VISIBLE_DEVICES")
     if mask in ("", "-1"):
         return {"gpus": [], "mps": False}
@@ -48,5 +69,8 @@ def inventory():
             gpus.append(dict(index=index, name=name, memory_free_mb=free,
                              memory_total_mb=total, memory_used_mb=used))
         return {"gpus": gpus, "mps": False}
+    except FileNotFoundError:
+        # CPU-only machines normally have no NVIDIA utility.
+        return {"gpus": [], "mps": False}
     except (OSError, subprocess.SubprocessError, ValueError, csv.Error, IndexError):
         return {"gpus": [], "mps": False, "warning": "probe_failed"}

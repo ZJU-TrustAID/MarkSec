@@ -207,3 +207,10 @@ def test_sa_rejects_unsupported_combination_before_loading(engine, monkeypatch):
         'prompt': 'test', 'watermark': 'UW', 'attack': 'SA',
     })
     assert response.status_code == 422
+
+
+def test_unavailable_explicit_mps_fails_before_model_load(monkeypatch):
+    monkeypatch.setattr(torch.backends.mps, "is_available", lambda: False)
+    engine = ToolkitEngine(Settings(model_id="offline-unit-test-model", device="mps"))
+    with pytest.raises(RuntimeError, match="Apple MPS"):
+        engine._load()
