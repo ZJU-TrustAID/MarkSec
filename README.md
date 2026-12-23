@@ -1,5 +1,7 @@
 # MarkSec：文本水印工具包
 
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-167E82)](LICENSE)
+
 [English](README.en.md)
 
 MarkSec 是《可信大模型·模型篇》第七章配套工具包，提供文本水印生成、检测与擦除。代码调用支持命令行和 Python；在线工作台提供预设回放与实时模型两种模式。论文相关的原仓库见 [MarkSec-Paper](https://github.com/ZJU-TrustAID/MarkSec-Paper)。

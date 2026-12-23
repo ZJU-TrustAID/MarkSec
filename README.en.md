@@ -1,5 +1,7 @@
 # MarkSec: Text Watermarking Toolkit
 
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-167E82)](LICENSE)
+
 [中文](README.md)
 
 MarkSec accompanies Chapter 7 of *Trustworthy LLMs: Models*. It provides text watermark generation, detection and scrubbing through a Python API, a CLI, and an interactive workbench. The original research repository is [MarkSec-Paper](https://github.com/ZJU-TrustAID/MarkSec-Paper).
