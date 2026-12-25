@@ -895,4 +895,34 @@
   initEnvironment().catch(error => setFeedback(t("error.environment_load")+error.message));
   render();refreshStatus();
   setInterval(()=>{if(state.mode==='live')refreshStatus();},5000);
+  // Keep native scrolling inside the panel. At an edge, pass the unused
+  // part of this wheel event to the page without waiting for a new gesture.
+  function scrollPastPanel(event) {
+    if (!event.cancelable || event.defaultPrevented || event.ctrlKey || event.shiftKey ||
+        Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+    const panel = event.currentTarget;
+    if (event.target.closest('textarea, select')) return;
+
+    const unit = event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? panel.clientHeight :
+      event.deltaMode === WheelEvent.DOM_DELTA_LINE ? parseFloat(getComputedStyle(panel).lineHeight) || 16 : 1;
+    const delta = event.deltaY * unit;
+    const max = panel.scrollHeight - panel.clientHeight;
+    if (max <= 0 || !['auto', 'scroll'].includes(getComputedStyle(panel).overflowY)) return;
+    const edge = delta > 0 ? max : 0;
+    const remaining = edge - panel.scrollTop;
+    if (Math.abs(delta) <= Math.abs(remaining)) return;
+
+    // Leave scrolling beyond the page to the browser or embedding frame.
+    const page = document.scrollingElement;
+    if (!remaining && (delta < 0 ? page.scrollTop <= 0 :
+        page.scrollTop + page.clientHeight >= page.scrollHeight - 1)) return;
+
+    event.preventDefault();
+    if (remaining) panel.scrollTop = edge;
+    window.scrollBy({ top: delta - remaining, behavior: 'instant' });
+  }
+
+  document.querySelectorAll('#conversation, #method-categories, #method-params').forEach(panel => {
+    panel.addEventListener('wheel', scrollPastPanel, { passive: false });
+  });
 })();
