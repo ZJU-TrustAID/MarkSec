@@ -236,7 +236,7 @@
   .method-category h3 { margin-bottom:4px; }
   .method-options>.choice { gap:2px;padding:6px 10px; }
 }
-.params-panel .method-settings { flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;border:0;padding:0;margin:0; }
+.params-panel .method-settings { flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior-x:contain;border:0;padding:0;margin:0; }
 .params-panel .method-actions { margin-top:auto;padding-top:12px; }
 .detection-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start; }
 .detection-panel { min-height:200px!important; }
@@ -308,7 +308,7 @@
   .method-panel { display:flex;flex-direction:column;min-height:0;max-height:calc(var(--dialogue-height, 60dvh) - 164px); }
   .method-panel .panel-head,.method-panel .param-tabs,.method-panel .feedback { flex:0 0 auto; }
   .method-panel .param-tabs { margin-bottom:8px; }
-  #method-categories { flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain; }
+  #method-categories { flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior-x:contain; }
   .params-panel .panel-head,.params-panel .method-actions { flex:0 0 auto; }
 }
 
