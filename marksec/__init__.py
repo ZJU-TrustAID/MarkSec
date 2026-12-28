@@ -1,6 +1,6 @@
 """Reader-facing interface for the interactive MarkSec methods."""
 
-__version__ = '1.0.3'
+__version__ = '1.0.0'
 
 from .toolkit import Report, Watermarker
 
