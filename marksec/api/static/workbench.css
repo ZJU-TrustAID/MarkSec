@@ -9,7 +9,7 @@
   button:focus-visible,textarea:focus-visible,input:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
   .shell { max-width:1480px; margin:auto; padding:16px 44px 24px; }
   .topline { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-bottom:16px; }
-  .panel-number { font:400 12px/1.4 ui-monospace,SFMono-Regular,monospace; color:#97a39b; margin-right:7px; }
+  .panel-number { font:650 12px/1.5 "SFMono-Regular",ui-monospace,monospace; color:#97a39b; margin-right:7px; }
   h1 { margin:3px 0 0; font-size:24px; line-height:1.2; } .topline p { margin:0; color:var(--muted); }
   .panel { border:1px solid var(--line); border-radius:8px; background:var(--panel); }
   .board { display:grid; grid-template-columns:minmax(0,1fr) 320px; grid-template-rows:auto auto; gap:14px; margin-top:14px; align-items:stretch; }
@@ -122,8 +122,9 @@
   .method-trigger:focus-visible,.choice:focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
   .method-trigger:disabled { opacity:.6; }
   #feedback { overflow-wrap:anywhere; }
-  @media (max-width:900px) { .shell { padding:16px 20px; } .board { grid-template-columns:minmax(0,1fr) 300px; } .result-grid { grid-template-columns:280px minmax(0,1fr); } }
-  @media (max-width:700px) { .shell { padding:12px; } .result-grid { grid-template-columns:1fr; } }
+  @media (max-width:900px) { .board { grid-template-columns:minmax(0,1fr) 300px; } .result-grid { grid-template-columns:280px minmax(0,1fr); } }
+  @media (max-width:860px) { .shell { padding:20px 18px; } }
+  @media (max-width:700px) { .result-grid { grid-template-columns:1fr; } }
   @media (prefers-reduced-motion:reduce) { .method-drawer { animation:none; } }
 
 /* Mode bar copied from HalluLLM/web_demo/static/real.css. */
@@ -131,14 +132,14 @@
   display:flex;
   flex-wrap:wrap;
   align-items:center;
-  gap:8px 10px;
+  gap:9px;
   margin-bottom:14px;
-  padding:10px 14px;
+  padding:10px 14px 10px 16px;
   border:1px solid var(--line);
   background:#fdfdfa;
   border-radius:8px;
 }
-.mode-tabs-label { position:static; display:flex; align-items:center; flex:0 0 auto; white-space:nowrap; transform:none; color:var(--deep-2); font-weight:650; font-size:14px; }
+.mode-tabs-label { position:static; flex:0 0 auto; white-space:nowrap; transform:none; color:var(--deep-2); font-weight:650; font-size:14px; }
 .mode-tab { display:flex; align-items:center; flex:0 0 auto; gap:6px; padding:8px 15px; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:8px; font-size:13px; line-height:1.3; white-space:nowrap; cursor:pointer; transition:border-color 140ms ease,background 140ms ease; }
 .mode-tab:hover { border-color: var(--green); }
 .mode-tab small { color: var(--muted); font-size: 10.5px; margin-left: 3px; }
@@ -153,7 +154,7 @@
   .mode-tab small { display: none; }
 }
 
-.mode-tabs-label .tab-no { margin-right:7px; font-size:12px; color:#97a39b; font-family:ui-monospace,SFMono-Regular,monospace; }
+.mode-tabs-label .tab-no { margin-right:7px; font-size:12px; color:#97a39b; font-family:"SFMono-Regular",ui-monospace,monospace; }
 
 .mode-tabs + #env-card[hidden] + .board { margin-top:0; }
 
@@ -182,7 +183,6 @@
 
 /* Essential controls only; subordinate actions stay with their section. */
 .mode-tabs { flex-wrap:wrap; }
-.dialogue>.panel-head { align-items:center; }
 .method-trigger { min-height:44px; }
 .rd-empty-title { font-size:18px; }
 #prompt { min-width:0;overflow-y:hidden; }
@@ -283,7 +283,8 @@
 @media (min-width:701px) and (hover:hover) and (pointer:fine) {
   .method-options>.watermark-choice>small { display:none; }
 }
-.method-actions { display:flex;justify-content:flex-end;margin-top:12px; }
+/* Keep the action clear of the fixed version badge. */
+.method-actions { display:flex;justify-content:flex-start;margin-top:12px; }
 .method-actions .primary { min-width:0;padding:7px 13px;font-size:12px; }
 .method-actions .primary[disabled] { opacity:.48; }
 .result-tabs { margin:0 0 8px; }
@@ -303,7 +304,7 @@
 
 
 /* Keep the chat aligned to the visible viewport. The right column shares its height. */
-@media (min-width:1081px) {
+@media (min-width:901px) {
   .board { height:var(--dialogue-height, 60dvh);grid-template-rows:minmax(0,max-content) minmax(0,1fr); }
   .method-panel { display:flex;flex-direction:column;min-height:0;max-height:calc(var(--dialogue-height, 60dvh) - 164px); }
   .method-panel .panel-head,.method-panel .param-tabs,.method-panel .feedback { flex:0 0 auto; }
@@ -313,7 +314,7 @@
 }
 
 /* When the columns cannot fit, keep chat first and let the page scroll naturally. */
-@media (max-width:1080px) {
+@media (max-width:900px) {
   .board { height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto; }
   .board > .dialogue,.board > .method-panel,.board > .params-panel { grid-column:auto;grid-row:auto; }
   .dialogue { min-height:0;height:var(--dialogue-height, 60dvh);max-height:none;align-self:stretch; }
@@ -325,3 +326,9 @@
 .board.is-compact > .method-panel { max-height:none; }
 .board.is-compact #method-categories { overflow:visible; }
 .board.is-compact #conversation { min-height:0;max-height:none; }
+
+.detection-column .principle-head { flex-wrap:wrap;row-gap:4px; }
+.principle-links { display:flex;flex-wrap:wrap;gap:2px 12px;margin-left:auto; }
+.principle-links a { display:inline-flex;align-items:center;gap:3px;min-height:24px;color:var(--green);font-size:12px;font-weight:600;text-decoration:none; }
+.principle-links i { font-style:normal; }
+.principle-links a:hover,.principle-links a:focus-visible { text-decoration:underline;text-underline-offset:3px; }

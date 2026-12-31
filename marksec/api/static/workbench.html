@@ -28,7 +28,7 @@
       <div id="conversation" class="rd-msglist" aria-live="polite"></div>
       <div id="prompt-form" class="rd-inputbar">
         <button class="rd-plus" id="prompt-presets" type="button" aria-label="" data-text-aria-label="prompt.choose_aria" aria-expanded="false" aria-controls="prompt-popover">+</button>
-        <textarea id="prompt" rows="1" maxlength="4096" aria-label="" data-text-aria-label="prompt.input_aria" placeholder="" data-text-placeholder="prompt.placeholder_live"></textarea>
+        <textarea disabled readonly id="prompt" rows="1" maxlength="4096" aria-label="" data-text-aria-label="prompt.input_aria" placeholder="" data-text-placeholder="prompt.choose_plus"></textarea>
         <button id="cancel" type="button" class="rd-send" aria-label="" data-text-aria-label="action.stop" hidden>■</button>
         <button id="run" type="button" class="rd-send" aria-label="" data-text-aria-label="action.send"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4m0 0-5 5m5-5 5 5" /></svg></button>
         <div id="prompt-popover" class="rd-popover" hidden><div class="composer-menu-head"><p class="rd-popover-title" data-text="prompt.presets_title"></p></div><div id="prompt-preset-list"></div></div>
@@ -50,9 +50,9 @@
     </section>
 
   </div>
-  <details id="run-log" class="panel run-log" aria-labelledby="run-log-title">
+  <details hidden id="run-log" class="panel run-log" aria-labelledby="run-log-title">
     <summary class="run-log-summary">
-      <span class="panel-head"><span class="panel-number" data-step-preset="05" data-step-live="06">05</span><h2 id="run-log-title" data-text="runlog.title"></h2></span>
+      <span class="panel-head"><span class="panel-number">06</span><h2 id="run-log-title" data-text="runlog.title"></h2></span>
       <span id="run-log-status" class="run-log-status" role="status" data-text="runlog.idle"></span>
       <span id="run-log-elapsed" class="run-log-elapsed" role="timer" aria-live="off" hidden>0s</span>
       <svg class="run-log-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg>
@@ -60,7 +60,7 @@
     <p id="run-log-empty" class="run-log-empty" data-text="runlog.empty"></p>
     <ol id="run-log-list" class="run-log-list" role="log" aria-live="polite" aria-relevant="additions text"></ol>
   </details>
-  <div id="results" class="result-grid"><section class="panel" aria-labelledby="output-title"><div class="result-head"><div class="panel-head"><span class="panel-number" data-step-preset="06" data-step-live="07">06</span><h2 id="output-title" data-text="output.title"></h2></div></div><div id="token-output" class="output-comparison"><article id="watermarked-output" class="output-column watermarked-output"></article><article class="output-column scrubbed-output"><div id="result-tabs" class="tabs result-tabs" role="tablist" aria-label="" data-text-aria-label="output.tabs"></div><div id="scrubbed-output-content"></div></article></div></section><section class="panel detection-panel" aria-labelledby="viz-title"><div class="panel-head"><span class="panel-number" data-step-preset="07" data-step-live="08">07</span><h2 id="viz-title" data-text="detection.title"></h2></div><div id="detection-columns" class="detection-grid"></div></section></div>
+  <div id="results" class="result-grid"><section class="panel" aria-labelledby="output-title"><div class="result-head"><div class="panel-head"><span class="panel-number" data-step-preset="05" data-step-live="07">05</span><h2 id="output-title" data-text="output.title"></h2></div></div><div id="token-output" class="output-comparison"><article id="watermarked-output" class="output-column watermarked-output"></article><article class="output-column scrubbed-output"><div id="result-tabs" class="tabs result-tabs" role="tablist" aria-label="" data-text-aria-label="output.tabs"></div><div id="scrubbed-output-content"></div></article></div></section><section class="panel detection-panel" aria-labelledby="viz-title"><div class="panel-head"><span class="panel-number" data-step-preset="06" data-step-live="08">06</span><h2 id="viz-title" data-text="detection.title"></h2></div><div id="detection-columns" class="detection-grid"></div></section></div>
 </main>
 <script src="assets/lang/shared.js"></script>
 <script src="assets/lang/zh.js"></script>

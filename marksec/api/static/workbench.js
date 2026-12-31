@@ -1,9 +1,21 @@
 (() => {
   'use strict';
   const byId = id => document.getElementById(id);
+  const draftKey = mode => 'marksec.unsent.' + mode + '.v1';
+  function readUnsent(mode) {
+    try { return sessionStorage.getItem(draftKey(mode)) || ''; } catch { return ''; }
+  }
+  function saveUnsent(mode, value) {
+    try {
+      if(value) sessionStorage.setItem(draftKey(mode), value);
+      else sessionStorage.removeItem(draftKey(mode));
+    } catch {}
+  }
   const IDLE_KEY = 'envcard.marksec.idle.v1';
   const replayKey = language => 'marksec.replay.'+language+'.v1';
   if (/[?&]reset=1(?:&|$)/.test(location.search)) {
+    saveUnsent('live','');
+    saveUnsent('preset','');
     try {
       localStorage.removeItem(IDLE_KEY);
       localStorage.removeItem('marksec.draft.v1');
@@ -25,11 +37,11 @@
   const make = (tag, className = '', value) => { const node = document.createElement(tag); node.className = className; if (value != null) text(node, value); return node; };
   const state = {
     mode:'preset', examples:[], replays:[], principles:[], replayKind:'record', replayCache:new Map(), loadingReplay:false, replayPartial:null,
-    example:'whales', language:'zh', focus:'defense', open:null, principleThreshold:{}, pendingRecordId:null,
-    conversations:[], selectedConversationId:null,
-    preset:{defense:'KGW', attack:'LLMP', prompt:''}, result:null, activeVariant:0, activeResultTab:'watermarked', capabilities:null,
+    example:'whales', language:'zh', open:null, principleThreshold:{}, pendingRecordId:null,
+    conversations:[],
+    preset:{selectedConversationId:null,focus:'defense',defense:'KGW', attack:'LLMP', prompt:''}, result:null, activeVariant:0, activeResultTab:'watermarked', capabilities:null,
     running:false, operation:null, controller:null, followReply:true, environmentReady:false, configError:'',
-    live:{defense:'KGW', attack:'LLMP', prompt:'', promptSource:'empty', result:null, partial:null,
+    live:{selectedConversationId:null,focus:'defense',defense:'KGW', attack:'LLMP', prompt:'', promptSource:'empty', result:null, partial:null,
       defenses:{KGW:{gamma:.5,delta:2,z_threshold:4,max_new_tokens:512}, Unigram:{gamma:.5,delta:2,z_threshold:4,max_new_tokens:512}, SynthID:{ngram_len:5,z_threshold:3,max_new_tokens:512}, UW:{context_length:5,p_threshold:.0005,max_new_tokens:512}},
       attacks:{LLMP:{attack_temperature:.7,attack_top_p:.9,attack_max_new_tokens:512}, SIRA:{self_information_threshold:30,attack_max_new_tokens:128}, SA:{k_top_tokens:10,alpha_smoothness:1,confidence_norm_samples:32}}},
   };
@@ -40,10 +52,11 @@
     SIRA:['SIRA',t("attack.sira.description")], SA:['SA',t("attack.sa.description")],
   };
   const selection = () => state.mode === 'preset' ? state.preset : state.live;
+  const isBusy = () => state.running || state.loadingReplay;
   const visibleConversations = () => state.conversations.filter(item=>item.mode===state.mode);
   function selectedConversation() {
     const items=visibleConversations();
-    return items.find(item=>item.id===state.selectedConversationId) || items.at(-1) || null;
+    return items.find(item=>item.id===selection().selectedConversationId) || items.at(-1) || null;
   }
   const currentWatermark = () => selectedConversation()?.result?.watermark?.type || selection().defense;
   const compatible = () => selection().attack !== 'SA' || ['KGW','Unigram'].includes(currentWatermark());
@@ -85,8 +98,10 @@
     if(['whales','watermark','retrieval','privacy'].includes(saved.example))state.example=saved.example;
   }} catch {}
   state.language=lang();
+  state.live.prompt=readUnsent('live');
+  if(state.live.prompt)state.live.promptSource='typed';
   renderLangToggle('lang-toggle');
-  function currentSnapshot() {
+  function currentSnapshot({generationOnly=false}={}) {
     if(state.mode==='preset') {
       if(isPrinciple())throw new Error(t("error.export_principle"));
       const config=selectedConversation()?.result?.experiment_config || selectedPreset()?.experiment_config;
@@ -94,13 +109,14 @@
       const snapshot=JSON.parse(JSON.stringify(config));snapshot.common=snapshot.common||{};snapshot.common.lang=state.language;return snapshot;
     }
     if(!state.environmentReady)throw new Error(t("error.environment_not_ready"));
-    return MarksecExperiments.snapshot(state.live,EnvCard.state());
+    const live=generationOnly ? {...state.live,attack:'none'} : state.live;
+    return MarksecExperiments.snapshot(live,EnvCard.state());
   }
   function sendSnapshot(requestId=null) {
     if(window.parent===window)return;
     let config=null,error='';try{config=currentSnapshot();}catch(exc){error=exc.message;}
     window.parent.postMessage({type:'marksec-experiment-snapshot',requestId,config,error,mode:state.mode,
-      replayKind:state.replayKind,running:state.running},location.origin);
+      replayKind:state.replayKind,running:isBusy()},location.origin);
   }
   window.addEventListener('message',event=>{
     if(event.source===window.parent&&event.origin===location.origin&&event.data?.type==='marksec-request-snapshot')sendSnapshot(event.data.requestId);
@@ -128,9 +144,9 @@
   // Only store references to completed recordings, never live prompts or model output.
   function persistReplay() {
     if(state.mode!=='preset')return;
-    const rounds=visibleConversations().slice(-20).map(item=>({
+    const rounds=visibleConversations().map(item=>({
       id:item.replayId, attacks:Object.keys(item.attacks), activeTab:item.activeTab,
-      selected:item.id===state.selectedConversationId
+      selected:item.id===selection().selectedConversationId
     }));
     try { localStorage.setItem(replayKey(state.language),JSON.stringify(rounds)); } catch {}
   }
@@ -139,7 +155,7 @@
     try { rounds=JSON.parse(localStorage.getItem(replayKey(state.language))); } catch { return; }
     if(!Array.isArray(rounds))return;
     const restored=[];
-    for(const saved of rounds.slice(-20)) {
+    for(const saved of rounds) {
       try {
         const recording=await getReplay(saved.id);
         if(!recording || recording.language!==state.language || !saved.id.endsWith('-none'))continue;
@@ -150,11 +166,11 @@
           try { item.attacks[method]=await replayAttack(item,method); } catch { /* Recording removed. */ }
         }
         if(Object.hasOwn(item.attacks,saved.activeTab))item.activeTab=saved.activeTab;
-        if(saved.selected&&state.mode==='preset'&&!visibleConversations().length)state.selectedConversationId=item.id;
+        if(saved.selected&&!state.conversations.some(item=>item.mode==='preset'))state.preset.selectedConversationId=item.id;
         restored.push(item);
       } catch { /* Skip unavailable recordings independently. */ }
     }
-    state.conversations.unshift(...restored);
+    state.conversations=restored.concat(state.conversations);
   }
   function replayConversation(item) {
     const base=item?.variants?.[0];
@@ -196,10 +212,12 @@
       if(serial!==replaySerial||state.mode!=='preset')return;
       if(!isPrinciple()) {
         state.conversations.push(replayConversation(item));
-        state.selectedConversationId=null;
+        selection().selectedConversationId=null;
         persistReplay();
       }
       else state.result=item;
+      state.preset.prompt='';
+      saveUnsent('preset','');
       state.replayPartial=null;setFeedback('');
     }catch(error){if(serial===replaySerial)setFeedback(error.message);}
     finally{if(serial===replaySerial){state.loadingReplay=false;render();}}
@@ -288,7 +306,7 @@
   function positionMenu() {}
   function choice(title, detail, pressed, click, badge) {
     const node = make('button','choice'); node.type = 'button'; node.setAttribute('aria-pressed',String(pressed));
-    node.disabled = state.running; node.append(make('strong','',title),make('small','',detail));
+    node.disabled = isBusy(); node.append(make('strong','',title),make('small','',detail));
     if (badge) node.append(make('em','',badge));
     node.addEventListener('click',click); return node;
   }
@@ -319,18 +337,19 @@
     const candidates=state.replays.filter(r=>r.language===state.language&&r.watermark===state.preset.defense&&r.attack==='none');
     if(!candidates.some(r=>r.example_id===state.example)) {
       const preferred=['watermark','retrieval','privacy','whales'].map(id=>candidates.find(r=>r.example_id===id)).find(Boolean);
-      if(preferred){state.example=preferred.example_id;state.preset.prompt=state.examples.find(item=>item.id===state.example)?.summary||state.examples.find(item=>item.id===state.example)?.prompt||'';}
+      if(preferred){state.example=preferred.example_id;if(state.preset.prompt)state.preset.prompt=state.examples.find(item=>item.id===state.example)?.summary||state.examples.find(item=>item.id===state.example)?.prompt||'';}
     }
   }
   function chooseMethod(kind,name) {
-    selection()[kind] = name; state.focus = kind; closeMenus(true); state.activeVariant = 0;
+    if(isBusy())return;
+    selection()[kind] = name; selection().focus = kind; closeMenus(true); state.activeVariant = 0;
     if (state.mode === 'preset'&&kind==='defense') {ensureReplayExample();loadReplay();return;}
     setFeedback(compatible() ? '' : t("error.sa.unsupported")); render();
   }
   function renderMethods() {
-    if(state.focus==='attack')ensureScrubbingSelection();
+    if(selection().focus==='attack')ensureScrubbingSelection();
     hideWatermarkTooltip();
-    const current=selection(),kind=state.focus,area=byId('method-categories');area.replaceChildren();
+    const current=selection(),kind=selection().focus,area=byId('method-categories');area.replaceChildren();
     const groups=kind==='defense' ? [
       [t("method.group.green_red"),[['KGW',t("method.kgw.short")],['Unigram',t("method.unigram.short")]]],
       [t("method.group.uw"),[['UW','δ-reweight']]],
@@ -362,7 +381,7 @@
           button.addEventListener('focus',()=>{if(button.matches(':focus-visible'))showWatermarkTooltip(button);});
           button.addEventListener('blur',()=>{if(!button.matches(':hover'))hideWatermarkTooltip();});
         }
-        button.disabled=state.running||!available;
+        button.disabled=isBusy()||!available;
         if(!available)button.title=!supported?t("error.sa.tooltip"):t("replay.none_selected");
         options.append(button);
       }
@@ -370,25 +389,26 @@
     }
   }
   function useExample(id) {
-    if (state.running) return;
+    if (isBusy()) return;
     state.example = id; state.activeVariant = 0;
     if (state.mode === 'preset') {state.preset.prompt=exampleContent()?.summary||exampleContent()?.prompt||'';loadReplay();}
     else { state.live.prompt = exampleContent()?.summary||exampleContent()?.prompt||''; state.live.promptSource='example'; invalidateLive(); }
     byId('prompt-popover').hidden = true; byId('prompt-presets').setAttribute('aria-expanded','false');
-    render(); byId('prompt').focus();
+    saveUnsent(state.mode,state.mode==='preset'?id:state.live.prompt);
+    render(); byId(state.mode==='preset'?'run':'prompt').focus();
   }
   function renderExamples() {
     byId('prompt-preset-list').replaceChildren();
     for (const item of state.examples) {
       if(state.mode==='preset'&&!state.replays.some(r=>r.example_id===item.id&&r.language===state.language&&r.watermark===state.preset.defense&&r.attack==='none'))continue;
-      const prompt = make('button','rd-popover-item'); prompt.type='button';prompt.disabled=state.running;
+      const prompt = make('button','rd-popover-item'); prompt.type='button';prompt.disabled=isBusy();
       prompt.append(make('strong','',item.title),make('span','',item.summary||item.prompt));
       prompt.addEventListener('click',() => useExample(item.id)); byId('prompt-preset-list').append(prompt);
     }
   }
   function chooseConversation(id) {
-    if(state.running)return;
-    state.selectedConversationId=state.selectedConversationId===id?null:id;
+    if(isBusy())return;
+    selection().selectedConversationId=selection().selectedConversationId===id?null:id;
     persistReplay();
     setFeedback('');render();
   }
@@ -399,17 +419,17 @@
     area.setAttribute('aria-busy',String(state.running||state.loadingReplay));
     if(!records.length&&!partial&&!state.replayPartial) {
       const welcome=make('div','rd-empty');
-      welcome.append(make('p','rd-empty-title',t("conversation.welcome")));
-      welcome.append(make('p','rd-empty-sub',t("conversation.welcome_sub")));
+      welcome.append(make('p','rd-empty-title',t(state.mode==='preset'?'conversation.preset_title':'conversation.welcome')));
+      welcome.append(make('p','rd-empty-sub',t(state.mode==='preset'?'conversation.preset_help':'conversation.welcome_sub')));
       area.append(welcome);
       return;
     }
     for(const item of records) {
       area.append(make('div','rd-msg user',item.prompt));
-      const manual=state.selectedConversationId===item.id;
-      const row=make('button','rd-msg-row rd-targetable');row.type='button';
+      const manual=selection().selectedConversationId===item.id;
+      const row=make('button','rd-msg-row rd-targetable');row.type='button';row.disabled=isBusy();
       row.classList.toggle('rd-picked',manual);
-      row.classList.toggle('rd-latest',!state.selectedConversationId&&latest?.id===item.id);
+      row.classList.toggle('rd-latest',!selection().selectedConversationId&&latest?.id===item.id);
       row.setAttribute('aria-pressed',String(selected?.id===item.id));
       row.setAttribute('aria-label',tf("conversation.pick_response",{method:item.result?.watermark?.type||''}));
       const pick=make('span','rd-pick');pick.setAttribute('aria-hidden','true');row.append(pick);
@@ -507,7 +527,7 @@
     } finally { reader.releaseLock(); }
   }
   function fieldsFor() {
-    if (state.focus==='defense') {
+    if (selection().focus==='defense') {
       const fields=state.live.defense==='UW' ? [['context_length',t("param.context_tokens"),1,32,1],['p_threshold',t("param.p_threshold"),.0001,.1,.0001]]
         : state.live.defense==='SynthID' ? [['ngram_len',t("param.ngram_length"),2,8,1],['z_threshold',t("param.detection_threshold"),0,10,.1]]
         : [['gamma',t("param.green_fraction"),.01,.99,.01],['delta',t("param.bias_delta"),0,10,.1],['z_threshold',t("param.detection_threshold"),0,10,.1]];
@@ -526,7 +546,7 @@
   }
   function updateScrubbingAction() {
     const wrapper=byId('scrubbing-actions'),button=byId('run-attack');
-    const active=state.focus==='attack'&&!isPrinciple();
+    const active=selection().focus==='attack'&&!isPrinciple();
     wrapper.hidden=!active;
     const target=selectedConversation(),method=selection().attack;
     const hintWrapper=byId('scrubbing-tab-wrap');
@@ -540,17 +560,17 @@
     text(button,state.operation==='attack'?t("action.attacking"):t("action.attack_selected"));
   }
   function renderParams() {
-    if(isPrinciple())state.focus='defense';
+    if(isPrinciple())selection().focus='defense';
     byId('attack-params-tab').hidden=isPrinciple();
     byId('scrubbing-tab-wrap').hidden=isPrinciple();
-    byId('defense-params-tab').setAttribute('aria-pressed',String(state.focus==='defense'));
-    byId('attack-params-tab').setAttribute('aria-pressed',String(state.focus==='attack'));
+    byId('defense-params-tab').setAttribute('aria-pressed',String(selection().focus==='defense'));
+    byId('attack-params-tab').setAttribute('aria-pressed',String(selection().focus==='attack'));
     const area=byId('method-params'); area.replaceChildren();
     if (state.mode==='preset') {
       const item=selectedPreset(); if (!item) { area.setAttribute('aria-busy','true');return; }
       area.removeAttribute('aria-busy');
       if(!isPrinciple()) {
-        if(state.focus==='attack') {
+        if(selection().focus==='attack') {
           const entries=[[t("param.erasure_method"),erasures[state.preset.attack]?.[0]||state.preset.attack],[t("param.source"),t("param.fixed_example")]];
           const facts=make('dl','preset-facts');for(const [name,value] of entries){const row=make('div');row.append(make('dt','',name),make('dd','',value));facts.append(row);}area.append(facts);return;
         }
@@ -558,12 +578,12 @@
         const titles={gamma:t("param.green_fraction"),delta:t("param.bias_delta"),z_threshold:t("param.detection_threshold"),ngram_len:t("param.ngram_length"),context_length:t("param.context_tokens"),p_threshold:t("param.p_threshold"),max_new_tokens:t("param.generation_length"),attack_temperature:t("param.temperature"),attack_top_p:'Top-p',attack_max_new_tokens:t("param.rewrite_length"),self_information_threshold:t("param.self_information"),k_top_tokens:'Top-k',alpha_smoothness:t("param.smoothing_plain"),confidence_norm_samples:t("param.calibration_samples")};
         const attackKeys=['attack_temperature','attack_top_p','attack_max_new_tokens','self_information_threshold','k_top_tokens','alpha_smoothness','confidence_norm_samples'];
         const facts=make('dl','preset-facts');
-        for(const [key,value] of Object.entries(p))if(titles[key]&&(state.focus==='attack'?attackKeys.includes(key):!attackKeys.includes(key))) {const row=make('div');row.append(make('dt','',titles[key]),make('dd','',value));facts.append(row);}
-        if(state.focus==='defense'){const row=make('div');row.append(make('dt','',t("param.seed")),make('dd','',item.experiment_config.common.seed));facts.append(row);}
+        for(const [key,value] of Object.entries(p))if(titles[key]&&(selection().focus==='attack'?attackKeys.includes(key):!attackKeys.includes(key))) {const row=make('div');row.append(make('dt','',titles[key]),make('dd','',value));facts.append(row);}
+        if(selection().focus==='defense'){const row=make('div');row.append(make('dt','',t("param.seed")),make('dd','',item.experiment_config.common.seed));facts.append(row);}
         area.append(facts);return;
       }
       const wm=item.watermark;
-      const entries=state.focus==='attack' ? [[t("method.erasure"),erasures[state.preset.attack][0]],[t("param.source"),t("param.fixed_example")]]
+      const entries=selection().focus==='attack' ? [[t("method.erasure"),erasures[state.preset.attack][0]],[t("param.source"),t("param.fixed_example")]]
         : wm.type==='UW' ? [[t("param.method"),'UW'],[t("param.reweighting"),wm.scheme],[t("param.context_tokens"),wm.context_length],[t("param.illustrative_s"),8]]
         : wm.type==='SynthID' ? [[t("param.method"),'SynthID'],[t("param.ngram_length"),wm.ngram_len],[t("param.key_layers"),wm.depth],[t("param.illustrative_threshold"),4]]
         : [[t("param.method"),wm.type],[t("param.green_fraction"),wm.gamma],[t("param.bias_delta"),wm.delta],[t("param.illustrative_threshold"),4]];
@@ -572,16 +592,16 @@
       const value=make('span','',input.value);threshold.append(input,value);area.append(threshold);
       input.addEventListener('input',()=>{text(value,input.value);for(const variant of state.result.variants){const d=variant.detection;d.threshold=Number(input.value);d.is_watermarked=(d.score_kind==='sum'?d.score_value:d.z_score)>d.threshold;}refreshScoreRows();});return;
     }
-    const fields=fieldsFor(), values=state.focus==='defense' ? state.live.defenses[state.live.defense] : state.live.attacks[state.live.attack];
+    const fields=fieldsFor(), values=selection().focus==='defense' ? state.live.defenses[state.live.defense] : state.live.attacks[state.live.attack];
     const grid=make('div','field-grid');
     for(const [key,title,min,max,step] of fields) {
       const labelNode=make('label','',title), input=make('input'); input.type='number'; input.min=min; input.max=max; input.step=step;
-      input.value=values[key]; input.disabled=state.running;
+      input.value=values[key]; input.disabled=isBusy();
       input.addEventListener('input',() => { values[key]=input.value==='' ? NaN : Number(input.value); invalidateLive(); setFeedback(''); persistDraft();sendSnapshot();updateScrubbingAction(); });
       labelNode.append(input); grid.append(labelNode);
     }
     area.append(grid);
-    if(state.live.attack==='SA' && state.focus==='attack') area.append(make('p','param-note',t("param.sa_calibration_note")));
+    if(state.live.attack==='SA' && selection().focus==='attack') area.append(make('p','param-note',t("param.sa_calibration_note")));
   }
   function resizePrompt() {
     const input=byId('prompt');input.style.overflowY='hidden';input.style.height='auto';
@@ -612,7 +632,7 @@
       board.style.removeProperty('grid-template-rows');
       const heightValue=targetHeight+'px';
       if(board.style.getPropertyValue('--dialogue-height')!==heightValue)board.style.setProperty('--dialogue-height',heightValue);
-      board.classList.toggle('is-compact',window.matchMedia('(min-width:1081px)').matches&&availableHeight<340);
+      board.classList.toggle('is-compact',availableHeight<340 || (state.mode==='live' && window.matchMedia('(max-width:1080px)').matches));
     });
   }
   const dialogueResizeObserver=typeof ResizeObserver==='function'?new ResizeObserver(syncDialogueHeight):null;
@@ -630,7 +650,7 @@
     const methods=Object.keys(target.attacks||{});
     if(!methods.includes(target.activeTab))target.activeTab=methods.at(-1)||null;
     for(const method of methods) {
-      const button=make('button','tab',method);button.type='button';button.setAttribute('role','tab');button.setAttribute('aria-label',tf("output.variant.erased",{method}));
+      const button=make('button','tab',method);button.type='button';button.disabled=isBusy();button.setAttribute('role','tab');button.setAttribute('aria-label',tf("output.variant.erased",{method}));
       button.setAttribute('aria-selected',String(target.activeTab===method));
       button.addEventListener('click',()=>{target.activeTab=method;persistReplay();renderResultPanel();});area.append(button);
     }
@@ -643,27 +663,27 @@
     const attacked=target?.activeTab?target.attacks[target.activeTab]:null;
     state.result=target?.result&&base?{...target.result,variants:attacked?[base,attacked]:[base]}:isPrinciple()?state.result:null;
     renderResultTabs(target);
+    const placeholder=key=>make('p','result-placeholder output-empty',t(key));
     if(!state.result) {
-      const placeholder=()=>make('p','result-placeholder output-empty',t("result.wait_output"));
-      byId('watermarked-output').replaceChildren(placeholder());
-      byId('scrubbed-output-content').replaceChildren(placeholder());
+      byId('watermarked-output').replaceChildren(placeholder('result.wait_watermarked'));
+      byId('scrubbed-output-content').replaceChildren(placeholder('result.wait_scrubbed'));
       byId('result-tabs').replaceChildren();
       byId('detection-columns').replaceChildren(make('p','result-placeholder detection-empty',t("result.wait_detection")));
       return;
     }
     renderScores();renderVariant();
-    if(!attacked)byId('scrubbed-output-content').replaceChildren(make('p','result-placeholder output-empty',t("result.wait_output")));
+    if(!attacked)byId('scrubbed-output-content').replaceChildren(placeholder('result.wait_scrubbed'));
   }
   function render() {
     ensureScrubbingSelection();
-    if(!selectedConversation()&&state.focus==='attack')state.focus='defense';
+    if(!selectedConversation()&&selection().focus==='attack')selection().focus='defense';
     const preset=state.mode==='preset';
     updateStepNumbers();
     byId('mode-preset').setAttribute('aria-pressed',String(preset)); byId('mode-live').setAttribute('aria-pressed',String(!preset));
     byId('mode-preset').classList.toggle('active',preset); byId('mode-live').classList.toggle('active',!preset);
-    byId('mode-preset').disabled=state.running; byId('mode-live').disabled=state.running;
-    byId('env-card').hidden=preset; byId('prompt-form').hidden=false;
-    byId('env-card').querySelectorAll('input,select,button').forEach(node => { if(node.id!=='ec-idle-minutes'&&node.id!=='refresh-gpus')node.disabled=state.running; });
+    byId('mode-preset').disabled=isBusy(); byId('mode-live').disabled=isBusy();
+    byId('env-card').hidden=preset; byId('run-log').hidden=preset; byId('prompt-form').hidden=false;
+    byId('env-card').querySelectorAll('input,select,button').forEach(node => { if(node.id!=='ec-idle-minutes'&&node.id!=='refresh-gpus')node.disabled=isBusy(); });
     const unloadButton=byId('mode-unload');
     unloadButton.hidden=state.mode!=='live'||!modelStatus||Number(modelStatus.idle_unload_minutes)<=0;
     if(state.mode==='live'&&modelStatus&&Number(modelStatus.idle_unload_minutes)>0){
@@ -672,18 +692,21 @@
       unloadButton.title=!loaded?t('mode.unload.empty'):busy?t('mode.unload.busy'):t('mode.unload.title');
     }
     if(state.mode!=='live')stopUnloadTicker();
-    byId('prompt').value=selection().prompt; byId('prompt').disabled=state.running||state.loadingReplay;
+    byId('prompt').readOnly=preset;
+    byId('prompt').setAttribute('aria-label',t(preset?'prompt.choose_plus':'prompt.input_aria'));
+    byId('prompt').value=selection().prompt; byId('prompt').disabled=preset||state.running||state.loadingReplay;
     byId('prompt').placeholder=preset?t("prompt.choose_plus"):t("prompt.placeholder_live");
     resizePrompt();
     const canCancel=state.loadingReplay||(state.running&&state.operation==='generate')
       ||(state.running&&state.operation==='attack'&&state.mode==='live');
     byId('run').hidden=canCancel; byId('cancel').hidden=!canCancel;
     byId('cancel').setAttribute('aria-label',preset?t("action.stop_replay"):t("action.stop"));
-    byId('prompt-presets').disabled=state.running;
+    byId('prompt-presets').disabled=isBusy();
     const modelReady=state.environmentReady && hasModel(EnvCard.state());
     byId('run').disabled=canCancel||state.running||!selection().prompt.trim()||(!preset&&(!modelReady||!state.capabilities));
     const target=selectedConversation();
-    byId('attack-params-tab').disabled=state.running||state.loadingReplay||!target;
+    byId('defense-params-tab').disabled=isBusy();
+    byId('attack-params-tab').disabled=isBusy()||!target;
     renderMethods(); renderParams(); renderExamples(); renderConversation();
     updateScrubbingAction();syncDialogueHeight();
     byId('results').hidden=false;
@@ -772,9 +795,9 @@
     return modelStatus;
   }
   async function switchMode(mode) {
-    if(state.running) return; closeMenus(); state.mode=mode; state.activeVariant=0; state.followReply=true;
+    if(isBusy()) return; closeMenus(); state.mode=mode; state.activeVariant=0; state.followReply=true;
     ++replaySerial;state.loadingReplay=false;state.replayPartial=null;
-    state.selectedConversationId=null;setFeedback('');render();
+    setFeedback('');render();
     if(mode==='live') {
       try { state.capabilities=await readResponse(await apiFetch('v1/capabilities',{cache:'no-store'})); }
       catch(error) { setFeedback(error.message); }
@@ -784,7 +807,7 @@
   async function run() {
     if(state.running||state.loadingReplay) return;
     if(state.mode==='preset') {
-      const prompt=byId('prompt').value.trim();if(!prompt)return;
+      const prompt=state.preset.prompt.trim();if(!prompt)return;
       const match=state.examples.find(item=>item.prompt.trim()===prompt||item.summary?.trim()===prompt);
       if(!match){setFeedback(t("error.no_preset_answer"));return;}
       state.example=match.id;state.language=lang();state.preset.prompt=prompt;closeMenus();
@@ -793,8 +816,7 @@
     }
     const prompt=byId('prompt').value.trim(); if(!prompt) return;
     state.live.prompt=prompt;
-    let config;try{config=currentSnapshot();}catch(error){setFeedback(error.message);return;}
-    config.chapter_params.attack='none';
+    let config;try{config=currentSnapshot({generationOnly:true});}catch(error){setFeedback(error.message);return;}
     const defense=state.live.defenses[state.live.defense];
     if(Object.values(defense).some(value => !Number.isFinite(value))) { setFeedback(t("error.check_params")); return; }
     closeMenus(); byId('prompt-popover').hidden=true; state.live.prompt=prompt; invalidateLive();
@@ -807,7 +829,9 @@
       if(!base?.text?.trim())throw new Error(t("error.model_failed"));
       state.conversations.push({id:newConversationId(),mode:'live',prompt,result:{...result,variants:[base]},
         attacks:{},activeTab:'watermarked',exampleId:state.example,language:state.language,recordId:state.pendingRecordId});
-      state.selectedConversationId=null;state.live.partial=null;state.activeVariant=0;
+      selection().selectedConversationId=null;state.live.partial=null;state.activeVariant=0;
+      state.live.prompt='';state.live.promptSource='empty';
+      saveUnsent('live','');
     } catch(error) {
       const stopped=error.name==='AbortError';
       state.live.partial.phase=stopped ? 'stopped' : 'failed';
@@ -818,7 +842,7 @@
     finally { state.running=false;state.operation=null;state.controller=null;render();refreshStatus(); }
   }
   async function attackSelected() {
-    if(state.running||state.loadingReplay||state.focus!=='attack')return;
+    if(state.running||state.loadingReplay||selection().focus!=='attack')return;
     const target=selectedConversation(),method=selection().attack;
     if(!target||!erasures[method])return;
     const base=target.result?.variants?.[0];
@@ -840,7 +864,7 @@
           method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({attack:method,...params}),signal:state.controller.signal});
         variant=(await readRunStream(response)).variant;
       }
-      target.attacks[method]=variant;target.activeTab=method;state.selectedConversationId=target.id;
+      target.attacks[method]=variant;target.activeTab=method;selection().selectedConversationId=target.id;
       persistReplay();
     } catch(error) {
       const stopped=error.name==='AbortError';
@@ -851,7 +875,7 @@
   }
   for(const mode of ['preset','live']) byId('mode-'+mode).addEventListener('click',() => switchMode(mode));
   for(const kind of ['defense','attack']) {
-    byId(kind+'-params-tab').addEventListener('click',()=>{state.focus=kind;render();});
+    byId(kind+'-params-tab').addEventListener('click',()=>{selection().focus=kind;render();});
   }
   document.addEventListener('pointerdown',event => {
     if(!event.target.closest('.method-trigger,.method-drawer')) closeMenus();
@@ -864,9 +888,11 @@
   if(window.visualViewport)window.visualViewport.addEventListener('resize',syncDialogueHeight);
   byId('prompt-presets').addEventListener('click',() => { closeMenus(); const menu=byId('prompt-popover'); menu.hidden=!menu.hidden; byId('prompt-presets').setAttribute('aria-expanded',String(!menu.hidden)); });
   byId('prompt').addEventListener('input',event => {
-    selection().prompt=event.target.value;
-    if(state.mode==='live')state.live.promptSource='typed';
-    if(state.mode==='live')invalidateLive();else {state.replayPartial=null;renderConversation();}
+    if(state.mode==='preset'){event.target.value=state.preset.prompt;return;}
+    state.live.prompt=event.target.value;
+    saveUnsent('live',state.live.prompt);
+    state.live.promptSource='typed';
+    invalidateLive();
     setFeedback('');
     byId('run').disabled=!selection().prompt.trim()||state.running||state.loadingReplay||(state.mode==='live'&&(!state.environmentReady||!hasModel(EnvCard.state())||!state.capabilities));
     resizePrompt();syncDialogueHeight();persistDraft();sendSnapshot();
@@ -887,6 +913,12 @@
   byId('conversation').addEventListener('scroll',event => { const area=event.currentTarget; state.followReply=area.scrollHeight-area.scrollTop-area.clientHeight<32; });
   Promise.all([apiFetch(contentUrl('examples.json')).then(readResponse),apiFetch(contentUrl('index.json')).then(readResponse)]).then(async ([examples,replays]) => {
     state.examples=examples; state.replays=replays.recorded || []; 
+    const pendingId=readUnsent('preset');
+    const pending=examples.find(item=>item.id===pendingId);
+    if(pending) {
+      state.example=pending.id;
+      state.preset.prompt=pending.summary||pending.prompt||'';
+    }
     ensureReplayExample();
     await restoreReplay();
     render();

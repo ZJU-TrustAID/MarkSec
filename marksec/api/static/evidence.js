@@ -1,4 +1,38 @@
 window.createMarksecEvidence = function({state, byId, make, text, label}) {
+  const sections = {
+    KGW: ['7.3.1', 'kgw-水印'], Unigram: ['7.3.2', 'unigram-水印'],
+    UW: ['7.4.2', 'uw-水印'], SynthID: ['7.5.2', 'synthid-text-水印'],
+    scrubbing: ['7.7.2', '擦除攻击']
+  };
+  const papers = {
+    KGW: ['A Watermark for Large Language Models', 'https://proceedings.mlr.press/v202/kirchenbauer23a.html'],
+    Unigram: ['Provable Robust Watermarking for AI-Generated Text', 'https://proceedings.iclr.cc/paper_files/paper/2024/hash/beae9ed5316bcc48e616754c06c11875-Abstract-Conference.html'],
+    UW: ['Unbiased Watermark for Large Language Models', 'https://proceedings.iclr.cc/paper_files/paper/2024/hash/c5b00c5bdcc6fe35907dbcca03d27652-Abstract-Conference.html'],
+    SynthID: ['Scalable watermarking for identifying large language model outputs', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11499265/'],
+    LLMP: ['MarkSec: Capability-Aware Evaluation of Adversarial Attacks Against LLM Watermarks', 'https://arxiv.org/abs/2609.16681'],
+    SIRA: ['Revealing Weaknesses in Text Watermarking Through Self-Information Rewrite Attacks', 'https://proceedings.mlr.press/v267/cheng25c.html'],
+    SA: ['Watermark Smoothing Attacks against Language Models', 'https://aclanthology.org/2025.findings-emnlp.264/']
+  };
+  function appendReferences(head, method, attack) {
+    const key=attack || method;
+    if(!Object.hasOwn(papers,key))return;
+    const section=attack?'scrubbing':method;
+    const [number,anchor]=sections[section];
+    const path=number.split('.').slice(0,2).join('-');
+    const book='https://trustllm.trustaid.net/model/book/aigtmark/'+path+'/#'+encodeURIComponent(anchor);
+    const [title,url]=papers[key];
+    const links=make('div','principle-links');
+    function link(label,href,detail) {
+      const a=make('a','',label);
+      a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.title=detail;
+      a.setAttribute('aria-label',label+' · '+detail);
+      const arrow=make('i','','↗');arrow.setAttribute('aria-hidden','true');
+      a.append(arrow);links.append(a);
+    }
+    link(t('refs.book')+' '+number,book,t('refs.'+section));
+    link(key+' '+t('refs.paper'),url,title);
+    head.append(links);
+  }
   const sentenceGap = () => state.language === 'en' ? ' ' : '';
   const score = value => value == null ? '—' : Number(value).toFixed(2);
   const signalValue = variant => variant.detection.score_kind === 'sum' ? variant.detection.score_value : variant.detection.z_score;
@@ -76,6 +110,7 @@ window.createMarksecEvidence = function({state, byId, make, text, label}) {
     head.append(make('span','',method === 'UW' ? 'δ-reweight · ' + (data.provenance?.kind === 'illustrative' ? t("evidence.textbook_illustration") : t("evidence.prompt_in_detection")) : method === 'SynthID'
       ? tf("evidence.layer_summary",{layers:data.watermark.depth??3,tokens:data.watermark.ngram_len??5})
       : 'γ = ' + (data.watermark.gamma ?? 0.5)));
+    appendReferences(head,method,variant.attack_method);
     area.append(head);
 
     const flow = make('div','principle-flow');
